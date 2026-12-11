@@ -1,0 +1,90 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Document macros.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- Project metadata — EDIT THESE, they feed the title page -------------
+%  The \texorpdfstring is where the title page breaks the title into two
+%  balanced lines; PDF readers get a plain space there.
+\newcommand{\thesistitle}{Sabtou: An AI-Powered\texorpdfstring{\\}{ }%
+  Lost-and-Found Platform}
+\newcommand{\thesisspecialty}{IA}
+\newcommand{\thesissupervisor}{DJOUABRI Abderazzak}
+\newcommand{\thesispresident}{GHARBI AHCENE Houcine}  % president of the jury
+\newcommand{\thesisexaminer}{}          % examiner: leave empty until known
+\newcommand{\thesisstudentone}{GACEM Abdelmounaim}
+\newcommand{\thesisstudenttwo}{AITRAHMANE Houcine}  % leave empty if working alone
+\newcommand{\thesisstudentthree}{}        % leave empty if working alone
+\newcommand{\thesisyear}{2025/2026}
+\newcommand{\projectname}{Sabtou}
+
+% --- "TO WRITE" boxes ----------------------------------------------------
+%  Visible placeholders for the sections that cannot come from the codebase.
+%  Flip \showtodosfalse in main.tex to hide every one of them at once.
+\newif\ifshowtodos
+\newcommand{\towrite}[1]{%
+  \ifshowtodos
+    \par\medskip\noindent
+    \fcolorbox{todoborder}{todobg}{%
+      \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+        \small\setstretch{1.15}%
+        \textbf{\textcolor{todoborder}{TO WRITE.}}\ #1
+      \end{minipage}%
+    }%
+    \par\medskip
+  \fi
+}
+
+%  Lightweight variant for table cells, where the boxed version's \par and
+%  \medskip would fight with the cell's own paragraph handling.
+\newcommand{\tofill}[1][to fill in]{%
+  \ifshowtodos\textcolor{todoborder}{\small\itshape #1}\fi
+}
+
+% --- Figures -------------------------------------------------------------
+%  Renders the real image once it exists in figures/, and a labelled grey box
+%  until then — so the document always compiles and every gap is visible.
+\newcommand{\figplaceholder}[2][\linewidth]{%
+  \begingroup
+  \setlength{\fboxsep}{0pt}%
+  \fcolorbox{rulegray}{black!4}{%
+    \begin{minipage}[c][0.24\textheight][c]{\dimexpr#1-2\fboxrule\relax}
+      \centering
+      {\ttfamily\small figures/#2}\\[0.8em]
+      {\itshape\small screenshot not added yet}
+    \end{minipage}%
+  }%
+  \endgroup
+}
+
+%  \screenshot[width][short caption]{file.png}{Caption}{label}  ->  \ref{fig:label}
+%  The short caption, when given, is the entry in the List of Figures; use it
+%  whenever the caption itself runs past one line there.
+\NewDocumentCommand{\screenshot}{O{0.88\linewidth} o m m m}{%
+  \begin{figure}[htbp]
+    \centering
+    \IfFileExists{figures/#3}%
+      {\includegraphics[width=#1]{figures/#3}}%
+      {\figplaceholder[#1]{#3}}%
+    \IfValueTF{#2}{\caption[#2]{#4}}{\caption{#4}}
+    \label{fig:#5}
+  \end{figure}%
+}
+
+% --- PDF properties ------------------------------------------------------
+%  Title and authors shown by PDF readers, taken from the metadata above.
+\AtBeginDocument{\hypersetup{
+  pdftitle={\thesistitle},
+  pdfauthor={\thesisstudentone, \thesisstudenttwo},
+  pdfsubject={Master's thesis, Akli Mohand Oulhadj University of Bouira},
+  pdfkeywords={lost and found, multilingual search, image matching,
+    business model canvas},
+}}
+
+% --- Inline shorthands ---------------------------------------------------
+%  \code steps down one size to compensate for the larger x-height of the
+%  typewriter face in running text. Inside an already-small context (a
+%  \scriptsize or \tiny diagram node) that step *up* to \small would overflow
+%  the box, so diagrams use \dcode, which inherits the surrounding size.
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\dcode}[1]{\texttt{#1}}
+\newcommand{\dq}[1]{\enquote{#1}}

@@ -1,0 +1,84 @@
+\chapter*{General Conclusion}
+\addcontentsline{toc}{chapter}{General Conclusion}
+\markboth{General Conclusion}{General Conclusion}
+
+This thesis set out from an ordinary observation: when an object is lost, the
+information needed to recover it usually already exists, split between two
+people who have no way of finding each other. The channels available today ---
+unconnected lost-property desks, social-media groups where a report survives a
+few hours, word of mouth --- fail for one structural reason rather than through
+any lack of goodwill. Nothing in them is responsible for comparing a loss report
+against a discovery report.
+
+\projectname{} assigns that responsibility to software. We designed and built a
+platform on which a single guided report enters a national pool that is searched
+automatically and continuously, in both directions. The comparison is multimodal
+and multilingual: descriptions are encoded by a multilingual sentence model, and
+photographs by a vision-language model searched as an independent channel. Both
+vector spaces live inside PostgreSQL through the \code{pgvector} extension, so
+that nearest-neighbour retrieval and relational filtering are one query. Around
+the engine, the prototype provides a trilingual interface with right-to-left
+support, a claim workflow that protects contact details and a reward that
+cannot be outbid, a paid matching tier
+built on an auditable credit ledger, and an administration console whose every
+action is recorded.
+
+The prototype was measured rather than only described. In a controlled
+experiment, the multilingual encoder matched the right object first in all 72
+cross-language queries, where an English-only model failed almost every query
+involving Arabic. The demonstration data of December 2026 then showed the limit
+of that experiment: Arabic descriptions of different objects look alike to the
+model, and three losses written in Arabic were not linked to the French reports
+of their finds. On the platform's own photographs, the raw similarity of two
+unrelated images was found to have a median of $0.58$ --- enough, fed directly
+into a weighted average, to put unrelated objects in front of users while every
+unit test passed --- and the calibration of the image channel was set against
+that measured distribution. On the team's test reports, seven of the eight
+suggestions judged by their owners were correct; three of the confirmed ones
+were carried by their
+photographs despite weak textual agreement, which is the case the independent
+image route was built for. The whole platform runs in about 1.2\,GB of memory,
+without a GPU, and answers its users in tens of milliseconds.
+
+Those measurements also gave the business plan its numbers. The Business Model
+Canvas of Chapter~\ref{ch:business} sums the model up on one page: reporting,
+searching and claiming are free, finders never pay, and the platform sells only
+the unlocking of a suggested match, once a result exists. Run properly ---
+with a spare server, off-site copies and monitoring, all rented in Algeria and
+paid in dinars --- the pilot costs about 15\,800 dinars a month. Selling credit
+packs of 200 to 1\,200 dinars brings about ten dinars per report in the base
+scenario: enough to cover the pilot's costs from about 1\,600 reports a month,
+while paying a team of two requires a national volume of about 30\,000 reports
+a month, or a buying rate higher than assumed. The project's remaining risk is
+therefore commercial --- volume and conversion --- and not technical, and both
+are what a pilot will measure.
+
+Accuracy alone would not have produced a usable product. A high-confidence match
+is a hypothesis about two objects, not an authorization to disclose a person's
+telephone number, and the platform separates the two completely: recovery
+passes through a verification question set by the reporter, answered by the
+claimant, and judged by the reporter. The one suggestion owners rejected in our
+data had a perfect similarity score, which is the clearest argument for keeping
+that human step. The same reasoning shaped the reward an owner may offer the
+finder: its amount is fixed for each category and hidden from the finder until
+a claim is approved, so that a claim is judged on evidence and never on
+money.
+
+\section*{Future work}
+\addcontentsline{toc}{section}{Future work}
+
+The next step is a supervised pilot with Akli Mohand Oulhadj University of
+Bouira. Following business registration and merchant onboarding, the pilot can
+run on servers rented in Algeria, with live payments, and measure completed
+recoveries, owner feedback and use of optional match credits. Before it opens,
+the text model's bias between Arabic descriptions must be corrected
+(Section~\ref{sec:eval-limits}). That feedback can
+support confidence calibration and category-specific scoring, once enough
+labelled examples have accumulated. Growing beyond the pilot requires photo
+storage that several servers can share and a deployment kit for more than one
+server. Further work includes cross-modal text-to-image matching, localized
+notification content, an updated wilaya list and data-sharing with
+institutional partners. A native application
+should be considered if pilot evidence shows that it would improve on the
+existing mobile-friendly website. The broader roadmap is set out in
+Chapter~\ref{ch:innovation}.

@@ -1,0 +1,77 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Master's thesis — AI-Powered Lost & Found Platform
+%  Akli Mohand Oulhadj University of Bouira (UAMOB)
+%
+%  ENGINE: pdfLaTeX.  On Overleaf: Menu > Settings > Compiler > pdfLaTeX.
+%  BUILD:  latexmk -pdf main.tex
+%
+%  Structure mirrors the startup-format thesis used by the department: a
+%  general introduction, 7 chapters (project / innovation / market /
+%  organization / prototype / finance / business model), a general conclusion
+%  and the bibliography. Every chapter opens with an untitled introduction and
+%  closes with a "Conclusion" section.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\documentclass[12pt,a4paper,oneside]{book}
+
+\input{preamble/packages}
+\input{preamble/style}
+\input{preamble/macros}
+
+% Uncomment to compile only one chapter while editing.
+% \includeonly{chapters/01-project-presentation}
+
+%  \showtodostrue shows the red "TO WRITE" boxes while drafting; none is left,
+%  and the printed thesis keeps \showtodosfalse.
+\showtodosfalse
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% front matter
+\frontmatter
+\pagestyle{plain}
+
+\input{frontmatter/titlepage}
+\input{frontmatter/acknowledgments}
+\input{frontmatter/dedication}
+\input{frontmatter/abstract}
+\input{frontmatter/resume}
+
+%  The three lists are single-spaced, as is usual, and the lists of figures
+%  and tables are entered in the contents like the other front matter.
+\begingroup
+\singlespacing
+\tableofcontents
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{\listfigurename}
+\listoffigures
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{\listtablename}
+\listoftables
+\endgroup
+\input{frontmatter/abbreviations}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% body
+\mainmatter
+\pagestyle{thesis}
+
+\include{chapters/introduction}
+\include{chapters/01-project-presentation}
+\include{chapters/02-innovative-aspects}
+\include{chapters/03-market-analysis}
+\include{chapters/04-production-organization}
+\include{chapters/05-experimental-prototype}
+\include{chapters/06-financial-plan}
+\include{chapters/07-business-model}
+
+\include{chapters/conclusion}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% back matter
+\backmatter
+\bibliographystyle{plain}
+%  The contents entry must be written before the bibliography starts, or it
+%  points at the bibliography's last page instead of its first.
+\clearpage\phantomsection
+\addcontentsline{toc}{chapter}{Bibliography}
+\bibliography{bibliography/references}
+
+\end{document}

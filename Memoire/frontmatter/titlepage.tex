@@ -1,0 +1,79 @@
+%  Reproduces the department title page from the reference thesis: the
+%  university logo on both sides of the two state lines, names in capitals.
+%  Names/title/supervisor come from preamble/macros.tex — edit them there.
+%  The logo is figures/logo-uamob.png; a figures/logo-faculty.png, if added,
+%  replaces it on the right.
+\begin{titlepage}
+\begin{center}
+\setstretch{1.15}
+
+\IfFileExists{figures/logo-uamob.png}{%
+  \begin{minipage}[c]{0.11\textwidth}\centering
+    \includegraphics[height=1.9cm]{figures/logo-uamob.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.76\textwidth}\centering
+    {\bfseries People's Democratic Republic of Algeria}\\[2pt]
+    {\bfseries Ministry of Higher Education and Scientific Research}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.11\textwidth}\centering
+    \IfFileExists{figures/logo-faculty.png}
+      {\includegraphics[height=1.9cm]{figures/logo-faculty.png}}
+      {\includegraphics[height=1.9cm]{figures/logo-uamob.png}}
+  \end{minipage}\\[16pt]
+}{%
+  {\large People's Democratic Republic of Algeria}\\[2pt]
+  {\large Ministry of Higher Education and Scientific Research}\\[16pt]
+}
+
+{\large\bfseries AKLI MOHAND OULHADJ UNIVERSITY OF BOUIRA}\\[10pt]
+{\large Faculty of Exact Sciences}\\[4pt]
+{\large Department of Computer Science}\\[26pt]
+
+{\color{rulegray}\rule{0.75\textwidth}{0.6pt}}\\[14pt]
+{\LARGE\bfseries Master's Thesis}\\[8pt]
+{\large Specialty: \thesisspecialty}\\[10pt]
+{\color{rulegray}\rule{0.75\textwidth}{0.6pt}}\par
+
+% The title block floats in the middle of the free space, so a short title
+% does not leave a hole above the names.
+\vfill
+
+{\Large\bfseries Theme}\\[14pt]
+
+\begin{minipage}{0.86\textwidth}\centering
+  {\LARGE\bfseries\color{uamobblue}\setstretch{1.25}\thesistitle\par}
+\end{minipage}\\[34pt]
+
+\vfill
+
+\begin{minipage}[t]{0.46\textwidth}\raggedright
+  {\large\bfseries Supervised by:}\\[6pt]
+  {\large $\bullet$~\MakeUppercase{\thesissupervisor}}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.46\textwidth}\raggedright
+  {\large\bfseries Prepared by:}\\[6pt]
+  {\large $\bullet$~\MakeUppercase{\thesisstudentone}}\\
+  \ifdefempty{\thesisstudenttwo}{}%
+    {{\large $\bullet$~\MakeUppercase{\thesisstudenttwo}}\\}%
+  \ifdefempty{\thesisstudentthree}{}%
+    {{\large $\bullet$~\MakeUppercase{\thesisstudentthree}}\\}%
+\end{minipage}
+
+% The jury, once known: the president always, the examiner when set.
+\vspace{22pt}
+\ifdefempty{\thesisexaminer}{%
+  {\large\bfseries President of the jury:}~{\large\MakeUppercase{\thesispresident}}%
+}{%
+  {\large\bfseries Jury members}\\[6pt]
+  \begin{tabular}{@{}r@{~}l@{}}
+    \large President: & \large\MakeUppercase{\thesispresident} \\
+    \large Examiner: & \large\MakeUppercase{\thesisexaminer}
+  \end{tabular}%
+}
+
+\vspace{24pt}
+{\large\bfseries \thesisyear}
+
+\end{center}
+\end{titlepage}

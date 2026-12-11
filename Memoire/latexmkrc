@@ -1,0 +1,2 @@
+# Keep pdfLaTeX selected for Overleaf and local latexmk builds.
+$pdf_mode = 1;

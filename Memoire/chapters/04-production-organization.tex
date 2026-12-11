@@ -1,0 +1,762 @@
+\chapter{Production Strategy and Organization Plan}
+\label{ch:organization}
+
+\projectname{} produces a service, not a physical product. What it delivers is
+a \emph{match}: the moment when the person who lost an object and the person
+who found it learn that their two reports describe the same thing, followed by
+a safe handover. This chapter describes how that service is produced, what must
+be procured to run it, who does the work, which partners it depends on, and how
+the public pilot will be organized.
+
+Two characteristics shape the whole organization:
+
+\begin{itemize}
+  \item \textbf{The platform never handles objects.} A lost item stays with the
+        person or the institution that found it until it is handed back. Only
+        information about it circulates, so the project needs no premises, no
+        storage space and no transport.
+  \item \textbf{The repetitive work is done by software.} Searching all the
+        open reports of the opposite type for the best counterparts of each new
+        report is automatic, and costs about six-tenths of a second of
+        processor time per report (Chapter~\ref{ch:prototype}). People are
+        needed only where a human decision is required.
+\end{itemize}
+
+\section{The process of obtaining the service}
+
+Figure~\ref{fig:service-process} follows a report from its publication to the
+return of the object. The person who published a report is called the
+\emph{reporter}; a person who asks to recover the object is the
+\emph{claimant}. Blue steps are performed by the platform, grey steps by
+people.
+
+\begin{figure}[tb]
+\centering
+%  Hyphenation is switched off inside the boxes: a word split across two lines
+%  of a centred label reads as a typo.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    every node/.append style={execute at begin node={%
+      \hyphenpenalty=10000\exhyphenpenalty=10000}}]
+
+  % --- the three entry points ---
+  \node[storenode, text width=3.7cm] (loser)  at (-4.75,9.0) {\textbf{Person who lost}\\an object};
+  \node[storenode, text width=3.7cm] (finder) at ( 0.0,9.0)  {\textbf{Person who found}\\an object};
+  \node[storenode, text width=3.7cm] (inst)   at ( 4.75,9.0) {\textbf{Partner institution}\\lost-property desk};
+
+  \node[storenode, text width=3.7cm] (rlost)  at (-4.75,7.4) {Reports the loss\\{\scriptsize with photos, place and date}};
+  \node[storenode, text width=3.7cm] (rfound) at ( 0.0,7.4)  {Reports the find\\{\scriptsize + a verification question}};
+  \node[storenode, text width=3.7cm] (rinst)  at ( 4.75,7.4) {Publishes the items\\{\scriptsize handed in at its desk}};
+
+  % --- automatic steps ---
+  \node[boxnode, text width=13.2cm] (engine) at (0,5.6)
+    {\textbf{Automatic matching}: encode $\rightarrow$ search the opposite side
+     $\rightarrow$ score $\rightarrow$ rank\\
+     {\scriptsize runs again for every new report and every added photograph}};
+
+  \node[boxnode, text width=13.2cm] (sugg) at (0,3.9)
+    {Ranked suggestions with a confidence percentage and its reasons;
+     both owners notified from 70\,\%\\
+     {\scriptsize first unlock free, then one credit per suggestion}};
+
+  % --- human steps ---
+  \node[storenode, text width=13.2cm] (judge) at (0,2.2)
+    {An owner unlocks a suggestion and confirms or rejects it\\
+     {\scriptsize a confirmation notifies the other owner, who then sees the match free}};
+
+  \node[storenode, text width=13.2cm] (claim) at (0,0.7)
+    {A claim is submitted: the claimant answers the reporter's verification question};
+
+  \node[storenode, text width=13.2cm] (approve) at (0,-0.75)
+    {\textbf{The reporter} approves or rejects the claim; contact details are
+     shared only on approval};
+
+  \node[storenode, text width=13.2cm] (done) at (0,-2.45)
+    {Handover at the desk or in a public place $\rightarrow$ each owner closes
+     the report as \emph{recovered}\\
+     {\scriptsize the owners' verdicts are stored as labelled examples for the
+     future calibration of the engine}};
+
+  \draw[flowarrow] (loser)  -- (rlost);
+  \draw[flowarrow] (finder) -- (rfound);
+  \draw[flowarrow] (inst)   -- (rinst);
+  \draw[flowarrow] (rlost.south)  |- ($(engine.north)+(0,0.35)$) -- (engine.north);
+  \draw[flowarrow] (rfound.south) -- ($(engine.north)+(0,0.35)$) -- (engine.north);
+  \draw[flowarrow] (rinst.south)  |- ($(engine.north)+(0,0.35)$) -- (engine.north);
+  \draw[flowarrow] (engine)  -- (sugg);
+  \draw[flowarrow] (sugg)    -- (judge);
+  \draw[flowarrow] (judge)   -- (claim);
+  \draw[flowarrow] (claim)   -- (approve);
+  \draw[flowarrow] (approve) -- (done);
+
+\end{tikzpicture}
+\caption[Delivery of the service]{Delivery of the service. Blue: steps performed automatically by the
+platform. Grey: steps and decisions taken by people. No identity is disclosed
+before the reporter approves a claim.}
+\label{fig:service-process}
+\end{figure}
+
+\subsection{What the platform does automatically}
+
+As soon as a report is published, a background worker encodes its description
+with a multilingual text model and each of its photographs with an image model.
+It then searches the open reports of the opposite type for the closest
+candidates, scores each pair, and stores the suggestions that pass the
+threshold (Chapter~\ref{ch:prototype}). On the development machine this takes
+about 0.6~seconds per report (Table~\ref{tab:performance}), so the first
+suggestions are usually on screen a few seconds after publication.
+
+The comparison works in both directions and continues for as long as a report
+stays open. Every new report is compared with the reports already published,
+so an older report keeps receiving suggestions as new reports arrive, and
+adding a photograph starts a new comparison. When a suggestion first reaches a
+confidence of 70\,\%, both owners receive a notification. Notifications are
+shown inside the application; they are not yet sent by e-mail or SMS.
+
+\subsection{For the person who lost an object}
+
+\begin{enumerate}
+  \item Creates a free account and fills in the five-step report form ---
+        type, category, details, photographs and review --- in Arabic, French
+        or English. On the details step, may offer the Sabtou reward, whose
+        amount is fixed for the category (Table~\ref{tab:reward-scale}). The
+        report is published immediately.
+  \item A few seconds later, sees on the report's page a ranked list of
+        suggestions, each with a confidence percentage and the reasons behind
+        it. Until a suggestion is unlocked, the details that identify the other
+        report are withheld and only a blurred thumbnail is shown. The first
+        unlock is free; each further one costs one credit
+        (Section~\ref{sec:paid-matching}).
+  \item Unlocks the most promising suggestion, examines it, and confirms it
+        (\dq{this is mine}) or rejects it (\dq{not mine}). A confirmation
+        notifies the other owner, who then sees the match without paying; a
+        rejected suggestion does not come back.
+  \item Submits a claim on the found report by answering the finder's
+        verification question, and may offer the reward there instead.
+  \item Once the finder approves the claim, receives the finder's name, e-mail
+        address and, when one was given, telephone number, with buttons to call
+        or to write on WhatsApp. The interface advises arranging the handover
+        in a public place.
+  \item At the handover, checks the object, confirms in the application that
+        it is back --- which closes the found report --- and pays the reward in
+        hand if one was offered; then closes their own report as recovered.
+\end{enumerate}
+
+At no point does the user have to search the platform: the comparison that
+social-media groups leave to human attention is done by the system. Each
+verdict given on an unlocked suggestion is also stored, together with the
+scores that produced the suggestion. These labelled examples do not yet change
+the matching --- its weights are still set by hand
+(Chapter~\ref{ch:prototype}) --- but they are exactly the data needed to
+calibrate it once the pilot has produced enough of them.
+
+\subsection{For the person who found an object}
+
+The finder's path mirrors the one above, but this side decides whether the
+platform works at all. Found reports are the scarcer of the two: people hesitate
+to announce publicly that they are holding something valuable, because in a
+social-media group anyone who reads the post can contact them and claim the
+object. \projectname{} removes that exposure by design:
+
+\begin{itemize}
+  \item \textbf{No contact details are published.} A found report shows the
+        object, never the person who found it.
+  \item \textbf{The finder chooses the verification question} --- for example
+        \dq{Which side is scratched?} or \dq{What is the lock-screen photo?}
+        --- so that only the real owner can answer it. If the finder sets no
+        question, a claimant must explain in a message why the object is
+        theirs.
+  \item \textbf{The finder decides.} A high confidence score is information,
+        not permission: contact details are exchanged only after the finder
+        approves a claim.
+  \item \textbf{A reward that no one can outbid.} The owner can thank the
+        finder with the Sabtou reward, at an amount fixed for each category and
+        paid in hand after the handover. While the finder chooses between
+        claims, the platform hides which claimants offered it and shows the
+        evidence instead (Section~\ref{sec:claims}), so the choice cannot be
+        bought.
+  \item \textbf{Claims cannot pile up.} A person can hold only one pending
+        claim on a given report. When the finder approves one claim, the
+        others are declined automatically and their authors are informed.
+  \item \textbf{Photographs are cleaned.} Before a photograph is stored, the
+        platform removes the location data that phone cameras record inside
+        the file.
+  \item \textbf{Everything is free for the finder.} Publishing, being matched,
+        receiving claims and approving the handover cost nothing.
+\end{itemize}
+
+A finder is therefore never more exposed than they choose to be. This is the
+minimum condition for the found side of the platform to grow.
+
+\subsection{For partner institutions}
+
+Universities, transport operators, municipalities and commercial centres
+already collect lost property and keep a register of it, usually on paper and
+searchable only at the counter. A person who lost something must guess which
+desk to visit and go there during opening hours, once per institution.
+
+The arrangement proposed to these institutions requires no technical
+integration. The lost-property desk uses an ordinary \projectname{} account, and
+its staff publish each item handed in through the same form as any finder. A
+clear photograph and a short description are enough, because the engine can
+find a candidate through the photograph alone (Section~\ref{sec:retrieval}).
+The object stays at the desk, claims arrive through the same verification
+process, and the handover takes place at the counter. A bulk import for very
+large registers is not part of the prototype; it would be developed only if a
+partner's volume required it.
+
+In return, the institution gains:
+
+\begin{itemize}
+  \item a register that can be searched from anywhere, at no licence cost;
+  \item automatic comparison with all the loss reports on the platform;
+  \item fewer visits from people who only come to ask, since they can check
+        online first;
+  \item a record of what it received and what it returned.
+\end{itemize}
+
+For \projectname{}, these partnerships are more than a distribution channel.
+They answer the cold-start problem identified in Chapter~\ref{ch:market} --- an
+empty platform produces no matches: a partner desk publishes found items from
+its first day, so the first person who arrives after a loss already has
+something to be compared with.
+
+\subsection{Division of work between the platform and people}
+
+Table~\ref{tab:division-of-work} summarizes who performs each task. The
+pattern is deliberate: the people who know the object take the decisions about
+it, the platform does the repetitive comparison, and the team handles the
+exceptions.
+
+\begin{table}[tb]
+\centering
+\caption{Division of work between the platform and people}
+\label{tab:division-of-work}
+\small
+\begin{tabularx}{\textwidth}{@{}X L{3.4cm} L{4.1cm}@{}}
+\toprule
+\textbf{Task} & \textbf{Performed by} & \textbf{Means} \\
+\midrule
+Encoding reports, searching for candidates, scoring and ranking
+  & The platform, automatically & Background worker \\
+\addlinespace
+Notifying both owners of a strong suggestion
+  & The platform, automatically & In-app notifications \\
+\addlinespace
+Restarting reports whose processing failed or stalled
+  & The platform, twice an hour & Scheduled sweep; manual retry in the
+    administration console \\
+\addlinespace
+Judging a suggestion
+  & Its owners & Confirm and reject buttons \\
+\addlinespace
+Accepting a claim and releasing contact details
+  & The reporter & Claim review on the report's page \\
+\addlinespace
+Removing spam or abusive reports, suspending accounts, withdrawing a wrong
+suggestion
+  & The team (moderation) & Administration console; every action is logged \\
+\addlinespace
+Answering users, settling disputes and payment questions
+  & The team (support) & Console: account history, payments, credit grants \\
+\addlinespace
+Installing new versions, watching the servers, checking the backups
+  & The team (operations) & Staging server, monitoring alerts, monthly
+    restore test \\
+\addlinespace
+Signing and supporting partners; outreach
+  & The founders & Partnership agreements, posters \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Procurement}
+\label{sec:procurement}
+
+\projectname{} buys no raw materials and no software: the whole stack is free
+software, and the two AI models are published for free reuse and run on the
+platform's own servers, so there is \textbf{no per-request fee to any AI
+provider}. What it procures is computing capacity, a few online services, and
+equipment for the team.
+
+\subsection{Servers}
+\label{sec:data-hosting}
+
+The prototype runs on a single development workstation. That machine is used to
+build and measure the platform, never to run the public service. From the first
+day of the pilot, the platform runs on rented servers in Algeria, with a second
+server for testing new versions and taking over after a failure, nightly copies
+of the data at a second supplier, and monitoring.
+
+What grows with activity is memory and storage rather than processing time.
+Matching a report takes under a second and a half even in the slowest case
+measured (Table~\ref{tab:performance}), but the database's search indexes must
+stay in memory and grow with every report, and photographs accumulate --- up to
+1\,MB per report when a report carries the five photographs the form allows.
+Table~\ref{tab:infrastructure} therefore sizes the servers for three levels of
+activity. Each step is rented only when the monitoring shows the current one
+filling up, and a load test before the pilot will fix the number of application
+servers.
+
+\begin{table}[tb]
+\centering
+\caption[Servers at three levels of activity]{Servers at three levels of activity, at the published prices of
+Hostarts and, for the off-site copies, of ICOSNET, excluding VAT (December
+2026)~\cite{hostartsvps2026,icosnetibox2026}. The cost includes the domain
+name.}
+\label{tab:infrastructure}
+\small
+\begin{tabularx}{\textwidth}{@{}X L{2.9cm} L{2.9cm} L{2.9cm}@{}}
+\toprule
+ & \textbf{Pilot} & \textbf{Regional} & \textbf{National} \\
+\midrule
+New reports per month & Up to 1\,000 & Up to 15\,000 & About 50\,000 \\
+\midrule
+Front: HTTPS and load balancing
+  & \multirow{5}{=}{One 8\,GB server runs all five services}
+  & 1 $\times$ 2\,GB & 1 $\times$ 4\,GB \\
+Web application and API & & 2 $\times$ 8\,GB  & 3 $\times$ 8\,GB \\
+AI worker               & & 1 $\times$ 16\,GB & 2 $\times$ 8\,GB \\
+Photographs             & & On the worker & 2 $\times$ 32\,GB \\
+Database                & & 2 $\times$ 16\,GB & 2 $\times$ 32\,GB \\
+\addlinespace
+Staging and monitoring  & 1 $\times$ 4\,GB & 1 $\times$ 4\,GB & 1 $\times$ 8\,GB \\
+Off-site copies         & 100\,GB & 500\,GB & 1\,TB \\
+\midrule
+Servers / total memory  & 2 / 12\,GB & 7 / 70\,GB & 11 / 180\,GB \\
+\textbf{Cost per month, DZD} & \textbf{12\,824} & \textbf{62\,824} & \textbf{126\,924} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The servers are rented from Hostarts in Algiers; the off-site copies are kept by
+a second Algerian supplier, ICOSNET, which also rents servers by the hour for
+one-off jobs such as the load test~\cite{icosnetcloud2026}. Hosting in Algeria
+means paying in dinars and keeping personal data in the country, which avoids
+the prior authorization that the data-protection authority (ANPDP) requires for
+transfers abroad~\cite{law1807,law2511}. Per new report, the cost of the servers
+falls from 12.8~DZD in the pilot to 2.5~DZD at the national level. Moving beyond
+the pilot also requires development work that is not yet done: storage for the
+photographs that several servers can share, and a deployment kit for more than
+one server.
+
+\subsection{Services and equipment}
+
+\begin{itemize}
+  \item \textbf{Domain name:} a \code{.dz} name, 1\,500~DZD a
+        year~\cite{hostarts2026}.
+  \item \textbf{HTTPS certificates:} free, obtained and renewed automatically
+        by Caddy~\cite{caddy2026}.
+  \item \textbf{Transactional e-mail:} Brevo's free plan, 300 e-mails a
+        day~\cite{brevo2026}, once the SMTP connector is written.
+  \item \textbf{Payment gateway:} Chargily Pay, free for the first 300
+        transactions, then 1.5\,\% with a minimum of 15~DZD~\cite{chargily2026}.
+  \item \textbf{Team equipment:} the founders' own computers during the pilot,
+        used to write the software and never to run the service; two laptops
+        and two test telephones when the developers are hired in Phase~2.
+\end{itemize}
+
+\section{Workforce and organization}
+
+The team needed is small, because the repetitive work is done by the platform.
+What grows with volume is the human part identified in
+Table~\ref{tab:division-of-work}: moderation, user support and partner
+relations.
+
+\subsection{Organization of the founding team}
+
+During the demonstration and the pilot, the two founders divide the work by
+function, as shown in Figure~\ref{fig:org-chart}, and share partner relations,
+which depend on both of them.
+
+\begin{figure}[tb]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+
+  \node[boxnode, text width=5.4cm] (team) at (0,3.0)
+    {\textbf{Founding team}\\{\scriptsize two founders, unpaid during the pilot}};
+
+  \node[boxnode, text width=5.6cm, align=left] (tech) at (-3.3,0.5)
+    {\textbf{Technology and operations}\\[1pt]
+     \thesisstudentone\\[3pt]
+     {\scriptsize $\bullet$~platform and matching engine}\\
+     {\scriptsize $\bullet$~hosting, security and backups}\\
+     {\scriptsize $\bullet$~payment and e-mail integration}};
+
+  \node[boxnode, text width=5.6cm, align=left] (prod) at (3.3,0.5)
+    {\textbf{Product and community}\\[1pt]
+     \thesisstudenttwo\\[3pt]
+     {\scriptsize $\bullet$~interface and languages}\\
+     {\scriptsize $\bullet$~moderation and user support}\\
+     {\scriptsize $\bullet$~partner desks and campus outreach}};
+
+  \node[storenode, dashed, text width=5.6cm] (adv) at (-3.3,-2.1)
+    {\textbf{Advisors}\\{\scriptsize academic supervisor; mentors of the
+     university incubator}};
+  \node[storenode, dashed, text width=5.6cm] (ext) at (3.3,-2.1)
+    {\textbf{External services}\\{\scriptsize hosting, e-mail and payment
+     providers; accountant from Phase~2}};
+
+  \draw[flowarrow] (team.south) -- ++(0,-0.55) -| (tech.north);
+  \draw[flowarrow] (team.south) -- ++(0,-0.55) -| (prod.north);
+
+\end{tikzpicture}
+\caption[Organization of the founding team]{Organization of the founding team for the demonstration and the
+pilot. Both founders share partner relations. Dashed boxes: support from
+outside the team.}
+\label{fig:org-chart}
+\end{figure}
+
+\subsection{Staffing by phase}
+
+Table~\ref{tab:headcount} shows who does what in each phase of
+Chapter~\ref{ch:finance}.
+
+\begin{table}[tb]
+\centering
+\caption{Who does what, by phase}
+\label{tab:headcount}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.6cm} X X X@{}}
+\toprule
+\textbf{Role} & \textbf{Phase 0 --- demonstration} & \textbf{Phase 1 --- pilot} & \textbf{Phase 2 --- company} \\
+\midrule
+Development and operation & Founders, unpaid & Founders, unpaid & Two salaried developers \\
+\addlinespace
+Moderation and support & Founders & Founders, through the console & The developers, then a moderator \\
+\addlinespace
+Partner relations and outreach & Founders & Founders & Founders \\
+\addlinespace
+Accounting and declarations & --- & Founders (auto-entrepreneur regime) & External accountant \\
+\midrule
+\textbf{Salaried staff} & \textbf{0} & \textbf{0} & \textbf{2} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Hiring follows measured revenue, not the calendar:
+
+\begin{itemize}
+  \item \textbf{No salary during the pilot.} The founders are paid only once
+        the pilot has measured how many people actually buy suggestions.
+  \item \textbf{A first salary} becomes possible when net revenue covers the
+        pilot's costs plus one minimum wage --- level~B of
+        Table~\ref{tab:breakeven}.
+  \item \textbf{Two developers} are hired in Phase~2, when the company is
+        formed; their cost is given in Table~\ref{tab:phase2-costs}. They are
+        paid from revenue or, once the pilot's figures support an application,
+        from external financing (Section~\ref{sec:partners}).
+  \item \textbf{A moderator} is added only when moderation and support take
+        more time than the developers can give while continuing to build.
+\end{itemize}
+
+\subsection{Moderation and support}
+
+Moderation in \projectname{} means handling exceptions, not reviewing every
+claim: claims are decided by the reporters themselves. The team intervenes when
+a report is spam or abusive, when an account behaves suspiciously, when a
+suggestion should be withdrawn, when a user asks for help, or when a payment
+needs checking. The administration console (Chapter~\ref{ch:prototype})
+provides each of these tools, and it records every action, with its author, in
+the same database transaction as the change itself. A reason is required
+whenever an action affects another person, such as a suspension or the removal
+of a report.
+
+Money is never moved by hand. Once live payments are enabled, a payment is
+settled only by the payment gateway's signed confirmation; a customer who is
+owed something receives a credit grant, which is recorded in their credit
+history with its justification.
+
+\section{Key partners}
+\label{sec:partners}
+
+Table~\ref{tab:partners} lists the partners the project depends on and the
+stage at which each one is needed.
+
+\begin{table}[tb]
+\centering
+\caption{Key partners}
+\label{tab:partners}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.3cm} X L{1.9cm}@{}}
+\toprule
+\textbf{Partner} & \textbf{Contribution to \projectname{}} & \textbf{Stage} \\
+\midrule
+Akli Mohand Oulhadj University of Bouira and its lost-property desk
+  & The pilot site: a bounded campus with an existing desk, which publishes
+    found items from the first day & Pilot \\
+\addlinespace
+Student clubs and university residences
+  & Outreach on campus: posters and messages in student groups & Pilot \\
+\addlinespace
+Other universities, more than 130 institutions~\cite{mesrs2025}
+  & The same model, repeated campus by campus & Extension \\
+\addlinespace
+Transport operators and stations: buses, trains, and the metro and tramway in
+Algiers
+  & Found items from the places where losses are most frequent & Extension \\
+\addlinespace
+Airports
+  & Established lost-property procedures and large numbers of objects
+  & Extension \\
+\addlinespace
+Municipalities and commercial centres
+  & Coverage beyond campuses and transport: objects found in the street and in
+    shops & Extension \\
+\addlinespace
+University incubator; Algeria Venture
+  & Mentoring, credibility and the path to the Startup
+    Label~\cite{startupdz} & Now \\
+\addlinespace
+ANADE
+  & Interest-free financing of up to 10 million DZD~\cite{anade2025}
+  & Phase~2 \\
+\addlinespace
+Hostarts and ICOSNET, Algerian hosts
+  & The servers, in Algiers; off-site copies, capacity by the hour and a
+    fallback host; all paid in dinars (Section~\ref{sec:data-hosting})
+  & Pilot \\
+\addlinespace
+Chargily Pay
+  & Credit packs sold in dinars by EDAHABIA or CIB card~\cite{chargily2026}
+  & Pilot \\
+\addlinespace
+Brevo
+  & Delivery of password-reset and verification e-mails~\cite{brevo2026}
+  & Pilot \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{How a partnership with an institution works}
+
+With an institution, the relationship is set out in a short written agreement
+covering five points: the staff member who publishes the items; what is
+published --- a photograph and a description of the object, never a person's
+details; the handover at the counter after an approved claim; posters at the
+desk with a QR code that links to the platform; and the figures \projectname{}
+shares with the institution, such as items published, claims received and
+objects returned. The agreement costs the institution nothing and asks it to
+change nothing in the way it physically handles objects. That low adoption
+cost is what makes the partnerships realistic (Chapter~\ref{ch:innovation}).
+
+\section{Organizing the public pilot}
+
+\subsection{From demonstration to pilot}
+
+The prototype demonstrates the whole cycle, from a report to a recovery. A
+public pilot with real users needs several things that a demonstration does
+not. Table~\ref{tab:readiness} separates what is already built from what must
+be completed before launch. Most of the remaining items are administrative; the
+technical ones are small additions to a working system --- an e-mail connector,
+a report button and the translation of notification texts --- and the setting up
+of the pilot's servers, with a load test.
+
+\begin{table}[tb]
+\centering
+\caption{Readiness for the public pilot}
+\label{tab:readiness}
+\small
+\begin{tabularx}{\textwidth}{@{}X L{5.8cm}@{}}
+\toprule
+\textbf{Requirement} & \textbf{Status} \\
+\midrule
+Full cycle: report, automatic matching, notification, claim, handover, closure
+  & Built and demonstrated \\
+\addlinespace
+Administration console with its audit log & Built \\
+\addlinespace
+Paid tier with its credit ledger & Built; payments run in simulated mode \\
+\addlinespace
+Deployment kit: HTTPS, automatic restarts, log rotation & Built and rehearsed \\
+\midrule
+Production and staging servers in Algeria, nightly off-site copies, monitoring
+  & To do: rent and configure them (Table~\ref{tab:infrastructure}) \\
+\addlinespace
+Load test of the web interface
+  & To do: measure how many visitors one server serves at the same time \\
+\addlinespace
+Delivery of password-reset and verification e-mails
+  & To do: an SMTP connector, then the Brevo free plan \\
+\addlinespace
+Live payments
+  & To do: auto-entrepreneur registration and a Chargily merchant account,
+    then a configuration change and a test payment \\
+\addlinespace
+Declaration to the ANPDP
+  & To do; hosting in Algeria avoids a transfer authorization
+    (Section~\ref{sec:data-hosting}) \\
+\addlinespace
+Terms of use, privacy notice and a support contact
+  & To do: pages to write and publish \\
+\addlinespace
+A button for users to report an abusive listing
+  & To do: today only the team can remove a listing \\
+\addlinespace
+Notifications written in the reader's language
+  & To do: they are currently generated in English \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Stages of the pilot}
+
+The pilot puts into practice the objectives of
+Chapter~\ref{ch:presentation} and the concentration strategy of
+Section~\ref{sec:marketing}: fill the found side first, then open to the public,
+in one place, before widening. Table~\ref{tab:pilot-stages} sets out its
+stages. Months are counted from the start of the pilot rather than given as
+dates, because the start depends on the administrative steps above.
+
+\begin{table}[htbp]
+\centering
+\caption{Stages of the public pilot}
+\label{tab:pilot-stages}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.4cm} L{1.6cm} X L{3.6cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{Months} & \textbf{Main actions} & \textbf{Condition to move on} \\
+\midrule
+Preparation & 1--2
+  & Registration and merchant account; declaration to the ANPDP; production
+    and staging servers with off-site copies, then a load test; e-mail
+    delivery; terms and privacy pages; agreement with the university's
+    lost-property desk
+  & Platform online; agreement signed \\
+\addlinespace
+Seeding & 3
+  & The desk publishes the items it holds; posters with a QR code at the desk,
+    in the faculties and in the residences
+  & Found items available before the public launch \\
+\addlinespace
+Campus launch & 4--6
+  & Opening to students and staff; weekly review of suggestions, claims and
+    moderation; live payments once the merchant account is active
+  & First recoveries recorded; first measured buying rate \\
+\addlinespace
+Consolidation & 7--12
+  & A second partner in Bouira; review of the matching weights using the
+    owners' verdicts; preparation of a second city, Algiers, and of the
+    regional infrastructure
+  & Measured figures replace the assumptions of Chapter~\ref{ch:finance};
+    decision on Phase~2 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Indicators}
+
+The pilot is judged on a small set of indicators, most of which the
+administration console already computes:
+
+\begin{itemize}
+  \item reports published, lost and found, and the balance between the two
+        sides;
+  \item the share of reports that receive more suggestions than the free
+        unlock covers --- the factor $o$ of Chapter~\ref{ch:finance};
+  \item the confirmation rate: the share of judged suggestions that owners
+        confirm, with the average confidence of confirmed and rejected ones;
+  \item approved claims and objects recovered;
+  \item the buying rate --- the factor $b$ of Chapter~\ref{ch:finance} --- and
+        revenue;
+  \item processing health: reports waiting in the matching queue or failed.
+\end{itemize}
+
+The first and the last are operational. The others are the figures that an
+investor or a financing body would ask to see before Phase~2.
+
+\section{Operational risks}
+
+Most of the risks the pilot faces are not technical. The platform has already
+run the whole cycle, from a report to a recovery, on its own data. What can go
+wrong in front of real users is that too few people take part, that someone
+abuses the service, or that an administrative step takes longer than planned.
+Table~\ref{tab:risks} lists these risks with the response to each one, which is
+either already built into the platform or scheduled in
+Table~\ref{tab:pilot-stages}.
+
+%  A longtable rather than a float: it stays inside its own section instead of
+%  drifting into the conclusion, and it can continue on the next page, which a
+%  table this long needs once the pilot-stages table takes the top of a page.
+%  Not being a float, it does not get the single spacing that setspace gives
+%  real floats, so that is restored by hand inside a group.
+{\singlespacing\small
+\begin{longtable}{@{}L{4.0cm} p{\dimexpr\textwidth-4.0cm-2\tabcolsep\relax}@{}}
+\caption{Operational risks and responses}\label{tab:risks}\\
+\toprule
+\textbf{Risk} & \textbf{Response} \\
+\midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\footnotesize\itshape Table~\ref{tab:risks}, continued}\\
+\toprule
+\textbf{Risk} & \textbf{Response} \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+Too few reports in one area to produce suggestions
+  & Fill the found side through partner desks before the public launch, and
+    concentrate on one campus before widening \\
+\addlinespace
+A false claim, or an impostor at the handover
+  & A verification question chosen by the reporter; claims ranked on evidence
+    the platform can check; approval by the reporter; one pending claim per
+    person; proof checked at the desk or in a public place; suspension of
+    abusive accounts \\
+\addlinespace
+A claimant who offers more money to be chosen
+  & One reward amount per category, hidden from the finder until a claim is
+    approved; money offers refused in claims and lost reports; the reward paid
+    only after the object has changed hands \\
+\addlinespace
+An owner who does not pay the promised reward
+  & The finder reports it in the application; the owner is notified, and the
+    report appears in the evidence shown on the owner's future claims \\
+\addlinespace
+Spam or abusive listings
+  & Removal by a moderator, with a recorded reason; a report button for users
+    is planned before the pilot \\
+\addlinespace
+A failed server or supplier; lost data
+  & A staging server that can take over; nightly encrypted copies at a second
+    supplier, restored as a test every month; a kit that reinstalls the
+    platform on any Linux server; from the regional level, two of each critical
+    server \\
+\addlinespace
+Merchant account delayed
+  & Every free function keeps working, and the founders carry the running
+    costs until revenue starts (Chapter~\ref{ch:finance}) \\
+\addlinespace
+Non-compliance with the personal-data law
+  & Declaration to the ANPDP before launch; hosting in Algeria, so that the
+    only transfer abroad to authorize is the e-mail service \\
+\addlinespace
+A small team that depends on two people
+  & The system starts with a single command and is covered by an automated
+    test suite (Chapter~\ref{ch:prototype}), so a new developer can take it
+    over quickly \\
+\end{longtable}
+}
+
+\section{Conclusion}
+
+Three points summarize how \projectname{} is produced and organized.
+
+\paragraph{The service is produced mainly by software, on rented servers.}
+Matching a report takes about six-tenths of a second of processing, and
+physical objects never pass through the platform, so there is no stock, no
+premises and no logistics. What grows with activity is the infrastructure: from
+two servers for the pilot, at about 12\,800~DZD a month, to eleven for a
+national service, at about 127\,000~DZD --- all in Algeria, all paid in dinars,
+each step rented only when the measured activity requires it. Per report, that
+cost falls as the platform grows.
+
+\paragraph{People are needed for decisions and relationships.} The owners
+judge the suggestions and the reporters approve the claims; the team handles
+the exceptions and, above all, signs the partners that fill the found side of
+the platform.
+
+\paragraph{The path to the pilot is concrete.} What remains to be done is
+listed in Table~\ref{tab:readiness}. It is mostly administrative, and the
+technical work is small. The real uncertainty is commercial --- how many people
+will report, and how many will buy --- and the pilot is organized precisely to
+measure it.

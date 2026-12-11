@@ -1,0 +1,175 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%  Visual style: a centred "Chapter N" label above the chapter title, and a
+%  running header reading "Chapter N. Title".
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+% --- Palette -------------------------------------------------------------
+\definecolor{uamobblue}{RGB}{20,60,110}
+\definecolor{rulegray}{RGB}{120,120,120}
+\definecolor{codebg}{RGB}{247,247,249}
+\definecolor{codekw}{RGB}{20,60,140}
+\definecolor{codestr}{RGB}{140,40,40}
+\definecolor{codecmt}{RGB}{100,110,100}
+\definecolor{todoborder}{RGB}{176,58,46}
+\definecolor{todobg}{RGB}{253,245,244}
+
+% --- Chapter headings ----------------------------------------------------
+%  Numbered: "Chapter N" on its own line, the title under it, a rule below.
+%  Unnumbered (Abstract, Contents, Conclusion, Bibliography...): the same
+%  title and rule without the label, so every chapter opening lines up.
+\titleformat{\chapter}[display]
+  {\normalfont\centering}
+  {\Large\scshape\color{uamobblue}\chaptertitlename~\thechapter}
+  {8pt}
+  {\huge\bfseries}
+  [\vspace{6pt}{\color{rulegray}\titlerule[0.8pt]}]
+\titleformat{name=\chapter,numberless}[display]
+  {\normalfont\centering}
+  {}
+  {0pt}
+  {\huge\bfseries}
+  [\vspace{6pt}{\color{rulegray}\titlerule[0.8pt]}]
+\titlespacing*{\chapter}{0pt}{10pt}{30pt}
+
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{uamobblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}{\thesubsection}{0.8em}{}
+
+% --- Table columns -------------------------------------------------------
+%  Text in narrow table columns is set ragged-right: justified, it opens wide
+%  gaps between words and hyphenates short labels. L{width} is the fixed-width
+%  version; every tabularx X column gets the same treatment.
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+%  For cells that open with a list: treat the cell like the top of a minipage,
+%  so the first item sits on the same line as the row's label instead of one
+%  line below it.
+\makeatletter
+\newcommand{\cellstartslist}{\@minipagetrue}
+\makeatother
+\renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% --- Lists ---------------------------------------------------------------
+%  One indentation and spacing for every list in the body. Lists inside table
+%  cells set their own, tighter values.
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=3pt}
+
+% --- Page breaking -------------------------------------------------------
+%  Never leave a single line of a paragraph alone at the top or the bottom of
+%  a page.
+\widowpenalty=10000
+\clubpenalty=10000
+
+% --- Line breaking -------------------------------------------------------
+%  Long identifiers set in typewriter (model names, column names) cannot be
+%  hyphenated; a little emergency stretch lets TeX break before them instead of
+%  pushing them into the margin.
+\setlength{\emergencystretch}{2em}
+
+% --- Running headers -----------------------------------------------------
+%  fancyhdr warns if the header box is shorter than its content; 15pt clears
+%  the 12pt body font without leaving a gap.
+%  Two named styles, each setting all of its own fields when it is used:
+%  `thesis` for body pages ("Chapter N. Title" and the page number above a
+%  rule), `plain` for chapter openings and the front matter (page number
+%  centred below). Setting the fields outside a style, and switching with
+%  \pagestyle{fancy}, let the front matter's plain fields overwrite the body's
+%  and the running headers vanished.
+\setlength{\headheight}{15pt}
+\fancypagestyle{thesis}{%
+  \fancyhf{}%
+  \fancyhead[L]{\small\nouppercase{\leftmark}}%
+  \fancyhead[R]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}%
+}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+\pagestyle{thesis}
+
+% --- Table of contents depth --------------------------------------------
+\setcounter{tocdepth}{2}
+\setcounter{secnumdepth}{3}
+
+% --- Listings ------------------------------------------------------------
+\lstdefinestyle{thesis}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{codekw}\bfseries,
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecmt}\itshape,
+  numbers=left,
+  numberstyle=\ttfamily\tiny\color{rulegray},
+  numbersep=8pt,
+  frame=single,
+  rulecolor=\color{rulegray},
+  framesep=5pt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=2,
+  captionpos=b,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=14pt,
+  aboveskip=12pt,
+  belowskip=12pt,
+}
+\lstset{style=thesis}
+\renewcommand{\lstlistingname}{Listing}
+
+% --- TikZ shared node styles --------------------------------------------
+\tikzset{
+  boxnode/.style={
+    draw=uamobblue, fill=uamobblue!5, rounded corners=2pt,
+    align=center, font=\footnotesize, inner sep=5pt, minimum height=9mm,
+  },
+  storenode/.style={
+    draw=rulegray, fill=black!3, rounded corners=2pt,
+    align=center, font=\footnotesize, inner sep=5pt, minimum height=9mm,
+  },
+  flowarrow/.style={-{Stealth[length=5pt]}, draw=rulegray, thick},
+  edgelabel/.style={font=\scriptsize\itshape, fill=white, inner sep=1.5pt},
+  % --- entity-relationship diagram (Chapter 5) ---
+  entity/.style={
+    draw=uamobblue, fill=uamobblue!7, rounded corners=2pt, align=left,
+    font=\scriptsize, inner sep=4pt, text width=30mm,
+  },
+  weakentity/.style={entity, draw=rulegray, fill=black!3},
+  relline/.style={draw=rulegray, thick},
+  card/.style={font=\tiny, fill=white, inner sep=1pt},
+  % --- use-case diagram (Chapter 5) ---
+  %  Stick-figure actor, drawn rather than imported so no font or image is
+  %  needed. Place with:  \pic (name) at (x,y) {actor};
+  actor/.pic={
+    \draw[thick, draw=uamobblue] (0,0) circle (2.2mm);
+    \draw[thick, draw=uamobblue] (0,-2.2mm) -- (0,-8mm);
+    \draw[thick, draw=uamobblue] (-3.5mm,-4.6mm) -- (3.5mm,-4.6mm);
+    \draw[thick, draw=uamobblue] (0,-8mm) -- (-3mm,-13mm);
+    \draw[thick, draw=uamobblue] (0,-8mm) -- (3mm,-13mm);
+  },
+  usecase/.style={
+    draw=uamobblue, fill=uamobblue!5, ellipse, align=center,
+    font=\tiny, inner sep=2pt, minimum width=26mm, minimum height=7mm,
+  },
+  systemframe/.style={draw=rulegray, dashed, rounded corners=3pt},
+  % --- sequence diagram (Chapter 5) ---
+  lifeline/.style={draw=rulegray, dashed},
+  actorbox/.style={
+    draw=uamobblue, fill=uamobblue!7, rounded corners=2pt,
+    font=\scriptsize, inner sep=3pt, minimum width=20mm, align=center,
+  },
+  activation/.style={draw=uamobblue, fill=uamobblue!20, minimum width=2.4mm},
+  msg/.style={-{Stealth[length=4pt]}, draw=uamobblue!80},
+  retmsg/.style={-{Stealth[length=4pt]}, draw=rulegray, dashed},
+  msglabel/.style={font=\tiny, above, inner sep=1.5pt},
+  % --- business model canvas (Chapter 7) ---
+  bmcblock/.style={
+    draw=rulegray, fill=uamobblue!4, align=left, font=\tiny,
+    inner sep=3pt, text width=28mm, minimum height=30mm, anchor=north west,
+  },
+  bmctitle/.style={font=\tiny\bfseries\color{uamobblue}},
+}

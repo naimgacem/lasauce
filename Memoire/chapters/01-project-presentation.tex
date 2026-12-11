@@ -1,0 +1,256 @@
+\chapter{Project Presentation}
+\label{ch:presentation}
+
+This chapter presents the project: the problem it addresses and the idea behind
+\projectname{}, the values it offers its users, the team that carries it, its
+short- and long-term objectives, and the phases of its implementation.
+
+\section{The project idea}
+
+Losing an everyday item can cause a problem far greater than its price:
+identity papers take time to replace, a phone may hold years of photographs,
+and lost keys can leave a household locked out. When someone finds a lost item,
+they may be willing to return it, yet the owner and finder can be in the same
+city without learning about one another's report.
+
+In Algeria, people looking for lost property generally rely on three channels:
+
+\begin{itemize}
+  \item \textbf{Physical lost-property desks} at transport hubs, universities
+        and municipalities. Their records are separate, so owners must search
+        in person, one office at a time.
+  \item \textbf{Social-media groups}, where unstructured posts can quickly get
+        buried in the feed and become hard to find later.
+  \item \textbf{Word of mouth}, which rarely reaches beyond a person's
+        immediate community.
+\end{itemize}
+
+These channels leave owners and finders to make the comparison themselves.
+\projectname{} addresses this gap by automatically comparing lost-item reports
+with found-item reports. Users submit a guided report with a description,
+category, colour, brand, wilaya, place and date, with optional photographs.
+The platform compares the meaning of the descriptions and the visual
+appearance of the photographs, then ranks potential matches and explains the
+reasons behind each suggestion.
+When a match is strong, both users are notified.
+
+Matching works across Arabic, French and English, so reports can be compared
+even when they use different languages or wording. A match does not reveal
+contact details: the person who reported the item reviews the claimant's
+answer to a verification question and approves any exchange of identities.
+
+The service is designed for smartphone browsers and requires no installation.
+Algeria had 36.2~million internet users at the start of 2025, with internet
+penetration of 76.9\,\%~\cite{datareportal2025}; mobile subscriptions accounted
+for 88.71\,\% of internet subscriptions in the second quarter of
+2025~\cite{arpce2025}.
+
+\section{Proposed values}
+
+\begin{itemize}
+  \item \textbf{Automatic matching.} Each lost report is compared with found
+        reports, and each found report with lost reports. New reports enter the
+        matching process automatically, so users do not have to search every
+        desk or group themselves.
+
+  \item \textbf{Matching across languages.} The system compares meaning across
+        Arabic, French and English, allowing users to describe an item in the
+        language they know best.
+
+  \item \textbf{Images as evidence.} Photographs provide another way to find
+        potential matches. A useful image can surface a report even when its
+        written description is brief.
+
+  \item \textbf{Suggestions users can assess.} Each suggestion includes a
+        confidence score, shown as a percentage, and reasons supporting the
+        match. Users can weigh this evidence alongside details the system cannot
+        verify.
+
+  \item \textbf{Privacy and owner control.} A suggested match does not reveal
+        contact details. The claimant answers a verification question chosen
+        by the person who reported the item, who reviews the answer and decides
+        whether to share contact information.
+
+  \item \textbf{Coverage across Algeria.} The prototype supports the 58 wilayas
+        in its current location list. Wilaya and place agreement contribute to
+        match ranking; support for the newer wilayas remains future work.
+
+  \item \textbf{Access from a phone.} The service works in a smartphone browser
+        without requiring an app installation. Its interface is available in
+        English, French and Arabic, including a right-to-left Arabic layout.
+
+  \item \textbf{Free core service with credit-based unlocks.} Reporting,
+        browsing, searching and claiming are free. Each account receives one free
+        match unlock; additional match details use credits, with packs starting
+        at 200~DZD. The models run on Sabtou's own infrastructure, avoiding
+        per-request AI-provider fees. The prototype's checkout uses simulated
+        payments; live payment processing is planned for the public pilot.
+\end{itemize}
+
+\section{The team}
+
+\subsection{Student 1: \thesisstudentone}
+
+Master~2 student in Computer Science, specialty \thesisspecialty{}, at Akli
+Mohand Oulhadj University of Bouira, with a focus on full-stack web development
+and applied machine learning.
+
+Main roles and competencies:
+
+\begin{itemize}
+  \item Designed the overall system architecture --- the modular-monolith
+        backend, the separation of model inference onto a background worker, and
+        the choice to hold vectors in the primary database alongside relational
+        data.
+  \item Implemented the backend: a versioned REST API over FastAPI, the
+        asynchronous data layer, ten database migrations, authentication with
+        rotating refresh tokens, and the image ingestion pipeline.
+  \item Designed and implemented the multimodal matching engine: embedding
+        generation, two-route candidate retrieval, score fusion, similarity
+        calibration and the confidence model.
+  \item Built the front-end application in Next.js and TypeScript, including the
+        trilingual interface and its right-to-left layout.
+  \item Built the paid matching tier (credit ledger and payment gateway
+        integration), the finder's reward and the administration console.
+  \item Packaged the system with Docker Compose and wrote the production
+        deployment kit, with automatic HTTPS, rehearsed end to end on the
+        development machine.
+\end{itemize}
+
+\subsection{Student 2: \thesisstudenttwo}
+Main roles and competencies:
+\begin{itemize}
+  \item Extended the interface to three languages: translated and wired the
+        Arabic, French and English texts of the application.
+  \item Designed the switch between the light and dark themes.
+  \item Revised the matching score in October 2026 --- how photographs that
+        disagree lower a score, and how the details close the remaining
+        distance --- and made a report be matched again when its date or
+        wilaya changes.
+  \item Added the presentation film of the home page, narrated in Arabic,
+        French and English, with its video player.
+  \item Checked the written thesis against the implementation (October 2026).
+\end{itemize}
+
+\section{Project objectives}
+
+The core prototype is implemented. The objectives below focus on validating it
+with real users, preparing a reliable public pilot, and expanding the service
+in response to user needs.
+
+\subsection{Short-term objectives (first 12 months of the public pilot)}
+
+\begin{itemize}
+  \item \textbf{Move from demonstration to a supervised pilot.} Establish a
+        dependable public deployment and operate the first pilot with Akli
+        Mohand Oulhadj University of Bouira. Use the campus as the initial
+        recruitment and partnership site, working with its lost-property desk.
+
+  \item \textbf{Populate both sides of the service.} Work with campus and other
+        institutional lost-property desks, with their agreement, to bring
+        found-item reports into the shared pool. At the same time, help people
+        report lost items so that both sides can generate useful matches.
+
+  \item \textbf{Build local report density.} Concentrate outreach in the pilot
+        community and set targets for active lost and found reports. Track how
+        often these reports receive useful suggestions alongside registrations.
+
+  \item \textbf{Measure matching and recovery outcomes.} Record owner
+        confirmations and rejections, precision among notified suggestions,
+        approved claims and items marked as recovered. Break down the results by
+        language and category as the pilot produces enough reports.
+
+  \item \textbf{Improve scoring with pilot feedback.} Use owner verdicts to
+        assess confidence calibration and refine the matching weights. Evaluate
+        learned scoring when enough labelled examples are available for a
+        meaningful comparison with the current model.
+
+  \item \textbf{Enable live payments.} Complete the planned auto-entrepreneur
+        registration and Chargily merchant onboarding to move the credit
+        checkout from simulated transactions to live payments. Keep costs and
+        operating assumptions consistent with Chapter~\ref{ch:finance}.
+
+  \item \textbf{Make the service easy to find when it is needed.} Improve
+        search-engine visibility and build referral partnerships with
+        universities, transport operators and municipalities, so people can
+        find Sabtou when they need to report or search for an item.
+\end{itemize}
+
+\subsection{Long-term objectives (two to five years after pilot launch)}
+
+\begin{itemize}
+  \item \textbf{Keep geographic coverage current.} Add newly established
+        wilayas to the location list and focus outreach on high-population urban
+        areas and institutions where local report density can support matching.
+
+  \item \textbf{Integrate institutional registers.} Move partner lost-property
+        desks --- universities, transport operators, airports, municipalities
+        --- into the shared pool through agreed data-sharing arrangements, so
+        that a citizen's report can be compared with institutional holdings.
+
+  \item \textbf{Assess the case for a native mobile application.} Use pilot
+        feedback to determine whether camera-first reporting, offline support or
+        push notifications justify a separate app beyond the existing
+        smartphone-friendly website.
+
+  \item \textbf{Improve matching for different item categories.} Use pilot
+        feedback to test whether the balance between text and image evidence
+        should vary across the existing categories, such as phones, bags, keys
+        and documents. Add categories when user needs and available examples
+        support them.
+
+  \item \textbf{Build a trusted national service.} Grow through institutional
+        partnerships and measure progress by verified items returned to their
+        owners, as well as by active users.
+
+  \item \textbf{Achieve financial sustainability.} Keep reporting, browsing,
+        searching and claims free, with revenue from optional match unlocks as
+        described in Chapter~\ref{ch:finance}. Formalize the business and seek
+        the national Startup Label when the service's scale and financing needs
+        justify incorporation~\cite{startupdz}.
+\end{itemize}
+
+\section{Project implementation phases}
+
+The project took approximately one year, from December to the following
+December. Table~\ref{tab:implementation-phases} summarizes the main phases of
+work. Design, implementation and testing overlapped, so the phases describe the
+sequence and outcomes of the work rather than fixed weekly durations.
+
+\begin{table}[htbp]
+\centering
+\caption{Main phases of project implementation}
+\label{tab:implementation-phases}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+\textbf{Phase} & \textbf{Work completed} \\
+\midrule
+Planning and architecture
+  & Defined the project scope, data model and system architecture. \\
+Core platform
+  & Implemented authentication, the multilingual interface, item reports,
+    image uploads, browsing and search. \\
+Matching engine
+  & Added multilingual text and image embeddings, background processing,
+    candidate retrieval, scoring, explanations and notifications. \\
+Claims and operations
+  & Added the verification-based claim process, the finder's reward,
+    credit-based match unlocks, simulated checkout and administration
+    tools. \\
+Evaluation and delivery
+  & Evaluated the prototype, measured its resource use and prepared the
+    deployment configuration and thesis documentation. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+\projectname{} answers a simple problem --- owners and finders who never learn
+of each other's reports --- with a service that compares reports automatically,
+across three languages and with photographs, and that protects contact details
+behind a verification step. The prototype is built; the objectives that remain
+are to validate it with real users in a supervised pilot at Akli Mohand
+Oulhadj University of Bouira, and then to grow it into a national service. The
+next chapter sets out what is new in this approach.
