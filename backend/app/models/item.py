@@ -21,6 +21,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Index,
+    Integer,
     SmallInteger,
     String,
     Text,
@@ -133,6 +134,12 @@ class Item(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False
     )
 
+    #  The Sabtou reward the owner offers, in whole DZD, snapshotted from the
+    #  fixed scale in `core/rewards.py` when offered. Null = no reward. Lost
+    #  reports only (CHECK below), and locked once the report has a suggested
+    #  match or a claim, so it can't be raised or withdrawn after the fact.
+    reward_dzd: Mapped[int | None] = mapped_column(Integer, nullable=True)
+
     closed_reason: Mapped[ItemClosedReason | None] = mapped_column(
         Enum(ItemClosedReason, name="item_closed_reason"), nullable=True
     )
@@ -155,6 +162,10 @@ class Item(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             + ", ".join(repr(v) for v in PROCESSING_STATUS_VALUES)
             + ")",
             name="processing_status",  # naming convention -> ck_items_processing_status
+        ),
+        CheckConstraint(
+            "reward_dzd IS NULL OR (type = 'lost' AND reward_dzd > 0)",
+            name="reward_lost_only",  # -> ck_items_reward_lost_only
         ),
         Index("ix_items_type_status", "type", "status"),
         Index("ix_items_user_id", "user_id"),

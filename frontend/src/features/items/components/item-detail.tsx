@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, Trash2 } from "lucide-react";
+import { ArrowLeft, HandCoins, Trash2 } from "lucide-react";
 
 import { Spinner } from "@/components/feedback/loading";
 import { Button } from "@/components/ui/button";
@@ -22,12 +22,13 @@ import {
   ItemStatusBadge,
   ItemTypeBadge,
   ProcessingBadge,
+  RewardBadge,
 } from "@/features/items/components/item-badges";
 import { ItemGallery } from "@/features/items/components/item-gallery";
 import { useWithdrawItem } from "@/features/items/hooks/use-items";
 import { MatchPanel } from "@/features/matches/components/match-panel";
 import { wilayaName } from "@/lib/algeria-wilayas";
-import { formatDate, formatRelative } from "@/lib/format";
+import { formatDate, formatPrice, formatRelative } from "@/lib/format";
 import { ROUTES } from "@/lib/routes";
 import type { Item } from "@/types/item";
 
@@ -62,6 +63,7 @@ function Fact({ label, value }: { label: string; value: React.ReactNode }) {
  */
 export function ItemDetail({ item }: { item: Item }) {
   const t = useTranslations("item");
+  const tr = useTranslations("reward");
   const locale = useLocale();
   const { user } = useSession();
   const withdraw = useWithdrawItem();
@@ -128,6 +130,7 @@ export function ItemDetail({ item }: { item: Item }) {
               <ItemTypeBadge type={item.type} />
               <ItemStatusBadge status={item.status} />
               <ProcessingBadge status={item.processing_status} />
+              <RewardBadge amount={item.type === "lost" ? item.reward_dzd : null} />
             </div>
             {/* A notch below heading-1 on desktop: in a 24rem column the full
                 size turns an ordinary title into three stacked lines. */}
@@ -167,6 +170,22 @@ export function ItemDetail({ item }: { item: Item }) {
               value={formatRelative(item.created_at, locale)}
             />
           </dl>
+
+          {/* The owner's promise, stated once and plainly: a finder deciding
+              whether to come forward should not have to guess the terms. */}
+          {item.type === "lost" && item.reward_dzd ? (
+            <div className="flex items-start gap-3 rounded-xl border border-premium-ink/25 bg-premium-muted p-4">
+              <HandCoins className="mt-0.5 h-5 w-5 shrink-0 text-premium-ink" aria-hidden />
+              <div className="min-w-0 space-y-0.5">
+                <p className="text-body-sm font-medium text-premium-ink">
+                  {tr("detailTitle", {
+                    amount: formatPrice(item.reward_dzd, "dzd", locale),
+                  })}
+                </p>
+                <p className="text-caption text-muted-foreground">{tr("detailBody")}</p>
+              </div>
+            </div>
+          ) : null}
 
           {/* The visitor's one action. The owner's side of the loop lives
               under the photo instead. */}

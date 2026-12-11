@@ -41,6 +41,9 @@ class ItemBase(BaseModel):
 
 class ItemCreate(ItemBase):
     type: ItemType
+    #  The owner offers the Sabtou reward. Lost reports only. No amount is
+    #  accepted: it comes from the fixed scale for the category (core/rewards.py).
+    reward_offered: bool = False
 
 
 class ItemUpdate(BaseModel):
@@ -57,6 +60,8 @@ class ItemUpdate(BaseModel):
     longitude: float | None = Field(default=None, ge=-180, le=180)
     lost_or_found_at: dt.datetime | None = None
     claim_questions: list[str] | None = Field(default=None, max_length=2)
+    #  Changeable only until the report has a suggested match or a claim.
+    reward_offered: bool | None = None
 
 
 class ItemRead(BaseModel):
@@ -79,6 +84,8 @@ class ItemRead(BaseModel):
     longitude: float | None
     lost_or_found_at: dt.datetime
     claim_questions: list[str]
+    #  The Sabtou reward offered by the owner, in whole DZD. Null = none.
+    reward_dzd: int | None = None
     closed_reason: ItemClosedReason | None
     closed_at: dt.datetime | None
     images: list[ItemImageRead] = []

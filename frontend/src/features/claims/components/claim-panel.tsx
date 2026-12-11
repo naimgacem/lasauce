@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { useSession } from "@/features/auth/hooks/use-session";
 import { ClaimDialog } from "@/features/claims/components/claim-dialog";
 import { ContactReveal } from "@/features/claims/components/contact-reveal";
+import { HandoverPanel } from "@/features/claims/components/handover-panel";
 import { useMyClaims, useWithdrawClaim } from "@/features/claims/hooks/use-claims";
 import { formatRelative } from "@/lib/format";
 import { loginWithNext, ROUTES } from "@/lib/routes";
@@ -56,11 +57,14 @@ export function ClaimPanel({ item }: { item: Item }) {
   // ── Approved: the payoff ─────────────────────────────────────────────────
   if (mine?.status === "approved" && mine.contact) {
     return (
-      <ContactReveal
-        contact={mine.contact}
-        heading={t("approvedHeading")}
-        note={t("approvedNote")}
-      />
+      <div className="space-y-4">
+        <ContactReveal
+          contact={mine.contact}
+          heading={t("approvedHeading")}
+          note={t("approvedNote")}
+        />
+        <HandoverPanel claim={mine} itemId={item.id} />
+      </div>
     );
   }
 

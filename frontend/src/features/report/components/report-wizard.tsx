@@ -149,6 +149,7 @@ export function ReportWizard() {
           : [],
         location_text: draft.location_text || null,
         lost_or_found_at: new Date(draft.lost_or_found_at).toISOString(),
+        reward_offered: type === "lost" ? Boolean(draft.reward_offered) : undefined,
       });
     } catch {
       // useCreateItem's onError already surfaced the reason; stay on review so

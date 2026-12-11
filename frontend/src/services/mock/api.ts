@@ -188,6 +188,10 @@ export const mockApi: Api = {
         location_text: payload.location_text ?? null,
         wilaya_code: payload.wilaya_code ?? null,
         claim_questions: payload.claim_questions ?? [],
+        reward_dzd:
+          payload.type === "lost" && payload.reward_offered
+            ? (findCategory(payload.category_id)?.reward_dzd ?? 500)
+            : null,
         latitude: payload.latitude ?? null,
         longitude: payload.longitude ?? null,
         lost_or_found_at: payload.lost_or_found_at,
@@ -367,6 +371,26 @@ export const mockApi: Api = {
       Object.assign(claim, {
         status: "withdrawn",
         resolved_at: new Date().toISOString(),
+      });
+      return claim;
+    },
+    async confirmReturn(id) {
+      await delay();
+      const claim = claims.find((c) => c.id === id);
+      if (!claim) throw notFound("Claim");
+      const now = new Date().toISOString();
+      Object.assign(claim, { returned_at: now });
+      const item = items.find((i) => i.id === claim.item_id);
+      if (item) Object.assign(item, { status: "closed", closed_reason: "recovered", closed_at: now });
+      return claim;
+    },
+    async settleReward(id, received) {
+      await delay();
+      const claim = claims.find((c) => c.id === id);
+      if (!claim) throw notFound("Claim");
+      Object.assign(claim, {
+        reward_status: received ? "paid" : "unpaid",
+        reward_settled_at: new Date().toISOString(),
       });
       return claim;
     },

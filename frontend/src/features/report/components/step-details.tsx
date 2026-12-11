@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { HandCoins } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
@@ -22,9 +23,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  flattenCategories,
+  useCategories,
+} from "@/features/categories/hooks/use-categories";
 import { useDetailsSchema, type DetailsValues } from "@/features/report/schemas";
 import { wilayasFor } from "@/lib/algeria-wilayas";
+import { formatPrice } from "@/lib/format";
 import type { ReportDraft } from "@/store/draft.store";
 import type { ItemType } from "@/types/item";
 
@@ -48,8 +55,18 @@ export function StepDetails({
 }) {
   const t = useTranslations("report");
   const tc = useTranslations("common");
+  const tr = useTranslations("reward");
   const locale = useLocale();
   const detailsSchema = useDetailsSchema();
+  // The reward is fixed by category; "Not sure" falls back to "Other", as the
+  // server does, so the amount shown here is the amount that gets promised.
+  const { data: categories } = useCategories();
+  const flat = flattenCategories(categories);
+  const rewardCategory =
+    flat.find((c) => c.id === draft.category_id) ?? flat.find((c) => c.slug === "other");
+  const rewardAmount = rewardCategory?.reward_dzd
+    ? formatPrice(rewardCategory.reward_dzd, "dzd", locale)
+    : "—";
   const form = useForm<DetailsValues>({
     resolver: zodResolver(detailsSchema),
     defaultValues: {
@@ -59,6 +76,7 @@ export function StepDetails({
       wilaya_code: draft.wilaya_code,
       location_text: draft.location_text ?? "",
       claim_question: draft.claim_question ?? "",
+      reward_offered: draft.reward_offered ?? false,
       color: draft.color ?? "",
       brand: draft.brand ?? "",
     },
@@ -260,6 +278,38 @@ export function StepDetails({
               </FormItem>
             )}
           />
+
+          {type === "lost" ? (
+            <FormField
+              control={form.control}
+              name="reward_offered"
+              render={({ field }) => (
+                <FormItem className="rounded-xl border border-premium-ink/25 bg-premium-muted/60 p-4 sm:col-span-2">
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="min-w-0 space-y-1">
+                      <FormLabel className="flex items-center gap-2 text-premium-ink">
+                        <HandCoins className="h-4 w-4 shrink-0" aria-hidden />
+                        {tr("offerLabel")}
+                      </FormLabel>
+                      <FormDescription>
+                        {tr("offerBody", { amount: rewardAmount })}
+                      </FormDescription>
+                      <p className="text-caption text-muted-foreground">
+                        {tr("offerLocked")}
+                      </p>
+                    </div>
+                    <FormControl>
+                      <Switch
+                        checked={Boolean(field.value)}
+                        onCheckedChange={field.onChange}
+                        aria-label={tr("offerLabel")}
+                      />
+                    </FormControl>
+                  </div>
+                </FormItem>
+              )}
+            />
+          ) : null}
         </div>
       </form>
     </Form>

@@ -7,6 +7,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 import { useRouter } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
 import { itemKeys } from "@/lib/query-keys";
@@ -52,6 +53,7 @@ export function useItem(id: string, options?: { initialData?: Item }) {
  */
 export function useCreateItem() {
   const queryClient = useQueryClient();
+  const tr = useTranslations("reward");
 
   return useMutation({
     mutationFn: (payload: CreateItemPayload) => api.items.create(payload),
@@ -59,8 +61,19 @@ export function useCreateItem() {
       queryClient.invalidateQueries({ queryKey: itemKeys.lists() });
       queryClient.setQueryData(itemKeys.detail(item.id), item);
     },
-    onError: (error) => toast.error(error.message),
+    // A reward written into the text is refused server-side: say how to fix it
+    // in the user's language rather than echo the English message.
+    onError: (error) =>
+      toast.error(
+        isMoneyOffer(error) ? tr("reportMoneyError") : error.message,
+      ),
   });
+}
+
+/** The server's "no bidding in free text" refusal (`details.reason`). */
+export function isMoneyOffer(error: unknown): boolean {
+  const details = (error as { details?: Record<string, unknown> } | null)?.details;
+  return details?.reason === "money_offer";
 }
 
 /** Attach photos to an existing item. */

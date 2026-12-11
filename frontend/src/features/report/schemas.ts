@@ -28,6 +28,8 @@ export function useDetailsSchema() {
      * exchanged. Public, so it must not give the answer away — the UI says so.
      */
     claim_question: z.string().trim().max(300, t("claimQuestionTooLong")).optional().or(z.literal("")),
+    /** Lost reports only. A yes/no: the amount is fixed per category. */
+    reward_offered: z.boolean().optional(),
   });
 }
 

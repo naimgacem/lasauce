@@ -14,12 +14,20 @@ import uuid
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import ConflictError, NotFoundError, PermissionDeniedError
+from app.core.exceptions import (
+    ConflictError,
+    NotFoundError,
+    PermissionDeniedError,
+    ValidationError,
+)
 from app.core.logging import get_logger
+from app.core.rewards import mentions_money_offer, reward_for
 from app.models.item import Item, ItemClosedReason, ItemStatus, ItemType
 from app.models.user import User, UserRole
 from app.repositories.category import CategoryRepository
+from app.repositories.claim import ClaimRepository
 from app.repositories.item import ItemRepository
+from app.repositories.match import MatchRepository
 from app.schemas.item import ItemCreate, ItemUpdate
 from app.services.queue import JobQueue
 
@@ -43,6 +51,11 @@ EMBEDDING_RELEVANT_FIELDS = frozenset(
 #  alone — re-embedding an unchanged description would be wasted work.
 MATCHING_RELEVANT_FIELDS = frozenset({"lost_or_found_at", "wilaya_code"})
 
+REWARD_IN_TEXT_MESSAGE = (
+    "Leave the reward out of the text. Tick the Sabtou reward option instead: "
+    "its amount is fixed for each category, so no one can outbid anyone."
+)
+
 
 class ItemService:
     def __init__(self, session: AsyncSession, queue: JobQueue | None = None) -> None:
@@ -56,6 +69,36 @@ class ItemService:
     async def _require_category_exists(self, category_id: uuid.UUID | None) -> None:
         if category_id is not None and await self.categories.get(category_id) is None:
             raise NotFoundError("Category not found")
+
+    async def _reward_amount(self, category_id: uuid.UUID | None) -> int:
+        """The fixed reward for a category; the owner never sets the figure."""
+        category = await self.categories.get(category_id) if category_id else None
+        return reward_for(category.slug if category else None)
+
+    async def _reward_locked(self, item: Item) -> bool:
+        """Once anyone could have seen the reward and acted on it, it stays put.
+
+        A suggested match means a finder may have seen it; a claim means
+        someone relied on it. Changing it after either would let an owner bait
+        finders with a reward and then withdraw it.
+        """
+        if await ClaimRepository(self.session).count_for_item(item.id):
+            return True
+        live = await MatchRepository(self.session).count_live_by_item([item.id])
+        return bool(live.get(item.id))
+
+    @staticmethod
+    def _check_reward_text(item_type: ItemType, *texts: str | None) -> None:
+        """A lost report may not announce its own reward in free text.
+
+        "Forte récompense" would rebuild the bidding the fixed scale prevents.
+        Found reports are not checked: a finder has nothing to offer, and
+        "wallet with 2,000 DA inside" is a description, not a bid.
+        """
+        if item_type != ItemType.lost:
+            return
+        if any(mentions_money_offer(text) for text in texts):
+            raise ValidationError(REWARD_IN_TEXT_MESSAGE, details={"reason": "money_offer"})
 
     async def _get_or_404(self, item_id: uuid.UUID) -> Item:
         item = await self.items.get_with_relations(item_id)
@@ -72,6 +115,12 @@ class ItemService:
 
     async def create_item(self, user: User, data: ItemCreate) -> Item:
         await self._require_category_exists(data.category_id)
+        self._check_reward_text(data.type, data.title, data.description)
+        if data.reward_offered and data.type != ItemType.lost:
+            raise ValidationError("Only a lost report can offer a reward")
+        reward = (
+            await self._reward_amount(data.category_id) if data.reward_offered else None
+        )
         item = await self.items.create(
             user_id=user.id,
             type=data.type,
@@ -86,6 +135,7 @@ class ItemService:
             longitude=data.longitude,
             lost_or_found_at=data.lost_or_found_at,
             claim_questions=data.claim_questions,
+            reward_dzd=reward,
         )
         await self.session.commit()
         await self.queue.embed_item(item.id)
@@ -101,6 +151,8 @@ class ItemService:
         values = data.model_dump(exclude_unset=True)
         if "category_id" in values:
             await self._require_category_exists(values["category_id"])
+        self._check_reward_text(item.type, values.get("title"), values.get("description"))
+        await self._apply_reward_change(item, values)
         if values:
             await self.items.update(item, **values)
             await self.session.commit()
@@ -110,6 +162,34 @@ class ItemService:
             elif MATCHING_RELEVANT_FIELDS & values.keys():
                 await self.queue.run_matching(item.id)
         return await self._get_or_404(item.id)
+
+    async def _apply_reward_change(self, item: Item, values: dict) -> None:
+        """Fold `reward_offered` (and a category change) into `reward_dzd`.
+
+        Mutates `values` in place: `reward_offered` is an input, not a column.
+        """
+        offered = values.pop("reward_offered", None)
+        wants = (item.reward_dzd is not None) if offered is None else offered
+        if wants and item.type != ItemType.lost:
+            raise ValidationError("Only a lost report can offer a reward")
+
+        category_changed = (
+            "category_id" in values and values["category_id"] != item.category_id
+        )
+        turning = wants != (item.reward_dzd is not None)
+        if not turning and not (wants and category_changed):
+            return
+        if await self._reward_locked(item):
+            if turning:
+                raise ConflictError(
+                    "The reward is locked once your report has a suggested match or a claim"
+                )
+            return  # a category edit keeps the amount already promised
+        values["reward_dzd"] = (
+            await self._reward_amount(values.get("category_id", item.category_id))
+            if wants
+            else None
+        )
 
     async def delete_item(self, user: User, item_id: uuid.UUID) -> None:
         """Soft delete: close the item as `withdrawn` (no hard delete — preserves history)."""

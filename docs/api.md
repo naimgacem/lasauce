@@ -38,7 +38,7 @@ Access token TTL ~15 min; refresh TTL ~30 days with rotation + reuse detection.
 
 | Method | Path | Auth | Notes |
 |--------|------|------|-------|
-| POST | `/items` | user | Create report. Body: `type(lost\|found), title, description, category_id?, color?, brand?, location_text?, location_lat?, location_lng?, event_date`. Returns `201` item (`status=open`, `processing_status=pending`); enqueues embedding+matching. Clients can poll `GET /items/{id}` for `processing_status` to reach `ready`. |
+| POST | `/items` | user | Create report. Body: `type(lost\|found), title, description, category_id?, color?, brand?, location_text?, location_lat?, location_lng?, event_date`. Returns `201` item (`status=open`, `processing_status=pending`); enqueues embedding+matching. Clients can poll `GET /items/{id}` for `processing_status` to reach `ready`. `reward_offered?` (lost only: offer the Sabtou reward; the amount comes from the category, see Claims). A lost report whose title or description names a reward or offers money is refused (`422`, `details.reason = money_offer`). |
 | GET | `/items` | public | Browse/search. Filters: `type, status, category_id, q (keyword), color, date_from, date_to, lat&lng&radius_km, user_id, sort`. Paginated. |
 | GET | `/items/{id}` | public | Item detail with images + reporter (contact info gated to authenticated users). |
 | PATCH | `/items/{id}` | owner | Update editable fields; re-enqueues embedding if text/category changed. |
@@ -118,7 +118,8 @@ one network-tab click away from anyone who declined to pay:
 
 Reason codes describing **match strength** (`text_strong`, `image_strong`,
 `stands_out`) survive redaction. Codes describing **the item** — `same_category`,
-`same_color`, `same_brand`, `same_wilaya`, `time_close` — do not: combined with
+`same_color`, `same_brand`, `same_wilaya`, `same_location`, `time_close` — do
+not: combined with
 the public browse pages they narrow the search to a handful of rows, and a
 paywall you can walk around is not one.
 
@@ -136,6 +137,26 @@ Ordered by `confidence` desc.
 | POST | `/matches/{id}/reject` | owner | `status=rejected`. Allowed while locked: clearing your own panel shouldn't cost money. A blind dismissal writes **no** `match_feedback` — the user rejected an offer, not a match, and filing that as "the engine was wrong" would poison calibration. |
 | POST | `/matches/{id}/feedback` | owner + unlocked | `is_correct, comment?` explicit feedback for the learning loop. |
 | POST | `/items/{id}/rematch` | owner | Free. Re-running the engine reveals nothing. |
+
+---
+
+## Claims — `/items/{id}/claims`, `/claims`
+
+The "prove it's yours" handshake, then the handover. Contact details appear on a claim only once it is approved, and only for its two participants.
+
+| Method | Path | Auth | Notes |
+|--------|------|------|-------|
+| POST | `/items/{id}/claims` | user (not the reporter) | `answers[{question, answer}], message?, offer_reward?`. Every reporter question must be answered. `offer_reward` applies on a **found** report: the claimant (the owner) offers the reward for the item's category. On a lost report the claim carries the report's own reward. Refused with `422` and `details.reason = money_offer` when the message or an answer names a reward or offers to pay an amount. One pending claim per person per item (`409`). |
+| GET | `/items/{id}/claims` | reporter | The queue, **pending first, ordered by evidence**, then settled ones newest first. Each claim carries `evidence`: `linked_report {confidence, photo_similarity, posted_before, posted_at}`, `account_created_at`, `rejected_claims`, `unpaid_rewards`, `strength` (`strong`, `medium`, `weak`). |
+| GET | `/claims/mine` | user | Claims I submitted. |
+| GET | `/claims/{id}` | participant | One claim. |
+| POST | `/claims/{id}/approve` | reporter | Releases contact details to both; declines the other pending claims; the item becomes `claimed`; a reward on the claim becomes `promised`. |
+| POST | `/claims/{id}/reject` | reporter | |
+| POST | `/claims/{id}/withdraw` | claimant | |
+| POST | `/claims/{id}/confirm-return` | the object's owner | The object is back: sets `returned_at` and closes the item as `recovered`. Idempotent. The owner is the claimant on a found report and the reporter on a lost one. |
+| POST | `/claims/{id}/reward` | the finder | `{received: bool}`. `reward_status` → `paid` (final) or `unpaid` (the owner is notified; it shows as `unpaid_rewards` on their future claims). `409` when no reward was promised. |
+
+**The Sabtou reward.** Amounts are fixed per category in `app/core/rewards.py` (phones 1,000 DZD; laptops and pets 2,000; wallets, documents, keys, bags and other 500; clothing 300) and exposed as `reward_dzd` on every category. A lost report's `reward_dzd` is snapshotted when offered and **locked** once the report has a live suggestion or any claim (`409`). On a claim, `reward_dzd` is **withheld from the finder** while they review claims on their found report, so the reward cannot decide who is approved; it appears once the claim is approved. `viewer_role` (`owner` or `finder`) tells the client which handover confirmation to offer. Sabtou never moves this money.
 
 ---
 

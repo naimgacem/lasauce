@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarDays, MapPin, Palette, ScanSearch, Tag } from "lucide-react";
+import { CalendarDays, HandCoins, MapPin, Palette, ScanSearch, Tag } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 import {
@@ -12,7 +12,7 @@ import {
 import { ItemTypeBadge } from "@/features/items/components/item-badges";
 import type { LocalImage } from "@/features/report/components/step-images";
 import { wilayaName } from "@/lib/algeria-wilayas";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatPrice } from "@/lib/format";
 import type { ReportDraft } from "@/store/draft.store";
 import type { ItemType } from "@/types/item";
 
@@ -46,11 +46,16 @@ export function StepReview({
   const t = useTranslations("report");
   const tf = useTranslations("filters");
   const ti = useTranslations("item");
+  const tr = useTranslations("reward");
   const locale = useLocale();
   const { data: categories } = useCategories();
-  const categoryName = draft.category_id
-    ? flattenCategories(categories).find((c) => c.id === draft.category_id)?.name
+  const flat = flattenCategories(categories);
+  const category = draft.category_id
+    ? flat.find((c) => c.id === draft.category_id)
     : undefined;
+  const categoryName = category?.name;
+  // Same fallback as the server: no category means the "Other" rate.
+  const rewardAmount = (category ?? flat.find((c) => c.slug === "other"))?.reward_dzd;
 
   return (
     <div className="space-y-4">
@@ -87,6 +92,17 @@ export function StepReview({
               <Row icon={Palette} label={t("colourLabel")} value={draft.color} />
             ) : null}
             {draft.brand ? <Row icon={Tag} label={t("brandLabel")} value={draft.brand} /> : null}
+            {type === "lost" ? (
+              <Row
+                icon={HandCoins}
+                label={tr("reviewLabel")}
+                value={
+                  draft.reward_offered && rewardAmount
+                    ? formatPrice(rewardAmount, "dzd", locale)
+                    : tr("reviewNone")
+                }
+              />
+            ) : null}
           </dl>
 
           {images.length > 0 ? (

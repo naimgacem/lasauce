@@ -18,6 +18,8 @@ export interface ReportDraft {
   lost_or_found_at?: string;
   /** Verification question asked before contact details are exchanged. */
   claim_question?: string;
+  /** Lost reports: offer the Sabtou reward (amount fixed per category). */
+  reward_offered?: boolean;
 }
 
 interface DraftState {

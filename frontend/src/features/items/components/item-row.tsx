@@ -9,6 +9,7 @@ import { listItem } from "@/animations";
 import {
   ItemStatusBadge,
   ItemTypeBadge,
+  RewardBadge,
 } from "@/features/items/components/item-badges";
 import { ItemImage } from "@/features/items/components/item-image";
 import { formatLocation } from "@/lib/algeria-wilayas";
@@ -52,6 +53,9 @@ export function ItemRow({ item }: { item: Item }) {
         <div className="flex shrink-0 items-center gap-1.5">
           <span className="hidden sm:inline-flex">
             <ItemStatusBadge status={item.status} />
+          </span>
+          <span className="hidden sm:inline-flex">
+            <RewardBadge amount={item.type === "lost" ? item.reward_dzd : null} />
           </span>
           <ItemTypeBadge type={item.type} />
         </div>

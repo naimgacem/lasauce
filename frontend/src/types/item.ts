@@ -47,6 +47,9 @@ export interface Item {
   /** Verification questions a claimant must answer. Public — a claimant has to
    *  read them — so they must not give the answer away. */
   claim_questions: string[];
+  /** The Sabtou reward the owner offers, in whole DZD; null when none.
+   *  Lost reports only. The amount is fixed per category, never chosen. */
+  reward_dzd: number | null;
   closed_reason: ItemClosedReason | null;
   closed_at: string | null;
   images: ItemImage[];
@@ -81,6 +84,9 @@ export interface CreateItemPayload {
   longitude?: number | null;
   lost_or_found_at: string;
   claim_questions?: string[];
+  /** Lost reports only: offer the Sabtou reward for the category. No amount
+   *  is sent; the server applies the fixed scale. */
+  reward_offered?: boolean;
 }
 
 export type UpdateItemPayload = Partial<Omit<CreateItemPayload, "type">>;

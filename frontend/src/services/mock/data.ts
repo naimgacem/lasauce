@@ -25,6 +25,7 @@ const summary = (c: Category): CategorySummary => ({
   id: c.id,
   name: c.name,
   slug: c.slug,
+  reward_dzd: c.reward_dzd,
 });
 
 export const MOCK_CATEGORIES: Category[] = [
@@ -32,16 +33,17 @@ export const MOCK_CATEGORIES: Category[] = [
     id: "c-electronics",
     name: "Electronics",
     slug: "electronics",
+    reward_dzd: 1000,
     parent_id: null,
     children: [
-      { id: "c-phones", name: "Phones", slug: "phones", parent_id: "c-electronics", children: [] },
-      { id: "c-laptops", name: "Laptops & Tablets", slug: "laptops-tablets", parent_id: "c-electronics", children: [] },
+      { id: "c-phones", name: "Phones", slug: "phones", reward_dzd: 1000, parent_id: "c-electronics", children: [] },
+      { id: "c-laptops", name: "Laptops & Tablets", slug: "laptops-tablets", reward_dzd: 2000, parent_id: "c-electronics", children: [] },
     ],
   },
-  { id: "c-wallets", name: "Wallets & Purses", slug: "wallets-purses", parent_id: null, children: [] },
-  { id: "c-keys", name: "Keys", slug: "keys", parent_id: null, children: [] },
-  { id: "c-bags", name: "Bags & Luggage", slug: "bags-luggage", parent_id: null, children: [] },
-  { id: "c-other", name: "Other", slug: "other", parent_id: null, children: [] },
+  { id: "c-wallets", name: "Wallets & Purses", slug: "wallets-purses", reward_dzd: 500, parent_id: null, children: [] },
+  { id: "c-keys", name: "Keys", slug: "keys", reward_dzd: 500, parent_id: null, children: [] },
+  { id: "c-bags", name: "Bags & Luggage", slug: "bags-luggage", reward_dzd: 500, parent_id: null, children: [] },
+  { id: "c-other", name: "Other", slug: "other", reward_dzd: 500, parent_id: null, children: [] },
 ];
 
 export function findCategory(id: string | null | undefined): CategorySummary | null {
@@ -78,6 +80,7 @@ function item(partial: Partial<Item> & Pick<Item, "id" | "type" | "title">): Ite
     location_text: null,
     wilaya_code: 16,
     claim_questions: [],
+    reward_dzd: null,
     latitude: null,
     longitude: null,
     lost_or_found_at: daysAgo(3),

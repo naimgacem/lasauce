@@ -85,6 +85,7 @@ def _match(*, status: str = MatchStatus.suggested.value) -> types.SimpleNamespac
             {"code": "text_strong", "params": {}},
             {"code": "same_category", "params": {"name": "Wallets & Purses"}},
             {"code": "same_wilaya", "params": {"wilaya": "Alger"}},
+            {"code": "same_location", "params": {"location": "Main St bus stop"}},
             {"code": "time_close", "params": {"days": 1}},
         ],
         created_at=NOW,
@@ -146,10 +147,10 @@ def test_locked_match_filters_identifying_reasons_and_counts_them() -> None:
     read = MatchService._to_read(match, viewer_item_id=match.lost_item_id, locked=True)
 
     assert [r.code for r in read.explanation] == ["text_strong"]
-    #  same_category, same_wilaya, time_close — each one narrows a public browse
-    #  page toward the answer, so each is withheld.
+    #  same_category, same_wilaya, same_location, time_close — each one narrows
+    #  a public browse page toward the answer, so each is withheld.
     assert read.preview is not None
-    assert read.preview.hidden_reason_count == 3
+    assert read.preview.hidden_reason_count == 4
 
 
 def test_locked_match_without_photo_reports_no_photo() -> None:
@@ -172,7 +173,7 @@ def test_unlocked_match_returns_everything() -> None:
     assert read.candidate_item.title == "Dark bifold wallet, found at bus stop"
     assert read.candidate_item.location_text == "Main St bus stop"
     assert read.text_score == pytest.approx(0.83)
-    assert len(read.explanation) == 4
+    assert len(read.explanation) == 5
 
 
 # --- Lock decision ---------------------------------------------------------

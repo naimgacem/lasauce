@@ -26,10 +26,19 @@ from app.schemas.billing import EntitlementsRead
 
 #: Reason codes safe to show through the paywall: they describe the *strength*
 #: of the match without describing the item. Everything else — category, colour,
-#: brand, wilaya, dates — narrows a public browse page to a handful of rows,
-#: which would let a determined visitor find by hand what they declined to buy.
+#: brand, wilaya, place, dates — narrows a public browse page to a handful of
+#: rows, which would let a determined visitor find by hand what they declined to
+#: buy. `same_location` carries the other report's own place text, so it is the
+#: most identifying of all.
 UNLOCKED_ONLY_REASONS: frozenset[str] = frozenset(
-    {"same_category", "same_color", "same_brand", "same_wilaya", "time_close"}
+    {
+        "same_category",
+        "same_color",
+        "same_brand",
+        "same_wilaya",
+        "same_location",
+        "time_close",
+    }
 )
 
 

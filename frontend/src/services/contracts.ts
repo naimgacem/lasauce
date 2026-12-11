@@ -136,6 +136,10 @@ export interface ClaimsApi {
   reject(id: string): Promise<Claim>;
   /** Claimant-only. */
   withdraw(id: string): Promise<Claim>;
+  /** Owner of the object: it is back with me. Closes the report as recovered. */
+  confirmReturn(id: string): Promise<Claim>;
+  /** Finder: the promised reward was received, or was not paid. */
+  settleReward(id: string, received: boolean): Promise<Claim>;
 }
 
 /**

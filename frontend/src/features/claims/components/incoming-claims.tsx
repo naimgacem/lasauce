@@ -2,15 +2,17 @@
 
 import { m } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Inbox, X } from "lucide-react";
+import { Check, EyeOff, Inbox, X } from "lucide-react";
 
 import { listContainer, listItem } from "@/animations";
 import { Spinner } from "@/components/feedback/loading";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { ClaimEvidenceBlock } from "@/features/claims/components/claim-evidence";
 import { ClaimStatusBadge } from "@/features/claims/components/claim-panel";
 import { ContactReveal } from "@/features/claims/components/contact-reveal";
+import { HandoverPanel } from "@/features/claims/components/handover-panel";
 import {
   useApproveClaim,
   useItemClaims,
@@ -25,6 +27,7 @@ import type { Item } from "@/types/item";
  */
 export function IncomingClaims({ item }: { item: Item }) {
   const t = useTranslations("claims");
+  const tr = useTranslations("reward");
   const locale = useLocale();
   const { data: claims, isLoading } = useItemClaims(item.id, true);
   const approve = useApproveClaim(item.id);
@@ -75,7 +78,19 @@ export function IncomingClaims({ item }: { item: Item }) {
         ) : null}
       </div>
 
-      {/* Once approved, the owner gets the claimant's details right here. */}
+      {/* On a found report the claimants are owners, and some may have
+          offered the reward. The server withholds which ones until a claim is
+          approved; this says so, so the finder knows what to judge on. The
+          queue itself arrives sorted by evidence, strongest first. */}
+      {item.type === "found" && pending.length > 0 ? (
+        <p className="flex items-start gap-2 rounded-xl border bg-muted/40 p-3 text-caption text-muted-foreground">
+          <EyeOff className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
+          {tr("hiddenNote")}
+        </p>
+      ) : null}
+
+      {/* Once approved, the owner gets the claimant's details right here,
+          then the handover: proof, object, reward, in that order. */}
       {approved?.contact ? (
         <ContactReveal
           contact={approved.contact}
@@ -83,6 +98,7 @@ export function IncomingClaims({ item }: { item: Item }) {
           note={t("approvedNote")}
         />
       ) : null}
+      {approved ? <HandoverPanel claim={approved} itemId={item.id} /> : null}
 
       <m.ul
         variants={listContainer}
@@ -123,6 +139,10 @@ export function IncomingClaims({ item }: { item: Item }) {
                   <p className="whitespace-pre-line text-body-sm text-foreground/85">
                     {claim.message}
                   </p>
+                ) : null}
+
+                {claim.status === "pending" && claim.evidence ? (
+                  <ClaimEvidenceBlock evidence={claim.evidence} />
                 ) : null}
 
                 {claim.status === "pending" ? (

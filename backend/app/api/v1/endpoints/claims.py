@@ -14,7 +14,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.deps import get_current_active_user, get_db
 from app.models.user import User
-from app.schemas.claim import ClaimCreate, ClaimListResponse, ClaimRead
+from app.schemas.claim import ClaimCreate, ClaimListResponse, ClaimRead, RewardSettle
 from app.services.claim_service import ClaimService
 
 # Mounted under /items
@@ -102,3 +102,30 @@ async def withdraw_claim(
     db: AsyncSession = Depends(get_db),
 ) -> ClaimRead:
     return await ClaimService(db).withdraw(user, claim_id)
+
+
+@claims_router.post(
+    "/{claim_id}/confirm-return",
+    response_model=ClaimRead,
+    summary="Owner: the object is back with me (closes the report as recovered)",
+)
+async def confirm_return(
+    claim_id: uuid.UUID,
+    user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+) -> ClaimRead:
+    return await ClaimService(db).confirm_return(user, claim_id)
+
+
+@claims_router.post(
+    "/{claim_id}/reward",
+    response_model=ClaimRead,
+    summary="Finder: the promised reward was received, or was not paid",
+)
+async def settle_reward(
+    claim_id: uuid.UUID,
+    data: RewardSettle,
+    user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+) -> ClaimRead:
+    return await ClaimService(db).settle_reward(user, claim_id, received=data.received)

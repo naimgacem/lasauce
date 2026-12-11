@@ -17,4 +17,8 @@ export const claimsClient: ClaimsApi = {
   approve: (id) => request<Claim>(`/claims/${id}/approve`, { method: "POST" }),
   reject: (id) => request<Claim>(`/claims/${id}/reject`, { method: "POST" }),
   withdraw: (id) => request<Claim>(`/claims/${id}/withdraw`, { method: "POST" }),
+  confirmReturn: (id) =>
+    request<Claim>(`/claims/${id}/confirm-return`, { method: "POST" }),
+  settleReward: (id, received) =>
+    request<Claim>(`/claims/${id}/reward`, { method: "POST", body: { received } }),
 };

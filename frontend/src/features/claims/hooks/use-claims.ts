@@ -1,8 +1,10 @@
 "use client";
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useTranslations } from "next-intl";
 import { toast } from "sonner";
 
+import { isMoneyOffer } from "@/features/items/hooks/use-items";
 import { claimKeys, itemKeys, notificationKeys } from "@/lib/query-keys";
 import { api } from "@/services";
 import type { CreateClaimPayload } from "@/types/claim";
@@ -40,6 +42,7 @@ function useClaimInvalidator() {
 
 export function useSubmitClaim(itemId: string) {
   const invalidate = useClaimInvalidator();
+  const tr = useTranslations("reward");
 
   return useMutation({
     mutationFn: (payload: CreateClaimPayload) => api.claims.submit(itemId, payload),
@@ -50,7 +53,10 @@ export function useSubmitClaim(itemId: string) {
           "The reporter will review your answers. We'll notify you either way.",
       });
     },
-    onError: (error) => toast.error(error.message),
+    // Money offers are refused so the fixed reward can't be outbid: explain
+    // that in the user's language rather than echo the English message.
+    onError: (error) =>
+      toast.error(isMoneyOffer(error) ? tr("moneyOfferError") : error.message),
   });
 }
 
@@ -90,6 +96,37 @@ export function useWithdrawClaim(itemId: string) {
     onSuccess: () => {
       invalidate(itemId);
       toast.success("Claim withdrawn.");
+    },
+    onError: (error) => toast.error(error.message),
+  });
+}
+
+/** Owner of the object: it is back with me. The server closes the report. */
+export function useConfirmReturn(itemId: string) {
+  const invalidate = useClaimInvalidator();
+  const tr = useTranslations("reward");
+
+  return useMutation({
+    mutationFn: (claimId: string) => api.claims.confirmReturn(claimId),
+    onSuccess: () => {
+      invalidate(itemId);
+      toast.success(tr("returnedToast"));
+    },
+    onError: (error) => toast.error(error.message),
+  });
+}
+
+/** Finder: the promised reward was received, or was not paid. */
+export function useSettleReward(itemId: string) {
+  const invalidate = useClaimInvalidator();
+  const tr = useTranslations("reward");
+
+  return useMutation({
+    mutationFn: ({ claimId, received }: { claimId: string; received: boolean }) =>
+      api.claims.settleReward(claimId, received),
+    onSuccess: (_claim, { received }) => {
+      invalidate(itemId);
+      toast.success(received ? tr("paidToast") : tr("unpaidToast"));
     },
     onError: (error) => toast.error(error.message),
   });

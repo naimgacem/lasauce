@@ -1,6 +1,8 @@
-import { useTranslations } from "next-intl";
+import { HandCoins } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 
 import { Badge } from "@/components/ui/badge";
+import { formatPrice } from "@/lib/format";
 import type { ItemStatus, ItemType, ProcessingStatus } from "@/types/item";
 
 /**
@@ -57,6 +59,29 @@ export function ItemStatusBadge({
   return (
     <Badge variant={STATUS_VARIANT[status]} className={className}>
       {t(STATUS_LABEL_KEY[status])}
+    </Badge>
+  );
+}
+
+/**
+ * The Sabtou reward on a lost report. Gold because money is involved (see the
+ * palette notes in globals.css); outlined so it never outshouts Lost/Found.
+ * Renders nothing without an amount, so callers can pass `reward_dzd` as is.
+ */
+export function RewardBadge({
+  amount,
+  className,
+}: {
+  amount: number | null | undefined;
+  className?: string;
+}) {
+  const t = useTranslations("reward");
+  const locale = useLocale();
+  if (!amount) return null;
+  return (
+    <Badge variant="premium" className={className}>
+      <HandCoins className="me-1 h-3 w-3" aria-hidden />
+      {t("badge", { amount: formatPrice(amount, "dzd", locale) })}
     </Badge>
   );
 }

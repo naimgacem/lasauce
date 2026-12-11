@@ -8,6 +8,7 @@ import { listItem } from "@/animations";
 import {
   ItemStatusBadge,
   ItemTypeBadge,
+  RewardBadge,
 } from "@/features/items/components/item-badges";
 import { ItemImage } from "@/features/items/components/item-image";
 import { wilayaName } from "@/lib/algeria-wilayas";
@@ -46,6 +47,7 @@ export function ItemCard({ item }: { item: Item }) {
                 status={item.status}
                 className="border-transparent bg-background/90 text-foreground"
               />
+              <RewardBadge amount={item.type === "lost" ? item.reward_dzd : null} />
             </div>
           </div>
           <div className="flex flex-1 flex-col gap-0.5 p-3 sm:p-4">

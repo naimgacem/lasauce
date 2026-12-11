@@ -17,6 +17,9 @@ export function useCategories() {
 export interface FlatCategory {
   id: string;
   name: string;
+  slug: string;
+  /** The Sabtou reward for the category, in whole DZD. */
+  reward_dzd: number;
   depth: number;
 }
 
@@ -26,7 +29,13 @@ export function flattenCategories(
   depth = 0,
 ): FlatCategory[] {
   return categories.flatMap((category) => [
-    { id: category.id, name: category.name, depth },
+    {
+      id: category.id,
+      name: category.name,
+      slug: category.slug,
+      reward_dzd: category.reward_dzd,
+      depth,
+    },
     ...flattenCategories(category.children, depth + 1),
   ]);
 }
