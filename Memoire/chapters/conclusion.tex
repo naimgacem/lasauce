@@ -3,25 +3,33 @@
 \markboth{General Conclusion}{General Conclusion}
 
 This thesis set out from an ordinary observation: when an object is lost, the
-information needed to recover it usually already exists, split between two
-people who have no way of finding each other. The channels available today ---
+information needed to recover it usually already exists, split between people
+who have no way of finding each other. The channels available today ---
 unconnected lost-property desks, social-media groups where a report survives a
 few hours, word of mouth --- fail for one structural reason rather than through
-any lack of goodwill. Nothing in them is responsible for comparing a loss report
-against a discovery report.
+any lack of goodwill. Nothing in them is responsible for comparing a loss with a
+discovery. Hotels show the same gap in its sharpest form: they keep what their
+guests leave behind, while the guests have gone home, often to another wilaya,
+and have no simple way to ask for it back.
 
-\projectname{} assigns that responsibility to software. We designed and built a
-platform on which a single guided report enters a national pool that is searched
-automatically and continuously, in both directions. The comparison is multimodal
-and multilingual: descriptions are encoded by a multilingual sentence model, and
-photographs by a vision-language model searched as an independent channel. Both
-vector spaces live inside PostgreSQL through the \code{pgvector} extension, so
-that nearest-neighbour retrieval and relational filtering are one query. Around
-the engine, the prototype provides a trilingual interface with right-to-left
-support, a claim workflow that protects contact details and a reward that
-cannot be outbid, a paid matching tier
-built on an auditable credit ledger, and an administration console whose every
-action is recorded.
+\projectname{} assigns that responsibility to software, through two products
+built on one engine. On the public platform, a single guided report enters a
+national pool that is searched automatically and continuously, in both
+directions. \projectname{} Hotels gives each hotel a private register of the
+objects its staff find, lets a guest send a request from the hotel's page
+without creating an account, and returns the object at reception, through a
+person the guest names, or by a courier the guest pays for online. The
+comparison is multimodal and multilingual: descriptions are encoded by a
+multilingual sentence model and photographs by a vision-language model, both
+stored in PostgreSQL through \code{pgvector}, so that nearest-neighbour search
+and ordinary filters are one query. For hotels, the engine also uses what a
+hotel knows and a public platform does not --- the dates of the stay and the
+room --- and searches only that hotel's register. Around the engine, the
+prototype provides a trilingual interface with right-to-left support, a claim
+process that protects contact details and a reward that cannot be outbid, a paid
+matching tier built on an auditable ledger, private photographs served through
+expiring links, and an administration console whose every action is recorded.
+It is covered by 278 automated tests.
 
 The prototype was measured rather than only described. In a controlled
 experiment, the multilingual encoder matched the right object first in all 72
@@ -30,60 +38,61 @@ involving Arabic. The demonstration data of December 2026 then showed the limit
 of that experiment: Arabic descriptions of different objects look alike to the
 model, and three losses written in Arabic were not linked to the French reports
 of their finds. On the platform's own photographs, the raw similarity of two
-unrelated images was found to have a median of $0.58$ --- enough, fed directly
-into a weighted average, to put unrelated objects in front of users while every
-unit test passed --- and the calibration of the image channel was set against
-that measured distribution. On the team's test reports, seven of the eight
-suggestions judged by their owners were correct; three of the confirmed ones
-were carried by their
-photographs despite weak textual agreement, which is the case the independent
-image route was built for. The whole platform runs in about 1.2\,GB of memory,
-without a GPU, and answers its users in tens of milliseconds.
+unrelated images was found to have a median of $0.58$, and the image channel was
+calibrated against that measured distribution. On the team's test reports, seven
+of the eight suggestions judged by their owners were correct. For hotels, the
+text model alone named the right category for only thirteen of twenty-five
+typical register titles; a short list of the nouns staff actually type, in the
+three languages, now makes that suggestion dependable. The whole platform runs
+in about 1.2\,GB of memory, without a GPU, and answers its users in tens of
+milliseconds.
 
-Those measurements also gave the business plan its numbers. The Business Model
-Canvas of Chapter~\ref{ch:business} sums the model up on one page: reporting,
-searching and claiming are free, finders never pay, and the public platform
-sells only the unlocking of a suggested match, once a result exists. Run properly ---
-with a spare server, off-site copies and monitoring, all rented in Algeria and
-paid in dinars --- the pilot costs about 15\,800 dinars a month. Selling credit
-packs of 200 to 1\,200 dinars brings about ten dinars per report in the base
-scenario: enough to cover the pilot's costs from about 1\,600 reports a month,
-while paying a team of two requires a national volume of about 30\,000 reports
-a month, or a buying rate higher than assumed. \projectname{} Hotels adds a
-second line that does not depend on unlocks: hotels keep their register for
-free, and a guest who has the object delivered pays the courier plus 500
-dinars, of which 150 go to the hotel. Each such return leaves about 333 dinars,
-so about 48 returns a month --- ten partner hotels at five returns each --- would
-cover the pilot on their own. The project's remaining risk is therefore
-commercial --- volume and conversion --- and not technical, and both are what a
-pilot will measure.
+Those measurements also gave the business plan its numbers, and they put the
+hotels first. Reporting, searching and claiming stay free, finders never pay,
+and hotels pay nothing. The main source of revenue is the hotel's courier
+return: the guest pays the courier's price plus 500 dinars, of which 150 go to
+the hotel, and each return leaves about 333 dinars --- as much as 33 reports on
+the public platform. Run properly, with a spare server, off-site copies and
+monitoring, all rented in Algeria and paid in dinars, the pilot costs about
+15\,800 dinars a month: about 48 courier returns cover it, for example ten
+partner hotels returning five items a month, and about 150 such hotels would pay
+a team of two. The second source is the public platform, where owners unlock a
+suggested match in credit packs of 200 to 1\,200 dinars; at about ten dinars per
+report in the base scenario, unlocks alone would need about 1\,600 reports a
+month to cover the pilot and a national volume to pay a team. The project's
+remaining risk is therefore commercial --- how many guests ask, how many choose
+the courier, how many owners buy --- and not technical, and these are exactly
+what a pilot will measure.
 
 Accuracy alone would not have produced a usable product. A high-confidence match
-is a hypothesis about two objects, not an authorization to disclose a person's
-telephone number, and the platform separates the two completely: recovery
+is a hypothesis about two objects, not an authorization to hand one over, and
+the platform separates the two completely. On the public platform, recovery
 passes through a verification question set by the reporter, answered by the
-claimant, and judged by the reporter. The one suggestion owners rejected in our
+claimant, and judged by the reporter; the one suggestion owners rejected in our
 data had a perfect similarity score, which is the clearest argument for keeping
-that human step. The same reasoning shaped the reward an owner may offer the
-finder: its amount is fixed for each category and hidden from the finder until
-a claim is approved, so that a claim is judged on evidence and never on
-money.
+that human step. In hotels, the staff approve only after comparing the booking
+and a detail only the owner knows, and they hand the object over only against a
+six-digit code. The same reasoning shaped the reward an owner may offer a
+finder: its amount is fixed for each category and hidden from the finder until a
+claim is approved, so that a claim is judged on evidence and never on money.
 
 \section*{Future work}
 \addcontentsline{toc}{section}{Future work}
 
-The next step is a supervised pilot with Akli Mohand Oulhadj University of
-Bouira. Following business registration and merchant onboarding, the pilot can
-run on servers rented in Algeria, with live payments, and measure completed
-recoveries, owner feedback and use of optional match credits. Before it opens,
-the text model's bias between Arabic descriptions must be corrected
-(Section~\ref{sec:eval-limits}). That feedback can
-support confidence calibration and category-specific scoring, once enough
-labelled examples have accumulated. Growing beyond the pilot requires photo
-storage that several servers can share and a deployment kit for more than one
-server. Further work includes cross-modal text-to-image matching, localized
-notification content, an updated wilaya list and data-sharing with
-institutional partners. A native application
-should be considered if pilot evidence shows that it would improve on the
-existing mobile-friendly website. The broader roadmap is set out in
+The next step is a pilot on two fronts: the first partner hotels, with posters at
+reception and in the rooms, and Akli Mohand Oulhadj University of Bouira with its
+lost-property desk. It requires a registered activity, a merchant account with
+Chargily so that payments become real, and a contract with a courier company
+whose pickups replace the simulated ones. It will measure what the plan can only
+assume: requests per hotel, the share of courier returns, completed recoveries,
+and the buying rate of unlocks. Before it opens, the text model's bias between
+Arabic descriptions must be corrected (Section~\ref{sec:eval-limits}), and the
+hotel side needs the protections a public service requires: limits on how often
+requests can be sent, and a refund screen for a return that cannot take place.
+The owners' and the staff's decisions can then calibrate the confidence scores.
+Growing beyond the pilot requires photo storage that several servers can share
+and a deployment kit for more than one server. Further work includes
+cross-modal text-to-image matching, localized notification content, an updated
+wilaya list, and other venues that hold many objects, such as airports and
+transport operators. The broader roadmap is set out in
 Chapter~\ref{ch:innovation}.

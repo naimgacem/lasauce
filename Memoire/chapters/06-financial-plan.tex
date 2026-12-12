@@ -11,10 +11,11 @@ the project requires.
 
 The costs are the subscriptions, levies and salaries the project would actually
 pay, at public prices consulted in September and December 2026 and cited line
-by line. The revenue comes from the two things the prototype sells ---
-unlocking a match suggestion (Section~\ref{sec:paid-matching}) and, for
-\projectname{} Hotels, returning an object by courier
-(Section~\ref{sec:hotels}) --- at the prices written in its code. What cannot be known before launch, such as how many people will
+by line. The revenue comes from the two things the prototype sells --- first,
+returning an object by courier for \projectname{} Hotels
+(Section~\ref{sec:hotels}), and second, unlocking a match suggestion on the
+public platform (Section~\ref{sec:paid-matching}) --- at the prices written in
+its code. What cannot be known before launch, such as how many people will
 report an object in a month, is stated as an assumption and varied across three
 scenarios. Table~\ref{tab:assumptions} lists the assumptions.
 
@@ -57,9 +58,9 @@ Value-added tax
     19\,\% on its sales and recovers it on its purchases~\cite{tva2026} \\
 \addlinespace
 Conversion and volume
-  & Unknown before launch; three scenarios (Section~\ref{sec:revenue-factors});
-    for hotels, three assumed rates of courier returns
-    (Section~\ref{sec:hotel-revenue}) \\
+  & Unknown before launch: for hotels, three assumed rates of courier returns
+    (Section~\ref{sec:hotel-revenue}); for unlocks, three scenarios
+    (Section~\ref{sec:revenue-factors}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -191,59 +192,17 @@ purchase of 420~DZD then leaves 337.6~DZD after tax and fees, instead of
 \section{Revenue model}
 
 Reporting, searching and claiming are free, and finders never pay. The platform
-has two sources of revenue: on the public platform, owners pay to unlock a
-suggested match; on \projectname{} Hotels, guests pay to have their object
-delivered by courier. The hotels themselves pay nothing.
-
-\subsection{Unlocking match suggestions}
-
-What is sold on the public platform is the identity of a
-suggested match, at the prices of Table~\ref{tab:packs}. The reward an owner
-may offer a finder (Section~\ref{sec:claims}) is not part of this revenue: it
-passes from hand to hand at the handover, so the platform takes no commission
-on it, pays no fee on it and never holds money on anyone's behalf. Every account receives
-one free unlock, so a person pays only from their \emph{second} suggestion
-onwards. Revenue per report is therefore the product of three factors:
-
-\begin{equation}
-\text{revenue per report} \;=\; o \times b \times \bar{p},
-\label{eq:revenue}
-\end{equation}
-
-\noindent where $o$ is the share of reports that receive more suggestions than
-the free unlock covers, $b$ the share of those owners who buy, and $\bar{p}$ the
-average purchase net of the payment fee --- 404.7~DZD under the
-auto-entrepreneur status, and 337.6~DZD once the company also charges VAT.
-
-\subsection{The three factors}
-\label{sec:revenue-factors}
-
-\begin{itemize}
-  \item \textbf{Opportunity, $o$.} On the evaluation corpus, 18 of 56 reports
-        (32\,\%) have two or more live suggestions
-        (Section~\ref{sec:eval-matching}). That corpus was written to exercise
-        the matcher and is denser in matching pairs than real traffic will be,
-        so 32\,\% is used only as the favourable value; the cautious and base
-        scenarios use 15\,\% and 25\,\%.
-  \item \textbf{Buying rate, $b$.} No measurement exists before launch. The
-        scenarios use 5\,\%, 10\,\% and 20\,\% of the owners who see a locked
-        suggestion. The pilot's first task is to replace these figures with
-        observed ones; the platform already records every unlock and purchase.
-  \item \textbf{Average purchase, $\bar{p}$.} Assuming that half of purchases
-        are single unlocks, 40\,\% packs of 3 and 10\,\% packs of 10, the average
-        purchase is 420~DZD for 2.7 unlocks, which leaves 404.7~DZD after the
-        payment fee.
-\end{itemize}
-
-With these values, one report brings 3.0~DZD of net revenue in the cautious
-scenario, 10.1~DZD in the base scenario and 25.9~DZD in the favourable one ---
-and 2.5, 8.4 and 21.6~DZD once the company charges VAT.
+has two sources of revenue, presented here in order of importance. The main one
+is \projectname{} Hotels: guests pay to have their object delivered by courier,
+and each delivery leaves more than thirty times what a report brings on the
+public platform. The second is the public platform itself, where owners pay to
+unlock a suggested match. The hotels pay nothing.
 
 \subsection{\projectname{} Hotels: courier returns}
 \label{sec:hotel-revenue}
 
-\projectname{} Hotels (Section~\ref{sec:hotels}) adds a second source of revenue
-that does not depend on owners buying unlocks. The hotel pays nothing; the guest
+\projectname{} Hotels (Section~\ref{sec:hotels}) is the main source of revenue,
+and it does not depend on owners buying unlocks. The hotel pays nothing; the guest
 pays only when the item travels by courier, and pays in advance: the courier's
 price, passed on at cost, plus a 500~DZD service fee, of which 150~DZD goes to
 the hotel for packing and handing over the parcel. Collection at reception, or
@@ -303,14 +262,62 @@ C: company, two salaries       & 190\,324 & 751 & 376 & 151 & 76 \\
 
 \noindent Ten partner hotels returning five items a month by courier would cover
 the pilot on their own, and about 150 such hotels would pay a company with two
-salaries, with every unlock sold on the public platform as extra. The rates are
+salaries; every unlock sold on the public platform, described next, comes on
+top. The rates are
 assumptions to be replaced by the pilot's own figures: the first partner hotels
 will give the real number of requests, of courier returns and of collections at
 the desk.
 
+\subsection{Unlocking match suggestions}
+
+The second source of revenue is the public platform. What is sold there is the
+identity of a suggested match, at the prices of Table~\ref{tab:packs}. The reward an owner
+may offer a finder (Section~\ref{sec:claims}) is not part of this revenue: it
+passes from hand to hand at the handover, so the platform takes no commission
+on it, pays no fee on it and never holds money on anyone's behalf. Every account receives
+one free unlock, so a person pays only from their \emph{second} suggestion
+onwards. Revenue per report is therefore the product of three factors:
+
+\begin{equation}
+\text{revenue per report} \;=\; o \times b \times \bar{p},
+\label{eq:revenue}
+\end{equation}
+
+\noindent where $o$ is the share of reports that receive more suggestions than
+the free unlock covers, $b$ the share of those owners who buy, and $\bar{p}$ the
+average purchase net of the payment fee --- 404.7~DZD under the
+auto-entrepreneur status, and 337.6~DZD once the company also charges VAT.
+
+\subsection{The three factors}
+\label{sec:revenue-factors}
+
+\begin{itemize}
+  \item \textbf{Opportunity, $o$.} On the evaluation corpus, 18 of 56 reports
+        (32\,\%) have two or more live suggestions
+        (Section~\ref{sec:eval-matching}). That corpus was written to exercise
+        the matcher and is denser in matching pairs than real traffic will be,
+        so 32\,\% is used only as the favourable value; the cautious and base
+        scenarios use 15\,\% and 25\,\%.
+  \item \textbf{Buying rate, $b$.} No measurement exists before launch. The
+        scenarios use 5\,\%, 10\,\% and 20\,\% of the owners who see a locked
+        suggestion. The pilot's first task is to replace these figures with
+        observed ones; the platform already records every unlock and purchase.
+  \item \textbf{Average purchase, $\bar{p}$.} Assuming that half of purchases
+        are single unlocks, 40\,\% packs of 3 and 10\,\% packs of 10, the average
+        purchase is 420~DZD for 2.7 unlocks, which leaves 404.7~DZD after the
+        payment fee.
+\end{itemize}
+
+With these values, one report brings 3.0~DZD of net revenue in the cautious
+scenario, 10.1~DZD in the base scenario and 25.9~DZD in the favourable one ---
+and 2.5, 8.4 and 21.6~DZD once the company charges VAT.
+
 \section{Break-even analysis}
 
-Table~\ref{tab:breakeven} gives the number of new reports per month needed to
+For the hotel line, the break-even is a matter of courier returns, and
+Table~\ref{tab:hotel-breakeven} has already given it: 48 returns a month cover
+the pilot. This section measures the second line on its own, in case no hotel
+signs. Table~\ref{tab:breakeven} gives the number of new reports per month needed to
 cover four levels of cost: the pilot's running costs (level~A); the same plus
 one founder paid the national minimum wage of 24\,000~DZD a
 month~\cite{cleiss2026} (level~B); the company with two salaried developers on
@@ -498,16 +505,15 @@ service available and its data safe, and a regional service about
 provider, and per report the cost of the servers falls as the platform grows
 (Chapter~\ref{ch:organization}).
 
-\paragraph{Revenue per report is small, so the business depends on scale and
-conversion.} At the base assumptions a report brings about ten dinars. A
-company paying two developers breaks even at about 8\,800 reports a month in the
-favourable scenario, at about 30\,100 in the base scenario, and not at all in
-the cautious one. Growth must therefore be geographic, and a second revenue
-line is needed before the team can be paid. \projectname{} Hotels provides it:
-each courier return leaves about 333~DZD during the pilot, as much as 33
-reports, so ten partner hotels returning five items a month by courier would
+\paragraph{Hotels carry the revenue; unlocks add to it.} Each courier return
+leaves about 333~DZD during the pilot, as much as 33 reports on the public
+platform, so ten partner hotels returning five items a month by courier would
 cover the pilot, and about 150 would pay the company's two salaries
-(Section~\ref{sec:hotel-revenue}).
+(Section~\ref{sec:hotel-revenue}). Unlocks alone bring about ten dinars per
+report in the base scenario: a company paying two developers would then need
+about 8\,800 reports a month in the favourable scenario, about 30\,100 in the
+base scenario, and could not break even in the cautious one. Growth therefore
+starts with partner hotels, and the public platform grows alongside them.
 
 \paragraph{The risk is commercial, not technical.} Every uncertain figure in
 this chapter is a volume or a conversion rate. The pilot's purpose is to measure
