@@ -56,7 +56,7 @@ people.
   \node[boxnode, text width=13.2cm] (sugg) at (0,3.9)
     {Ranked suggestions with a confidence percentage and its reasons;
      both owners notified from 70\,\%\\
-     {\scriptsize first unlock free, then one credit per suggestion}};
+     {\scriptsize one credit per suggestion unlocked}};
 
   % --- human steps ---
   \node[storenode, text width=13.2cm] (judge) at (0,2.2)
@@ -123,8 +123,8 @@ shown inside the application; they are not yet sent by e-mail or SMS.
   \item A few seconds later, sees on the report's page a ranked list of
         suggestions, each with a confidence percentage and the reasons behind
         it. Until a suggestion is unlocked, the details that identify the other
-        report are withheld and only a blurred thumbnail is shown. The first
-        unlock is free; each further one costs one credit
+        report are withheld and only a blurred thumbnail is shown. Each
+        unlock costs one credit
         (Section~\ref{sec:paid-matching}).
   \item Unlocks the most promising suggestion, examines it, and confirms it
         (\dq{this is mine}) or rejects it (\dq{not mine}). A confirmation
@@ -706,8 +706,8 @@ administration console already computes:
 \begin{itemize}
   \item reports published, lost and found, and the balance between the two
         sides;
-  \item the share of reports that receive more suggestions than the free
-        unlock covers --- the factor $o$ of Chapter~\ref{ch:finance};
+  \item the share of reports that receive at least one suggestion --- the
+        factor $o$ of Chapter~\ref{ch:finance};
   \item the confirmation rate: the share of judged suggestions that owners
         confirm, with the average confidence of confirmed and rejected ones;
   \item approved claims and objects recovered;

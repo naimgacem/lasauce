@@ -274,17 +274,16 @@ The second source of revenue is the public platform. What is sold there is the
 identity of a suggested match, at the prices of Table~\ref{tab:packs}. The reward an owner
 may offer a finder (Section~\ref{sec:claims}) is not part of this revenue: it
 passes from hand to hand at the handover, so the platform takes no commission
-on it, pays no fee on it and never holds money on anyone's behalf. Every account receives
-one free unlock, so a person pays only from their \emph{second} suggestion
-onwards. Revenue per report is therefore the product of three factors:
+on it, pays no fee on it and never holds money on anyone's behalf. There is no free
+allowance: an owner pays from the first suggestion they unlock. Revenue per report is therefore the product of three factors:
 
 \begin{equation}
 \text{revenue per report} \;=\; o \times b \times \bar{p},
 \label{eq:revenue}
 \end{equation}
 
-\noindent where $o$ is the share of reports that receive more suggestions than
-the free unlock covers, $b$ the share of those owners who buy, and $\bar{p}$ the
+\noindent where $o$ is the share of reports that receive at least one
+suggestion, $b$ the share of those owners who buy, and $\bar{p}$ the
 average purchase net of the payment fee --- 404.7~DZD under the
 auto-entrepreneur status, and 337.6~DZD once the company also charges VAT.
 
@@ -292,12 +291,12 @@ auto-entrepreneur status, and 337.6~DZD once the company also charges VAT.
 \label{sec:revenue-factors}
 
 \begin{itemize}
-  \item \textbf{Opportunity, $o$.} On the evaluation corpus, 18 of 56 reports
-        (32\,\%) have two or more live suggestions
+  \item \textbf{Opportunity, $o$.} On the evaluation corpus, 31 of 56 reports
+        (55\,\%) have at least one live suggestion
         (Section~\ref{sec:eval-matching}). That corpus was written to exercise
         the matcher and is denser in matching pairs than real traffic will be,
-        so 32\,\% is used only as the favourable value; the cautious and base
-        scenarios use 15\,\% and 25\,\%.
+        so the scenarios stay well below it: 15\,\% (cautious), 25\,\% (base)
+        and 32\,\% (favourable).
   \item \textbf{Buying rate, $b$.} No measurement exists before launch. The
         scenarios use 5\,\%, 10\,\% and 20\,\% of the owners who see a locked
         suggestion. The pilot's first task is to replace these figures with

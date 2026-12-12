@@ -24,8 +24,8 @@ there).
 | `report-form.png` | Report wizard, step 2 of 5: the category (Phones selected) |
 | `browse.png` | Browse view with filters (not used in the thesis; September corpus) |
 | `item-matches.png` | Thiziri's confirmed suggestion at 84 %, lost in French and found in Arabic (cropped to the panel) |
-| `locked-matches.png` | Lina's locked 94 % suggestion: counterpart withheld, first unlock free |
-| `billing.png` | Credit page: balance, free allowance, the three packs |
+| `locked-matches.png` | Yacine's locked 69 % suggestion: counterpart withheld, one credit to unlock |
+| `billing.png` | Credit page: balance, the three packs |
 | `claim.png` | Claim form: the answer to the finder's question and the Sabtou reward offer (demo data, 10 Dec 2026) |
 | `reward-claims.png` | The finder's claim queue: rewards hidden, claims ranked on evidence (demo data, 10 Dec 2026) |
 | `notifications.png` | Notification centre (not used in the thesis; September corpus) |
