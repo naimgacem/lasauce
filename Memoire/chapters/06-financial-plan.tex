@@ -11,16 +11,18 @@ the project requires.
 
 The costs are the subscriptions, levies and salaries the project would actually
 pay, at public prices consulted in September and December 2026 and cited line
-by line. The revenue comes from the one thing the prototype sells --- unlocking
-a match suggestion (Section~\ref{sec:paid-matching}) --- at the prices written
-in its code. What cannot be known before launch, such as how many people will
+by line. The revenue comes from the two things the prototype sells ---
+unlocking a match suggestion (Section~\ref{sec:paid-matching}) and, for
+\projectname{} Hotels, returning an object by courier
+(Section~\ref{sec:hotels}) --- at the prices written in its code. What cannot be known before launch, such as how many people will
 report an object in a month, is stated as an assumption and varied across three
 scenarios. Table~\ref{tab:assumptions} lists the assumptions.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Assumptions underlying the plan}
 \label{tab:assumptions}
+\singlespacing
 \small
 \begin{tabularx}{\textwidth}{@{}L{3.6cm} X@{}}
 \toprule
@@ -55,7 +57,9 @@ Value-added tax
     19\,\% on its sales and recovers it on its purchases~\cite{tva2026} \\
 \addlinespace
 Conversion and volume
-  & Unknown before launch; three scenarios (Section~\ref{sec:revenue-factors}) \\
+  & Unknown before launch; three scenarios (Section~\ref{sec:revenue-factors});
+    for hotels, three assumed rates of courier returns
+    (Section~\ref{sec:hotel-revenue}) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -186,9 +190,14 @@ purchase of 420~DZD then leaves 337.6~DZD after tax and fees, instead of
 
 \section{Revenue model}
 
-\subsection{What is sold}
+Reporting, searching and claiming are free, and finders never pay. The platform
+has two sources of revenue: on the public platform, owners pay to unlock a
+suggested match; on \projectname{} Hotels, guests pay to have their object
+delivered by courier. The hotels themselves pay nothing.
 
-Reporting, searching and claiming are free; what is sold is the identity of a
+\subsection{Unlocking match suggestions}
+
+What is sold on the public platform is the identity of a
 suggested match, at the prices of Table~\ref{tab:packs}. The reward an owner
 may offer a finder (Section~\ref{sec:claims}) is not part of this revenue: it
 passes from hand to hand at the handover, so the platform takes no commission
@@ -230,7 +239,7 @@ With these values, one report brings 3.0~DZD of net revenue in the cautious
 scenario, 10.1~DZD in the base scenario and 25.9~DZD in the favourable one ---
 and 2.5, 8.4 and 21.6~DZD once the company charges VAT.
 
-\section{Sabtou Hotels: revenue per courier return}
+\subsection{\projectname{} Hotels: courier returns}
 \label{sec:hotel-revenue}
 
 \projectname{} Hotels (Section~\ref{sec:hotels}) adds a second source of revenue
@@ -243,7 +252,7 @@ one return through the accounts, using Chargily's Comfort plan as in
 Table~\ref{tab:fees}; the fee applies to the whole amount paid, including the
 courier's part.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption[What one courier return leaves to Sabtou]{What one courier return leaves
 to \projectname{}, in DZD: a home delivery from Oran to Algiers
@@ -275,7 +284,7 @@ desk. Table~\ref{tab:hotel-breakeven} therefore expresses the break-even in
 courier returns per month, and converts it into partner hotels for three
 assumed rates of two, five and ten courier returns per hotel per month.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption[Break-even in courier returns and partner hotels]{Break-even of the
 hotel line alone, without any unlock revenue: courier returns per month, and the
