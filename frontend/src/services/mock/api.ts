@@ -13,6 +13,7 @@ import type { AppNotification } from "@/types/notification";
 
 import type { Api } from "@/services/contracts";
 import { mockAdminApi } from "./admin";
+import { mockHotelStaffApi, mockHotelsApi } from "./hotels";
 import {
   delay,
   findCategory,
@@ -505,6 +506,7 @@ export const mockApi: Api = {
 
       const payment: Payment = {
         id: `pay-${Date.now()}`,
+        purpose: "credits",
         pack_id: pack.id,
         credits: pack.credits,
         amount: pack.amount,
@@ -548,10 +550,12 @@ export const mockApi: Api = {
       payment.paid_at = new Date().toISOString();
       billingState.entitlements = {
         ...billingState.entitlements,
-        balance: billingState.entitlements.balance + payment.credits,
+        balance: billingState.entitlements.balance + (payment.credits ?? 0),
       };
       return payment;
     },
   },
   admin: mockAdminApi,
+  hotels: mockHotelsApi,
+  hotelStaff: mockHotelStaffApi,
 };

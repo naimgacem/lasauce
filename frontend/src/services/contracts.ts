@@ -6,6 +6,9 @@
 import type {
   AdminAction,
   AdminActionQuery,
+  AdminHotel,
+  AdminHotelDetail,
+  AdminHotelQuery,
   AdminItem,
   AdminItemDetail,
   AdminItemQuery,
@@ -23,6 +26,21 @@ import type {
   ItemClosePayload,
 } from "@/types/admin";
 import type { Paginated } from "@/types/api";
+import type {
+  DisposePayload,
+  FoundItem,
+  FoundItemPatch,
+  FoundItemPayload,
+  FoundItemQuery,
+  Hotel,
+  HotelApplyPayload,
+  HotelListQuery,
+  HotelMember,
+  HotelOverview,
+  HotelPublic,
+  HotelUpdatePayload,
+  Membership,
+} from "@/types/hotel";
 import type {
   AuthResponse,
   LoginPayload,
@@ -170,6 +188,41 @@ export interface AdminApi {
   payment(id: string): Promise<AdminPaymentDetail>;
 
   actions(query: AdminActionQuery): Promise<Paginated<AdminAction>>;
+
+  hotels(query: AdminHotelQuery): Promise<Paginated<AdminHotel>>;
+  hotel(id: string): Promise<AdminHotelDetail>;
+  verifyHotel(id: string, reason?: string): Promise<AdminHotelDetail>;
+  suspendHotel(id: string, reason: string): Promise<AdminHotelDetail>;
+  reinstateHotel(id: string, reason?: string): Promise<AdminHotelDetail>;
+}
+
+/** Sabtou Hotels — what anyone may read: the directory and each hotel's page. */
+export interface HotelsPublicApi {
+  list(query: HotelListQuery): Promise<Paginated<HotelPublic>>;
+  get(slug: string): Promise<HotelPublic>;
+}
+
+/**
+ * Sabtou Hotels — the hotels the signed-in user belongs to. Every call is
+ * scoped to one hotel by its id; the API refuses (404) a hotel you are not in.
+ */
+export interface HotelStaffApi {
+  mine(): Promise<Membership[]>;
+  apply(payload: HotelApplyPayload): Promise<Membership>;
+  get(hotelId: string): Promise<Hotel>;
+  update(hotelId: string, patch: HotelUpdatePayload): Promise<Hotel>;
+  overview(hotelId: string): Promise<HotelOverview>;
+  members(hotelId: string): Promise<HotelMember[]>;
+  addMember(hotelId: string, email: string): Promise<HotelMember>;
+  removeMember(hotelId: string, userId: string): Promise<void>;
+  items(hotelId: string, query: FoundItemQuery): Promise<Paginated<FoundItem>>;
+  item(hotelId: string, itemId: string): Promise<FoundItem>;
+  createItem(hotelId: string, payload: FoundItemPayload): Promise<FoundItem>;
+  updateItem(hotelId: string, itemId: string, patch: FoundItemPatch): Promise<FoundItem>;
+  addImages(hotelId: string, itemId: string, files: File[]): Promise<FoundItem>;
+  deleteImage(hotelId: string, itemId: string, imageId: string): Promise<FoundItem>;
+  dispose(hotelId: string, itemId: string, payload: DisposePayload): Promise<FoundItem>;
+  extendRetention(hotelId: string, itemId: string, until: string): Promise<FoundItem>;
 }
 
 export interface Api {
@@ -181,4 +234,6 @@ export interface Api {
   claims: ClaimsApi;
   billing: BillingApi;
   admin: AdminApi;
+  hotels: HotelsPublicApi;
+  hotelStaff: HotelStaffApi;
 }

@@ -15,11 +15,13 @@ from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import Settings, get_settings
-from app.core.exceptions import AuthenticationError, PermissionDeniedError
+from app.core.exceptions import AuthenticationError, NotFoundError, PermissionDeniedError
 from app.core.security import TOKEN_TYPE_ACCESS, decode_token
 from app.db.session import get_db
 from app.models.user import User, UserRole
+from app.repositories.hotel import HotelMemberRepository
 from app.repositories.user import UserRepository
+from app.services.hotels.hotel_service import HotelMembership
 from app.services.queue import JobQueue
 
 __all__ = [
@@ -32,6 +34,11 @@ __all__ = [
     "get_current_active_user",
     "get_current_verified_user",
     "require_admin",
+    "get_hotel_membership",
+    "require_hotel_owner",
+    "require_operational_hotel",
+    "require_operational_owner",
+    "HotelMembership",
 ]
 
 _settings = get_settings()
@@ -109,3 +116,52 @@ async def require_admin(
     if user.role != UserRole.admin:
         raise PermissionDeniedError("Administrator privileges required")
     return user
+
+
+# --- Sabtou Hotels ------------------------------------------------------------------
+
+
+async def get_hotel_membership(
+    hotel_id: uuid.UUID,
+    user: User = Depends(get_current_active_user),
+    db: AsyncSession = Depends(get_db),
+) -> HotelMembership:
+    """The signed-in user's membership of the hotel in the path.
+
+    A non-member gets 404, not 403: whether a hotel exists behind an id is
+    itself information a stranger should not get. Every staff route takes the
+    hotel from here, never from the request body.
+    """
+    member = await HotelMemberRepository(db).get_membership(hotel_id, user.id)
+    if member is None:
+        raise NotFoundError("Hotel not found")
+    return HotelMembership(hotel=member.hotel, member=member, user=user)
+
+
+async def require_hotel_owner(
+    membership: HotelMembership = Depends(get_hotel_membership),
+) -> HotelMembership:
+    if not membership.is_owner:
+        raise PermissionDeniedError("Only the hotel's owner can do this")
+    return membership
+
+
+async def require_operational_hotel(
+    membership: HotelMembership = Depends(get_hotel_membership),
+) -> HotelMembership:
+    """A suspended hotel keeps read access to its data but cannot change it."""
+    if membership.hotel.status == "suspended":
+        raise PermissionDeniedError(
+            "This hotel is suspended", details={"reason": "hotel_suspended"}
+        )
+    return membership
+
+
+async def require_operational_owner(
+    membership: HotelMembership = Depends(require_hotel_owner),
+) -> HotelMembership:
+    if membership.hotel.status == "suspended":
+        raise PermissionDeniedError(
+            "This hotel is suspended", details={"reason": "hotel_suspended"}
+        )
+    return membership

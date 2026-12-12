@@ -34,7 +34,7 @@ from app.core.hotels import (
     MONEY_METHODS,
     RETENTION_MAX_DAYS,
     RETENTION_MIN_DAYS,
-    check_in,
+    sql_in,
 )
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 from app.db.types import CITEXT
@@ -85,15 +85,11 @@ class Hotel(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     created_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    verified_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    verified_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     verified_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
-    suspended_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    suspended_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     suspension_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
 
     members: Mapped[list[HotelMember]] = relationship(
@@ -106,7 +102,7 @@ class Hotel(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             "slug ~ '^[a-z0-9]+(-[a-z0-9]+)*$' AND char_length(slug) BETWEEN 3 AND 64",
             name="slug_format",
         ),
-        CheckConstraint(check_in("status", HOTEL_STATUSES), name="status"),
+        CheckConstraint(sql_in("status", HOTEL_STATUSES), name="status"),
         CheckConstraint("wilaya_code BETWEEN 1 AND 58", name="wilaya_code"),
         CheckConstraint("stars IS NULL OR stars BETWEEN 1 AND 5", name="stars"),
         CheckConstraint(
@@ -114,7 +110,7 @@ class Hotel(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             name="retention_days",
         ),
         CheckConstraint(
-            check_in("payout_method", MONEY_METHODS, nullable=True), name="payout_method"
+            sql_in("payout_method", MONEY_METHODS, nullable=True), name="payout_method"
         ),
         #  The directory: verified hotels, filtered by wilaya.
         Index("ix_hotels_status_wilaya", "status", "wilaya_code"),
@@ -151,7 +147,7 @@ class HotelMember(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     __table_args__ = (
         UniqueConstraint("hotel_id", "user_id", name="uq_hotel_members_hotel_id_user_id"),
-        CheckConstraint(check_in("role", MEMBER_ROLES), name="role"),
+        CheckConstraint(sql_in("role", MEMBER_ROLES), name="role"),
         #  Exactly one person answers for the hotel.
         Index(
             "uq_hotel_members_one_owner",

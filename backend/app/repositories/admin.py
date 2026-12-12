@@ -229,7 +229,10 @@ class PlatformStatsRepository:
         return dict(row._mapping)
 
     async def revenue(self, now: dt.datetime) -> dict[str, int]:
-        paid = Payment.status == PaymentStatus.paid.value
+        #  Credit packs only: a hotel return's total includes the courier's price,
+        #  which passes through Sabtou and is not revenue. Hotels report apart.
+        credit_packs = Payment.purpose == "credits"
+        paid = and_(Payment.status == PaymentStatus.paid.value, credit_packs)
         row = (
             await self.session.execute(
                 select(
@@ -242,7 +245,7 @@ class PlatformStatsRepository:
                     ).label("last_30d"),
                     func.count().filter(paid).label("paid_count"),
                     func.count()
-                    .filter(Payment.status == PaymentStatus.pending.value)
+                    .filter(and_(Payment.status == PaymentStatus.pending.value, credit_packs))
                     .label("pending_count"),
                 )
             )

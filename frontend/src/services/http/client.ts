@@ -20,6 +20,13 @@ export interface RequestOptions {
   body?: unknown;
   params?: Record<string, Primitive | undefined>;
   timeoutMs?: number;
+  /** Extra headers, e.g. a hotel guest's `X-Guest-Token`. */
+  headers?: Record<string, string>;
+  /**
+   * Send no bearer token and never refresh on 401 — for calls that are not the
+   * signed-in user's (a hotel guest's private link must not borrow a session).
+   */
+  skipAuth?: boolean;
 }
 
 /**
@@ -32,7 +39,14 @@ export async function request<T>(
   options: RequestOptions = {},
   _retried = false,
 ): Promise<T> {
-  const { method = "GET", body, params, timeoutMs = 12_000 } = options;
+  const {
+    method = "GET",
+    body,
+    params,
+    timeoutMs = 12_000,
+    headers: extraHeaders,
+    skipAuth = false,
+  } = options;
 
   // `apiUrl` is normally relative (`/api/v1`) so calls stay same-origin; `new
   // URL` can't parse that without a base. The base is ignored when apiUrl is
@@ -44,7 +58,7 @@ export async function request<T>(
     }
   }
 
-  const token = useAuthStore.getState().accessToken;
+  const token = skipAuth ? null : useAuthStore.getState().accessToken;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -61,6 +75,7 @@ export async function request<T>(
           ? { "Content-Type": "application/json" }
           : {}),
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        ...extraHeaders,
       },
       body:
         body === undefined
@@ -76,7 +91,7 @@ export async function request<T>(
     clearTimeout(timer);
   }
 
-  if (res.status === 401 && !_retried && useAuthStore.getState().refreshToken) {
+  if (res.status === 401 && !_retried && !skipAuth && useAuthStore.getState().refreshToken) {
     const refreshed = await trySingleFlightRefresh();
     if (refreshed) return request<T>(path, options, true);
     // refresh failed → session already cleared; guards will redirect.

@@ -34,6 +34,8 @@ class NotificationService:
         body: str,
         item_id: uuid.UUID | None = None,
         match_id: uuid.UUID | None = None,
+        hotel_id: uuid.UUID | None = None,
+        hotel_request_id: uuid.UUID | None = None,
         commit: bool = True,
     ) -> Notification:
         """Fan out one notification.
@@ -48,6 +50,8 @@ class NotificationService:
             body=body,
             item_id=item_id,
             match_id=match_id,
+            hotel_id=hotel_id,
+            hotel_request_id=hotel_request_id,
         )
         if commit:
             await self.session.commit()

@@ -26,6 +26,9 @@ export function SiteFooter() {
           <Link href={ROUTES.search} className="transition-colors hover:text-foreground">
             {tn("search")}
           </Link>
+          <Link href={ROUTES.hotels} className="transition-colors hover:text-foreground">
+            {tn("hotels")}
+          </Link>
         </nav>
       </div>
     </footer>

@@ -50,7 +50,9 @@
     "footerNav": "تذييل الصفحة",
     "mobileNav": "الجوال",
     "menuTitle": "القائمة",
-    "primaryNav": "رئيسي"
+    "primaryNav": "رئيسي",
+    "hotels": "الفنادق",
+    "myHotel": "فندقي"
   },
   "landing": {
     "heroTitle": "استعد ما فقدته.",
@@ -608,7 +610,8 @@
       "paid": "مدفوع",
       "failed": "فشل",
       "canceled": "ملغى",
-      "expired": "منتهٍ"
+      "expired": "منتهٍ",
+      "refunded": "مُستردّ"
     },
     "returnPaidTitle": "تم استلام الدفع",
     "returnPaidBody": "{count, plural, one {تمت إضافة عملية فتح واحدة إلى حسابك.} other {تمت إضافة {count} عمليات فتح إلى حسابك.}}",
@@ -639,7 +642,9 @@
       "item": "بلاغ",
       "matches": "التطابقات",
       "payments": "المدفوعات",
-      "activity": "سجل النشاط"
+      "activity": "سجل النشاط",
+      "hotels": "الفنادق",
+      "hotel": "فندق"
     },
     "shell": {
       "badge": "إدارة",
@@ -658,7 +663,8 @@
       "items": "البلاغات",
       "matches": "التطابقات",
       "payments": "المدفوعات",
-      "activity": "سجل النشاط"
+      "activity": "سجل النشاط",
+      "hotels": "الفنادق"
     },
     "guard": {
       "title": "للمسؤولين فقط",
@@ -725,13 +731,19 @@
         "paid": "مدفوع",
         "failed": "فشل",
         "canceled": "ملغى",
-        "expired": "منتهي"
+        "expired": "منتهي",
+        "refunded": "مُستردّ"
       },
       "claim": {
         "pending": "قيد الانتظار",
         "approved": "مقبولة",
         "rejected": "مرفوضة",
         "withdrawn": "مسحوبة"
+      },
+      "hotel": {
+        "pending": "قيد المراجعة",
+        "verified": "موثَّق",
+        "suspended": "معلَّق"
       }
     },
     "toasts": {
@@ -1032,7 +1044,9 @@
       "paidAt": "تاريخ التسوية",
       "failureReason": "سبب الفشل",
       "payload": "بيانات البوابة",
-      "payloadHint": "آخر رسالة من البوابة عن هذه الدفعة، كما وصلت تمامًا."
+      "payloadHint": "آخر رسالة من البوابة عن هذه الدفعة، كما وصلت تمامًا.",
+      "hotelGuest": "نزيل فندق",
+      "hotelReturn": "إعادة من فندق"
     },
     "audit": {
       "viewAll": "عرض الكل",
@@ -1052,7 +1066,13 @@
         "reprocess_item": "<actor>{actorName}</actor> أعاد تشغيل المعالجة بالذكاء الاصطناعي على <target>{targetName}</target>",
         "delete_image": "<actor>{actorName}</actor> حذف صورة من <target>{targetName}</target>",
         "retract_match": "<actor>{actorName}</actor> سحب الاقتراح <target>{targetName}</target>",
-        "retry_failed_items": "<actor>{actorName}</actor> أعاد محاولة المعالجات الفاشلة"
+        "retry_failed_items": "<actor>{actorName}</actor> أعاد محاولة المعالجات الفاشلة",
+        "verify_hotel": "<actor>{actorName}</actor> وثّق الفندق <target>{targetName}</target>",
+        "suspend_hotel": "<actor>{actorName}</actor> علّق الفندق <target>{targetName}</target>",
+        "reinstate_hotel": "<actor>{actorName}</actor> أعاد تفعيل الفندق <target>{targetName}</target>",
+        "refund_payment": "<actor>{actorName}</actor> ردّ مبلغ الدفعة <target>{targetName}</target>",
+        "record_payout": "<actor>{actorName}</actor> سجّل تحويلًا إلى <target>{targetName}</target>",
+        "advance_shipment": "<actor>{actorName}</actor> قدّم حالة الشحنة <target>{targetName}</target>"
       },
       "detail": {
         "change": "{from} ← {to}",
@@ -1086,14 +1106,466 @@
         "reprocess_item": "إعادة تشغيل المعالجة",
         "delete_image": "حذف صورة",
         "retract_match": "سحب اقتراح",
-        "retry_failed_items": "إعادة محاولة المعالجات الفاشلة"
+        "retry_failed_items": "إعادة محاولة المعالجات الفاشلة",
+        "verify_hotel": "توثيق فندق",
+        "suspend_hotel": "تعليق فندق",
+        "reinstate_hotel": "إعادة تفعيل فندق",
+        "refund_payment": "ردّ مبلغ دفعة",
+        "record_payout": "تسجيل تحويل",
+        "advance_shipment": "تقديم حالة شحنة"
       },
       "targets": {
         "user": "الحسابات",
         "item": "البلاغات",
         "match": "الاقتراحات",
-        "system": "المنصة"
+        "system": "المنصة",
+        "payment": "المدفوعات",
+        "hotel": "الفنادق",
+        "hotel_return": "إعادات الفنادق"
       }
+    },
+    "hotels": {
+      "title": "الفنادق",
+      "description": "{count, plural, zero {لا فنادق} one {فندق واحد} two {فندقان} few {# فنادق} many {# فندقًا} other {# فندق}} على Sabtou Hotels",
+      "descriptionLoading": "الطلبات والتوثيق والتعليق",
+      "searchPlaceholder": "اسم الفندق أو المدينة…",
+      "filterStatus": "الحالة",
+      "allStatuses": "كل الحالات",
+      "colHotel": "الفندق",
+      "colStatus": "الحالة",
+      "colOwner": "المالك",
+      "colItems": "الأشياء",
+      "colApplied": "تاريخ الطلب",
+      "verify": "توثيق",
+      "suspend": "تعليق",
+      "reinstate": "إعادة التفعيل",
+      "backToList": "كل الفنادق",
+      "suspendedBecause": "معلّق:",
+      "identity": "الهوية",
+      "identityHint": "قارن هذه المعلومات بالسجل التجاري قبل التوثيق.",
+      "address": "العنوان",
+      "phone": "الهاتف",
+      "email": "البريد الإلكتروني",
+      "stars": "التصنيف",
+      "legalName": "الاسم التجاري",
+      "registrationNumber": "السجل التجاري",
+      "publicPage": "الصفحة العامة",
+      "hotelId": "معرّف الفندق",
+      "register": "السجل",
+      "retention": "مدة الحفظ",
+      "retentionDays": "{count, plural, zero {0 يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "courier": "الإعادة عبر مندوب التوصيل",
+      "yes": "مفعّلة",
+      "no": "غير مفعّلة",
+      "history": "سجل الإشراف",
+      "team": "الفريق",
+      "timeline": "التسلسل الزمني",
+      "applied": "تاريخ الطلب",
+      "verifiedAt": "تاريخ التوثيق",
+      "verifiedBy": "وثّقه",
+      "payout": "التحويل",
+      "verifyTitle": "توثيق {name}؟",
+      "verifyBody": "يظهر الفندق في الدليل وتصبح له صفحة عامة وملصق، ويُشعَر المالك.",
+      "suspendTitle": "تعليق {name}؟",
+      "suspendBody": "يختفي الفندق من الدليل ويصبح سجلّه للقراءة فقط، ويرى المالك السبب الذي تكتبه.",
+      "reinstateTitle": "إعادة تفعيل {name}؟",
+      "reinstateBody": "يعود الفندق إلى الدليل ويستأنف فريقه العمل.",
+      "toasts": {
+        "verified": "وُثّق الفندق",
+        "suspended": "عُلّق الفندق",
+        "reinstated": "أُعيد تفعيل الفندق"
+      }
+    }
+  },
+  "hotelEnums": {
+    "area": {
+      "room": "الغرفة",
+      "bathroom": "الحمّام",
+      "restaurant": "المطعم",
+      "pool": "المسبح والشاطئ",
+      "lobby": "البهو والاستقبال",
+      "parking": "موقف السيارات",
+      "meeting_room": "قاعة الاجتماعات",
+      "other": "مكان آخر"
+    },
+    "itemStatus": {
+      "stored": "محفوظ",
+      "reserved": "محجوز",
+      "returned": "أُعيد",
+      "disposed": "أُخرج من السجل"
+    },
+    "disposal": {
+      "donated": "تُبرّع به",
+      "destroyed": "أُتلف",
+      "police": "سُلّم إلى الشرطة"
+    },
+    "hotelStatus": {
+      "pending": "في انتظار التوثيق",
+      "verified": "موثَّق",
+      "suspended": "معلَّق"
+    },
+    "role": {
+      "owner": "المالك",
+      "staff": "موظف"
+    },
+    "money": {
+      "ccp": "الحساب البريدي (CCP)",
+      "baridimob": "بريدي موب",
+      "bank_transfer": "تحويل بنكي",
+      "cash": "نقدًا"
+    }
+  },
+  "hotels": {
+    "meta": {
+      "directoryTitle": "الفنادق على Sabtou",
+      "directoryDescription": "نسيت شيئًا في فندق؟ ابحث عن الفندق وأرسل طلبًا، وسيراجع موظفوه سجلّ الأشياء التي عُثر عليها.",
+      "hotelTitle": "{name}: المفقودات",
+      "hotelDescription": "نسيت شيئًا في {name} بمدينة {city}؟ أرسل طلبًا وسيراجع الفندق سجلّ الأشياء التي عُثر عليها.",
+      "reportTitle": "الإبلاغ عن شيء مفقود لدى {name}",
+      "notFound": "الفندق غير موجود"
+    },
+    "directory": {
+      "eyebrow": "Sabtou Hotels",
+      "title": "نسيت شيئًا في فندق؟",
+      "lead": "تحتفظ الفنادق المنضمّة إلى Sabtou بسجلّ لكل ما ينساه نزلاؤها. ابحث عن فندقك، وصِف الشيء وإقامتك، وسيراجع الموظفون سجلّهم. لا حاجة إلى حساب.",
+      "step1": "ابحث عن الفندق الذي أقمت فيه",
+      "step2": "صِف الشيء وتفاصيل إقامتك",
+      "step3": "يراجع الموظفون سجلّهم ويردّون عليك",
+      "searchLabel": "اسم الفندق أو المدينة",
+      "searchPlaceholder": "اسم الفندق أو المدينة…",
+      "wilayaLabel": "الولاية",
+      "allWilayas": "كل الولايات",
+      "search": "بحث",
+      "unavailable": "تعذّر تحميل قائمة الفنادق حاليًا. حاول مجددًا بعد قليل.",
+      "emptyTitle": "لا توجد فنادق بعد",
+      "emptyBody": "تظهر الفنادق هنا بعد أن يوثّقها Sabtou.",
+      "noMatchTitle": "لا يوجد فندق مطابق",
+      "noMatchBody": "جرّب اسمًا آخر، أو ابحث في كل الولايات.",
+      "count": "{count, plural, zero {لا فنادق} one {فندق واحد} two {فندقان} few {# فنادق} many {# فندقًا} other {# فندق}}",
+      "stars": "{count, plural, zero {بلا نجوم} one {نجمة واحدة} two {نجمتان} few {# نجوم} many {# نجمة} other {# نجمة}}",
+      "pagination": "الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "pageOf": "الصفحة {page} من {total}",
+      "forHotelsTitle": "هل تدير فندقًا؟",
+      "forHotelsBody": "احتفظ بسجلّ المفقودات على Sabtou: تبقى الصور خاصة، ويقترح الذكاء الاصطناعي فئة كل شيء، ويصل إليك النزلاء عبر صفحتك وملصق رمز QR الخاص بك.",
+      "forHotelsCta": "سجّل فندقي"
+    },
+    "page": {
+      "back": "كل الفنادق",
+      "eyebrow": "المفقودات",
+      "stars": "{count, plural, zero {بلا نجوم} one {نجمة واحدة} two {نجمتان} few {# نجوم} many {# نجمة} other {# نجمة}}",
+      "lostTitle": "فقدت شيئًا أثناء إقامتك؟",
+      "lostBody": "يسجّل الموظفون كل شيء يُعثر عليه في الغرف والمرافق المشتركة. أرسل طلبًا وسيراجعون سجلّهم.",
+      "step1": "اذكر تواريخ إقامتك ورقم غرفتك والاسم المسجّل في الحجز.",
+      "step2": "صِف الشيء. تساعد صورته أو صورة علبته.",
+      "step3": "يُعلمك الفندق عند العثور عليه، وكيف تستعيده.",
+      "cta": "الإبلاغ عن شيء مفقود",
+      "address": "العنوان",
+      "phone": "الاستقبال",
+      "keptLabel": "مدة الاحتفاظ",
+      "kept": "يُحتفظ بالأشياء المعثور عليها مدة {days, plural, zero {0 يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}.",
+      "qrLabel": "رمز QR للإبلاغ عن شيء مفقود لدى {name}",
+      "qrTitle": "امسح الرمز للإبلاغ من هاتفك",
+      "qrBody": "يمكن لموظفي الاستقبال عرض هذا الرمز على النزلاء."
+    },
+    "report": {
+      "soonTitle": "الطلبات عبر الإنترنت قريبًا",
+      "soonBody": "ستتمكن قريبًا من إرسال طلبك إلى {name} من هنا. وإلى ذلك الحين، يُرجى الاتصال بالاستقبال."
+    },
+    "poster": {
+      "pageTitle": "ملصق {name}",
+      "pageTitleFallback": "ملصق الفندق",
+      "back": "صفحة الفندق",
+      "hint": "اطبعه بمقاس A4 وعلّقه في الاستقبال أو في الغرف.",
+      "print": "طباعة",
+      "headline": "نسيت شيئًا؟",
+      "scan": "امسح الرمز",
+      "body": "صِف الشيء وتفاصيل إقامتك، وسيراجع الموظفون سجلّهم ويردّون عليك.",
+      "kept": "تُحفظ الأشياء المعثور عليها مدة {days, plural, zero {0 يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}.",
+      "qrLabel": "رمز QR للإبلاغ عن شيء مفقود لدى {name}"
+    }
+  },
+  "hotelStaff": {
+    "common": {
+      "cancel": "إلغاء"
+    },
+    "meta": {
+      "section": "Sabtou Hotels",
+      "home": "فنادقي",
+      "join": "الانضمام",
+      "overview": "نظرة عامة",
+      "register": "السجل",
+      "newItem": "تسجيل شيء",
+      "item": "الشيء",
+      "team": "الفريق",
+      "settings": "الإعدادات"
+    },
+    "guard": {
+      "notMemberTitle": "هذا الفندق ليس ضمن قائمتك",
+      "notMemberBody": "لا يفتح سجلّ الفندق إلا فريقه. اطلب من المالك إضافة البريد الإلكتروني لحسابك على Sabtou.",
+      "myHotels": "فنادقي"
+    },
+    "shell": {
+      "badge": "فندق",
+      "navLabel": "تنقل الفندق",
+      "openNav": "فتح قائمة التنقل",
+      "backToApp": "العودة إلى Sabtou",
+      "guestsGroup": "للنزلاء",
+      "poster": "ملصق QR",
+      "publicPage": "الصفحة العامة",
+      "nav": {
+        "overview": "نظرة عامة",
+        "register": "السجل",
+        "team": "الفريق",
+        "settings": "الإعدادات"
+      }
+    },
+    "home": {
+      "title": "فنادقي",
+      "description": "الفنادق التي تدير سجلّها.",
+      "join": "تسجيل فندق",
+      "emptyTitle": "سجّل فندقك على Sabtou",
+      "emptyBody": "احتفظ بسجلّ خاص للأشياء التي ينساها النزلاء، مع الصور والفئات التي يقترحها الذكاء الاصطناعي ومُهل الحفظ. يوثّق Sabtou كل فندق قبل ظهوره في الدليل.",
+      "role": {
+        "owner": "المالك",
+        "staff": "موظف"
+      }
+    },
+    "join": {
+      "title": "سجّل فندقك على Sabtou",
+      "description": "عرّفنا بالفندق. يتحقق Sabtou من هذه المعلومات قبل ظهور الفندق في الدليل، ويمكنك البدء في تسجيل الأشياء في الأثناء.",
+      "name": "اسم الفندق",
+      "nameError": "أدخل اسم الفندق.",
+      "wilaya": "الولاية",
+      "wilayaPlaceholder": "اختر الولاية",
+      "wilayaError": "اختر الولاية.",
+      "city": "المدينة",
+      "cityError": "أدخل المدينة.",
+      "address": "العنوان",
+      "addressHint": "العنوان الكامل كما يحتاجه زائر أو مندوب توصيل.",
+      "addressError": "أدخل العنوان الكامل.",
+      "phone": "هاتف الاستقبال",
+      "phoneError": "أدخل رقم هاتف صحيحًا.",
+      "email": "البريد الإلكتروني للفندق",
+      "emailError": "أدخل بريدًا إلكترونيًا صحيحًا.",
+      "stars": "التصنيف",
+      "starsPlaceholder": "غير مصنّف",
+      "legalName": "الاسم التجاري",
+      "registrationNumber": "رقم السجل التجاري",
+      "registrationHint": "لا يطّلع عليه إلا فريق Sabtou للتحقق من الفندق.",
+      "submit": "إرسال للتوثيق",
+      "submitted": "أُرسل الفندق للتوثيق"
+    },
+    "overview": {
+      "description": "سجلّك في لمحة.",
+      "logItem": "تسجيل شيء",
+      "poster": "طباعة ملصق QR",
+      "verifiedOn": "وُثّق في {date}",
+      "pendingTitle": "في انتظار التوثيق",
+      "pendingBody": "يتحقق Sabtou من معلومات فندقك. يمكنك منذ الآن تسجيل الأشياء، وستظهر الصفحة العامة والملصق بعد توثيق الفندق.",
+      "suspendedTitle": "هذا الفندق معلَّق",
+      "suspendedBody": "السجل للقراءة فقط والفندق مخفيّ من الدليل. تواصل مع Sabtou لتسوية الوضع.",
+      "stored": "محفوظة",
+      "storedHint": "في انتظار أصحابها",
+      "reserved": "محجوزة",
+      "reservedHint": "مخصّصة لنزيل",
+      "returned": "أُعيدت",
+      "team": "أعضاء الفريق",
+      "dueTitle": "{count, plural, one {شيء واحد يبلغ} two {شيئان يبلغان} few {# أشياء تبلغ} many {# شيئًا تبلغ} other {# شيء تبلغ}} نهاية مدة الحفظ خلال أسبوع",
+      "overdueBody": "{count, plural, one {تجاوز شيء واحد مدة الحفظ ويمكن التصرّف فيه.} two {تجاوز شيئان مدة الحفظ ويمكن التصرّف فيهما.} few {تجاوزت # أشياء مدة الحفظ ويمكن التصرّف فيها.} many {تجاوز # شيئًا مدة الحفظ ويمكن التصرّف فيها.} other {تجاوز # شيء مدة الحفظ ويمكن التصرّف فيها.}}",
+      "dueBody": "مدّد المهلة إذا طلب نزيل وقتًا إضافيًا.",
+      "reviewDue": "مراجعة"
+    },
+    "register": {
+      "title": "السجل",
+      "description": "كل ما نسيه النزلاء، من يوم العثور عليه إلى إعادته.",
+      "logItem": "تسجيل شيء",
+      "searchPlaceholder": "العنوان أو المرجع أو العلامة أو الغرفة…",
+      "filterStatus": "الحالة",
+      "allStatuses": "كل الحالات",
+      "dueSoon": "تنتهي مهلتها خلال 7 أيام",
+      "noResults": "لا يوجد شيء يطابق عوامل التصفية هذه",
+      "emptyTitle": "السجل فارغ",
+      "emptyBody": "سجّل أول شيء عُثر عليه في غرفة أو مرفق مشترك. تكفي صورة وعنوان قصير، ويقترح الذكاء الاصطناعي الفئة.",
+      "document": "وثيقة هوية",
+      "cash": "نقود",
+      "room": "رقم {room}",
+      "overdue": "تجاوز المهلة",
+      "daysLeft": "{count, plural, =0 {اليوم الأخير} one {يوم واحد متبقٍّ} two {يومان متبقيان} few {# أيام متبقية} many {# يومًا متبقيًا} other {# يوم متبقٍّ}}"
+    },
+    "form": {
+      "photos": "الصور",
+      "addPhoto": "إضافة",
+      "removePhoto": "إزالة هذه الصورة",
+      "photosHint": "حتى {max} صور. تبقى الصور خاصة: لا يراها إلا فريقك، ويستعملها الذكاء الاصطناعي لاقتراح فئة.",
+      "title": "ما هو الشيء؟",
+      "titlePlaceholder": "مثال: شاحن هاتف أسود",
+      "titleError": "أعطِ الشيء عنوانًا قصيرًا.",
+      "category": "الفئة",
+      "noCategory": "غير محدّدة",
+      "categoryHint": "اتركها فارغة إن لم تكن متأكدًا: يقترح الذكاء الاصطناعي فئة انطلاقًا من الصورة.",
+      "color": "اللون",
+      "brand": "العلامة",
+      "description": "الوصف",
+      "descriptionPlaceholder": "علامات مميّزة، المحتوى، الحالة…",
+      "descriptionHint": "لفريقك فقط. لا يرى النزلاء السجل أبدًا.",
+      "area": "أين عُثر عليه؟",
+      "areaError": "اختر مكان العثور عليه.",
+      "roomNumber": "رقم الغرفة",
+      "locationDetail": "المكان بالتحديد",
+      "locationDetailPlaceholder": "مثال: تحت السرير، درج الطاولة الجانبية",
+      "foundAt": "تاريخ العثور",
+      "foundAtError": "أدخل تاريخ العثور عليه ووقته.",
+      "foundBy": "عثر عليه",
+      "foundByPlaceholder": "اسم الموظف",
+      "storage": "مكان الحفظ",
+      "storagePlaceholder": "مثال: خزنة المكتب، الرف B",
+      "is_document": "وثيقة هوية",
+      "is_documentHint": "تُسلَّم جوازات السفر وبطاقات الهوية التي لا يطالب بها أحد إلى الشرطة.",
+      "is_cash": "نقود",
+      "is_cashHint": "عُدّها مع زميل واكتب المبلغ في الوصف.",
+      "is_valuable": "شيء ثمين",
+      "is_valuableHint": "مجوهرات، ساعات، أجهزة إلكترونية: احفظها في الخزنة.",
+      "cancel": "إلغاء"
+    },
+    "newItem": {
+      "back": "السجل",
+      "title": "تسجيل شيء",
+      "description": "ابدأ بصورة: بعد حفظ الشيء، يقترح الذكاء الاصطناعي فئته.",
+      "submit": "الحفظ في السجل",
+      "logged": "سُجّل برقم {reference}"
+    },
+    "item": {
+      "back": "السجل",
+      "edit": "تعديل",
+      "extend": "تمديد",
+      "dispose": "إخراج من السجل",
+      "save": "حفظ التغييرات",
+      "noPhoto": "لا صورة بعد",
+      "addPhoto": "إضافة",
+      "showPhoto": "عرض الصورة {index}",
+      "deletePhoto": "حذف الصورة",
+      "deletePhotoTitle": "حذف هذه الصورة؟",
+      "deletePhotoBody": "ستُحذف الصورة نهائيًا.",
+      "aiThinking": "الذكاء الاصطناعي يفحص الشيء…",
+      "aiTitle": "الفئة التي يقترحها الذكاء الاصطناعي",
+      "aiFromPhoto": "انطلاقًا من الصورة",
+      "aiFromText": "انطلاقًا من العنوان والوصف. أضف صورة للحصول على اقتراح أدق.",
+      "aiApplyHint": "اضغط على اقتراح لاعتماده فئةً.",
+      "category": "الفئة",
+      "noCategory": "غير محدّدة",
+      "colorBrand": "اللون · العلامة",
+      "where": "مكان العثور",
+      "room": "رقم",
+      "foundAt": "تاريخ العثور",
+      "foundBy": "عثر عليه",
+      "storage": "مكان الحفظ",
+      "loggedAt": "تاريخ التسجيل",
+      "keptUntil": "محفوظ حتى",
+      "document": "وثيقة هوية",
+      "cash": "نقود",
+      "valuable": "شيء ثمين",
+      "description": "الوصف",
+      "disposedOn": "{method} في {date}",
+      "returnedOn": "أُعيد إلى صاحبه في {date}",
+      "reservedBody": "محجوز لنزيل قُبل طلبه، ولم يعد ممكنًا إخراجه من السجل.",
+      "notFoundTitle": "الشيء غير موجود",
+      "notFoundBody": "ربما ينتمي إلى سجلّ فندق آخر، أو أن الرابط غير صحيح."
+    },
+    "dispose": {
+      "title": "إخراج {reference} من السجل",
+      "body": "انقضت المهلة. اختر مصير الشيء؛ لا يمكن التراجع عن ذلك.",
+      "earlyBody": "يُحتفظ بالشيء حتى {date}. بصفتك المالك يمكنك إخراجه الآن، مع ذكر السبب.",
+      "method": "مصير الشيء",
+      "hint": {
+        "donated": "يُمنح لجمعية خيرية أو للموظفين حسب سياسة الفندق.",
+        "destroyed": "يُرمى أو يُتلف: للأشياء البالية أو المكسورة أو القابلة للتلف.",
+        "police": "يُسلَّم إلى مركز الشرطة مقابل وصل."
+      },
+      "documentsToPolice": "تُسلَّم وثائق الهوية دائمًا إلى الشرطة.",
+      "note": "ملاحظة (اختيارية)",
+      "noteRequired": "لماذا الآن؟",
+      "notePlaceholder": "مثال: رقم الوصل، اسم الجمعية، السبب…",
+      "cancel": "إلغاء",
+      "confirm": "إخراج الشيء من السجل"
+    },
+    "retention": {
+      "title": "تمديد المهلة",
+      "body": "محفوظ حاليًا حتى {current}. يمكن الاحتفاظ بالشيء حتى {max} على الأكثر.",
+      "atMaximum": "هذا الشيء محفوظ أصلًا لأطول مدة مسموح بها: سنة بعد العثور عليه.",
+      "plusDays": "+{count, plural, zero {0 يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}}",
+      "newDate": "المهلة الجديدة",
+      "cancel": "إلغاء",
+      "confirm": "تمديد"
+    },
+    "team": {
+      "title": "الفريق",
+      "description": "الأشخاص الذين يمكنهم فتح السجل. يدخل كلّ منهم بحسابه الخاص على Sabtou.",
+      "addTitle": "إضافة زميل",
+      "addBody": "أدخل البريد الإلكتروني لحسابه على Sabtou. على الزميل الذي لا يملك حسابًا أن يسجّل أولًا.",
+      "email": "البريد الإلكتروني",
+      "add": "إضافة",
+      "you": "أنت",
+      "joined": "منذ {date}",
+      "remove": "إزالة {name}",
+      "removeTitle": "إزالة {name} من الفريق؟",
+      "removeBody": "يفقد هذا الشخص الوصول إلى السجل فورًا، ويمكنك إضافته مجددًا لاحقًا.",
+      "removeConfirm": "إزالة",
+      "leave": "مغادرة الفريق",
+      "leaveTitle": "مغادرة فريق هذا الفندق؟",
+      "leaveBody": "لن ترى سجلّه بعد الآن، ويمكن للمالك إضافتك مجددًا."
+    },
+    "settings": {
+      "title": "الإعدادات",
+      "description": "معلومات الفندق، وقواعد السجل، والحساب الذي يحوّل إليه Sabtou حصة الفندق.",
+      "ownerOnly": "لا يغيّر هذه الإعدادات إلا المالك.",
+      "suspendedReadOnly": "الفندق معلّق: إعداداته للقراءة فقط.",
+      "hotelTitle": "الفندق",
+      "hotelBody": "تظهر في صفحتك العامة وعلى الملصق.",
+      "field": {
+        "name": "اسم الفندق",
+        "wilaya": "الولاية",
+        "city": "المدينة",
+        "address": "العنوان",
+        "phone": "هاتف الاستقبال",
+        "email": "البريد الإلكتروني للفندق",
+        "stars": "التصنيف",
+        "legal_name": "الاسم التجاري",
+        "registration_number": "رقم السجل التجاري",
+        "retention_days": "مدة الحفظ (بالأيام)",
+        "courier_enabled": "الإعادة عبر مندوب التوصيل",
+        "payout_method": "طريقة التحويل",
+        "payout_account": "رقم الحساب"
+      },
+      "addressHint": "العنوان الكامل كما يحتاجه زائر أو مندوب توصيل.",
+      "noStars": "غير مصنّف",
+      "publicPage": "الصفحة العامة",
+      "publicPageAfterVerification": "متاحة بعد توثيق الفندق",
+      "verificationTitle": "التوثيق",
+      "verificationBody": "لا يطّلع عليها إلا فريق Sabtou.",
+      "registerTitle": "السجل والإعادة",
+      "retentionHint": "بين 14 و365 يومًا. تُطبَّق على الأشياء المسجّلة من الآن، وتحتفظ الأشياء الموجودة في السجل بمهلتها.",
+      "retentionError": "أدخل عددًا بين {min} و{max}.",
+      "courierHint": "يمكن للنزلاء طلب التوصيل. يحجز Sabtou مندوب التوصيل الذي يستلم الشيء من الاستقبال.",
+      "payoutTitle": "التحويلات",
+      "payoutBody": "الحساب الذي يحوّل إليه Sabtou حصة الفندق من كل إعادة عبر مندوب التوصيل.",
+      "noPayout": "غير محدّد",
+      "payoutAccountHint": "رقم الحساب البريدي مع مفتاحه، أو RIB للتحويل البنكي.",
+      "save": "حفظ الإعدادات",
+      "nameError": "أدخل اسم الفندق.",
+      "cityError": "أدخل المدينة.",
+      "addressError": "أدخل العنوان الكامل.",
+      "phoneError": "أدخل رقم هاتف صحيحًا.",
+      "emailError": "أدخل بريدًا إلكترونيًا صحيحًا."
+    },
+    "toasts": {
+      "settingsSaved": "حُفظت الإعدادات",
+      "memberAdded": "انضمّ {name} إلى الفريق",
+      "memberRemoved": "حُدّث الفريق",
+      "itemSaved": "حُفظ الشيء",
+      "itemDisposed": "أُخرج الشيء من السجل",
+      "retentionExtended": "مُدّدت المهلة"
     }
   }
 }

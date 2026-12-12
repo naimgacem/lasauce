@@ -6,10 +6,14 @@ from fastapi import APIRouter
 
 from app.api.v1.endpoints import (
     admin,
+    admin_hotels,
     auth,
     billing,
     categories,
     claims,
+    hotel_media,
+    hotel_staff,
+    hotels_public,
     images,
     items,
     matches,
@@ -32,3 +36,9 @@ api_router.include_router(
     notifications.router, prefix="/notifications", tags=["notifications"]
 )
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
+
+# --- Sabtou Hotels ---
+api_router.include_router(hotels_public.router, prefix="/hotels", tags=["hotels"])
+api_router.include_router(hotel_staff.router, prefix="/staff/hotels", tags=["hotels"])
+api_router.include_router(hotel_media.router, tags=["hotels"])
+api_router.include_router(admin_hotels.router, prefix="/admin", tags=["admin"])

@@ -13,6 +13,7 @@ asserts the two still agree.
 
 from __future__ import annotations
 
+import datetime as dt
 import enum
 import re
 import secrets
@@ -176,7 +177,7 @@ def values(enum_cls: type[enum.Enum]) -> tuple[str, ...]:
     return tuple(member.value for member in enum_cls)
 
 
-def check_in(column: str, allowed: tuple[str, ...], *, nullable: bool = False) -> str:
+def sql_in(column: str, allowed: tuple[str, ...], *, nullable: bool = False) -> str:
     """SQL for a CHECK constraint restricting `column` to `allowed`."""
     listed = ", ".join(repr(v) for v in allowed)
     if nullable:
@@ -232,9 +233,28 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 #: Words a hotel page must never shadow (routes, brand, abuse-prone names).
 RESERVED_SLUGS = frozenset(
     {
-        "admin", "api", "app", "dashboard", "help", "hotel", "hotels", "join", "login",
-        "logout", "media", "new", "poster", "register", "report", "request", "sabtou",
-        "search", "settings", "staff", "support", "www",
+        "admin",
+        "api",
+        "app",
+        "dashboard",
+        "help",
+        "hotel",
+        "hotels",
+        "join",
+        "login",
+        "logout",
+        "media",
+        "new",
+        "poster",
+        "register",
+        "report",
+        "request",
+        "sabtou",
+        "search",
+        "settings",
+        "staff",
+        "support",
+        "www",
     }
 )
 
@@ -242,6 +262,23 @@ RESERVED_SLUGS = frozenset(
 REFERENCE_ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
 ITEM_REFERENCE_PREFIX = "F"
 REQUEST_REFERENCE_PREFIX = "SH"
+
+
+#: Algeria keeps UTC+1 all year (no daylight saving), so a fixed offset is exact
+#: and needs no time-zone database on the server.
+ALGIERS_TZ = dt.timezone(dt.timedelta(hours=1), "Africa/Algiers")
+
+
+def today_algiers(now: dt.datetime | None = None) -> dt.date:
+    """The calendar date in Algeria — what a hotel means by "today"."""
+    return (now or dt.datetime.now(dt.timezone.utc)).astimezone(ALGIERS_TZ).date()
+
+
+def local_date(moment: dt.datetime) -> dt.date:
+    """The Algerian calendar date of an instant (naive values are taken as UTC)."""
+    if moment.tzinfo is None:
+        moment = moment.replace(tzinfo=dt.timezone.utc)
+    return moment.astimezone(ALGIERS_TZ).date()
 
 
 def slugify(name: str) -> str:

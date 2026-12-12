@@ -5,6 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { m } from "framer-motion";
 import {
   Bell,
+  Building2,
+  ConciergeBell,
+  ScanLine,
+  Truck,
   CheckCheck,
   PackageCheck,
   PackageX,
@@ -29,6 +33,11 @@ const TYPE_META: Record<
   item_claimed: { icon: PackageCheck, iconClass: "text-primary" },
   item_closed: { icon: PackageX, iconClass: "text-muted-foreground" },
   system: { icon: Bell, iconClass: "text-muted-foreground" },
+  // Sabtou Hotels (to hotel staff)
+  hotel_request: { icon: ConciergeBell, iconClass: "text-primary" },
+  hotel_match: { icon: ScanLine, iconClass: "text-premium-foreground", ai: true },
+  hotel_return: { icon: Truck, iconClass: "text-primary" },
+  hotel_account: { icon: Building2, iconClass: "text-muted-foreground" },
 };
 
 export function NotificationItem({
@@ -46,7 +55,8 @@ export function NotificationItem({
 
   function open() {
     if (!notification.is_read) onRead(notification.id);
-    if (notification.item_id) router.push(ROUTES.item(notification.item_id));
+    if (notification.hotel_id) router.push(ROUTES.staff(notification.hotel_id));
+    else if (notification.item_id) router.push(ROUTES.item(notification.item_id));
   }
 
   return (

@@ -233,6 +233,16 @@ class Settings(BaseSettings):
     IMAGE_MAX_DIMENSION: int = 1600
     IMAGE_WEBP_QUALITY: int = 82
 
+    # --- Sabtou Hotels ---
+    #  Hotel photos are private: served only through signed links that expire.
+    PRIVATE_MEDIA_TTL_SECONDS: int = 900
+    #  `simulated` until a courier contract exists (ZR Express, Yalidine).
+    COURIER_PROVIDER: str = "simulated"
+    #  Per-IP limits on the public request form; fail open when Redis is absent.
+    RATE_LIMIT_ENABLED: bool = True
+    #  Hops to skip from the right of X-Forwarded-For (the Next.js proxy adds one).
+    RATE_LIMIT_PROXY_HOPS: int = 1
+
     @property
     def is_email_verification_required(self) -> bool:
         return self.REQUIRE_EMAIL_VERIFICATION

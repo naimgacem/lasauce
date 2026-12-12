@@ -30,7 +30,7 @@ from app.core.hotels import (
     DISPOSAL_METHODS,
     FOUND_ITEM_STATUSES,
     HOTEL_AREAS,
-    check_in,
+    sql_in,
 )
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
 from app.models.item import PROCESSING_STATUS_VALUES, TEXT_EMBEDDING_DIM
@@ -88,16 +88,12 @@ class HotelFoundItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     retention_until: Mapped[dt.date] = mapped_column(Date, nullable=False)
 
     disposal_method: Mapped[str | None] = mapped_column(String(16), nullable=True)
-    disposed_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    disposed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     disposed_by: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL"), nullable=True
     )
     disposal_note: Mapped[str | None] = mapped_column(Text, nullable=True)
-    returned_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    returned_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     processing_status: Mapped[str] = mapped_column(
         String(20), default="pending", server_default=text("'pending'"), nullable=False
@@ -122,14 +118,14 @@ class HotelFoundItem(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     __table_args__ = (
         UniqueConstraint("reference", name="uq_hotel_found_items_reference"),
-        CheckConstraint(check_in("found_area", HOTEL_AREAS), name="found_area"),
-        CheckConstraint(check_in("status", FOUND_ITEM_STATUSES), name="status"),
+        CheckConstraint(sql_in("found_area", HOTEL_AREAS), name="found_area"),
+        CheckConstraint(sql_in("status", FOUND_ITEM_STATUSES), name="status"),
         CheckConstraint(
-            check_in("disposal_method", DISPOSAL_METHODS, nullable=True),
+            sql_in("disposal_method", DISPOSAL_METHODS, nullable=True),
             name="disposal_method",
         ),
         CheckConstraint(
-            check_in("processing_status", PROCESSING_STATUS_VALUES),
+            sql_in("processing_status", PROCESSING_STATUS_VALUES),
             name="processing_status",
         ),
         CheckConstraint(

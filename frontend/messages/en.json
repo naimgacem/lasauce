@@ -50,7 +50,9 @@
     "footerNav": "Footer",
     "mobileNav": "Mobile",
     "menuTitle": "Menu",
-    "primaryNav": "Primary"
+    "primaryNav": "Primary",
+    "hotels": "Hotels",
+    "myHotel": "My hotel"
   },
   "landing": {
     "heroTitle": "Get back what you lost.",
@@ -608,7 +610,8 @@
       "paid": "Paid",
       "failed": "Failed",
       "canceled": "Cancelled",
-      "expired": "Expired"
+      "expired": "Expired",
+      "refunded": "Refunded"
     },
     "returnPaidTitle": "Payment received",
     "returnPaidBody": "{count, plural, one {1 unlock has been added to your account.} other {{count} unlocks have been added to your account.}}",
@@ -639,7 +642,9 @@
       "item": "Report",
       "matches": "Matches",
       "payments": "Payments",
-      "activity": "Activity log"
+      "activity": "Activity log",
+      "hotels": "Hotels",
+      "hotel": "Hotel"
     },
     "shell": {
       "badge": "Admin",
@@ -658,7 +663,8 @@
       "items": "Reports",
       "matches": "Matches",
       "payments": "Payments",
-      "activity": "Activity log"
+      "activity": "Activity log",
+      "hotels": "Hotels"
     },
     "guard": {
       "title": "Administrators only",
@@ -725,13 +731,19 @@
         "paid": "Paid",
         "failed": "Failed",
         "canceled": "Cancelled",
-        "expired": "Expired"
+        "expired": "Expired",
+        "refunded": "Refunded"
       },
       "claim": {
         "pending": "Pending",
         "approved": "Approved",
         "rejected": "Declined",
         "withdrawn": "Withdrawn"
+      },
+      "hotel": {
+        "pending": "Pending review",
+        "verified": "Verified",
+        "suspended": "Suspended"
       }
     },
     "toasts": {
@@ -1032,7 +1044,9 @@
       "paidAt": "Settled",
       "failureReason": "Failure reason",
       "payload": "Gateway payload",
-      "payloadHint": "The gateway's last message about this payment, exactly as received."
+      "payloadHint": "The gateway's last message about this payment, exactly as received.",
+      "hotelGuest": "Hotel guest",
+      "hotelReturn": "Hotel return"
     },
     "audit": {
       "viewAll": "View all",
@@ -1052,7 +1066,13 @@
         "reprocess_item": "<actor>{actorName}</actor> re-ran AI processing on <target>{targetName}</target>",
         "delete_image": "<actor>{actorName}</actor> removed a photo from <target>{targetName}</target>",
         "retract_match": "<actor>{actorName}</actor> withdrew the suggestion <target>{targetName}</target>",
-        "retry_failed_items": "<actor>{actorName}</actor> retried failed AI processing"
+        "retry_failed_items": "<actor>{actorName}</actor> retried failed AI processing",
+        "verify_hotel": "<actor>{actorName}</actor> verified the hotel <target>{targetName}</target>",
+        "suspend_hotel": "<actor>{actorName}</actor> suspended the hotel <target>{targetName}</target>",
+        "reinstate_hotel": "<actor>{actorName}</actor> reinstated the hotel <target>{targetName}</target>",
+        "refund_payment": "<actor>{actorName}</actor> refunded the payment <target>{targetName}</target>",
+        "record_payout": "<actor>{actorName}</actor> recorded a payout to <target>{targetName}</target>",
+        "advance_shipment": "<actor>{actorName}</actor> advanced the shipment <target>{targetName}</target>"
       },
       "detail": {
         "change": "{from} → {to}",
@@ -1086,14 +1106,466 @@
         "reprocess_item": "Re-ran AI processing",
         "delete_image": "Removed a photo",
         "retract_match": "Withdrew a suggestion",
-        "retry_failed_items": "Retried failed processing"
+        "retry_failed_items": "Retried failed processing",
+        "verify_hotel": "Verified a hotel",
+        "suspend_hotel": "Suspended a hotel",
+        "reinstate_hotel": "Reinstated a hotel",
+        "refund_payment": "Refunded a payment",
+        "record_payout": "Recorded a payout",
+        "advance_shipment": "Advanced a shipment"
       },
       "targets": {
         "user": "Accounts",
         "item": "Reports",
         "match": "Suggestions",
-        "system": "Platform"
+        "system": "Platform",
+        "payment": "Payments",
+        "hotel": "Hotels",
+        "hotel_return": "Hotel returns"
       }
+    },
+    "hotels": {
+      "title": "Hotels",
+      "description": "{count, plural, one {# hotel} other {# hotels}} on Sabtou Hotels",
+      "descriptionLoading": "Applications, verification and suspensions",
+      "searchPlaceholder": "Hotel name or city…",
+      "filterStatus": "Status",
+      "allStatuses": "All statuses",
+      "colHotel": "Hotel",
+      "colStatus": "Status",
+      "colOwner": "Owner",
+      "colItems": "Items",
+      "colApplied": "Applied",
+      "verify": "Verify",
+      "suspend": "Suspend",
+      "reinstate": "Reinstate",
+      "backToList": "All hotels",
+      "suspendedBecause": "Suspended:",
+      "identity": "Identity",
+      "identityHint": "Check these against the trade register before verifying.",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "stars": "Classification",
+      "legalName": "Company name",
+      "registrationNumber": "Trade register (RC)",
+      "publicPage": "Public page",
+      "hotelId": "Hotel ID",
+      "register": "Register",
+      "retention": "Retention",
+      "retentionDays": "{count, plural, one {# day} other {# days}}",
+      "courier": "Courier returns",
+      "yes": "On",
+      "no": "Off",
+      "history": "Moderation history",
+      "team": "Team",
+      "timeline": "Timeline",
+      "applied": "Applied",
+      "verifiedAt": "Verified",
+      "verifiedBy": "Verified by",
+      "payout": "Payout",
+      "verifyTitle": "Verify {name}?",
+      "verifyBody": "The hotel appears in the directory and gets its public page and poster. The owner is notified.",
+      "suspendTitle": "Suspend {name}?",
+      "suspendBody": "The hotel disappears from the directory and its register becomes read-only. The owner sees your reason.",
+      "reinstateTitle": "Reinstate {name}?",
+      "reinstateBody": "The hotel returns to the directory and its team can work again.",
+      "toasts": {
+        "verified": "Hotel verified",
+        "suspended": "Hotel suspended",
+        "reinstated": "Hotel reinstated"
+      }
+    }
+  },
+  "hotelEnums": {
+    "area": {
+      "room": "Guest room",
+      "bathroom": "Bathroom",
+      "restaurant": "Restaurant",
+      "pool": "Pool and beach",
+      "lobby": "Lobby and reception",
+      "parking": "Car park",
+      "meeting_room": "Meeting room",
+      "other": "Elsewhere"
+    },
+    "itemStatus": {
+      "stored": "Stored",
+      "reserved": "Reserved",
+      "returned": "Returned",
+      "disposed": "Disposed of"
+    },
+    "disposal": {
+      "donated": "Donated",
+      "destroyed": "Destroyed",
+      "police": "Handed to the police"
+    },
+    "hotelStatus": {
+      "pending": "Waiting for verification",
+      "verified": "Verified",
+      "suspended": "Suspended"
+    },
+    "role": {
+      "owner": "Owner",
+      "staff": "Staff"
+    },
+    "money": {
+      "ccp": "CCP",
+      "baridimob": "BaridiMob",
+      "bank_transfer": "Bank transfer",
+      "cash": "Cash"
+    }
+  },
+  "hotels": {
+    "meta": {
+      "directoryTitle": "Hotels on Sabtou",
+      "directoryDescription": "Left something at a hotel? Find the hotel and send a request: its staff check their register of found items.",
+      "hotelTitle": "{name}: lost and found",
+      "hotelDescription": "Left something at {name} in {city}? Send a request and the hotel checks its register of found items.",
+      "reportTitle": "Report a lost item to {name}",
+      "notFound": "Hotel not found"
+    },
+    "directory": {
+      "eyebrow": "Sabtou Hotels",
+      "title": "Left something at a hotel?",
+      "lead": "Hotels on Sabtou keep a register of everything guests leave behind. Find yours, describe the item and your stay, and the staff check their register. No account needed.",
+      "step1": "Find the hotel where you stayed",
+      "step2": "Describe the item and your stay",
+      "step3": "The staff check their register and reply",
+      "searchLabel": "Hotel name or city",
+      "searchPlaceholder": "Hotel name or city…",
+      "wilayaLabel": "Wilaya",
+      "allWilayas": "All wilayas",
+      "search": "Search",
+      "unavailable": "The hotel list cannot be loaded right now. Please try again in a moment.",
+      "emptyTitle": "No hotel yet",
+      "emptyBody": "Hotels appear here once Sabtou has verified them.",
+      "noMatchTitle": "No hotel matches",
+      "noMatchBody": "Try another name, or search all wilayas.",
+      "count": "{count, plural, one {# hotel} other {# hotels}}",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "pagination": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "pageOf": "Page {page} of {total}",
+      "forHotelsTitle": "Do you run a hotel?",
+      "forHotelsBody": "Keep your lost-and-found register on Sabtou: photos stay private, the AI suggests each item's category, and guests reach you through your own page and QR poster.",
+      "forHotelsCta": "Put my hotel on Sabtou"
+    },
+    "page": {
+      "back": "All hotels",
+      "eyebrow": "Lost and found",
+      "stars": "{count, plural, one {# star} other {# stars}}",
+      "lostTitle": "Lost something during your stay?",
+      "lostBody": "The staff log every item found in rooms and common areas. Send a request and they will check their register.",
+      "step1": "Give your stay dates, your room and the name on the booking.",
+      "step2": "Describe the item. A photo of it, or of its box, helps.",
+      "step3": "The hotel tells you when it is found, and how to get it back.",
+      "cta": "Report a lost item",
+      "address": "Address",
+      "phone": "Reception",
+      "keptLabel": "How long items are kept",
+      "kept": "Found items are kept {days, plural, one {# day} other {# days}}.",
+      "qrLabel": "QR code for reporting a lost item to {name}",
+      "qrTitle": "Scan to report from your phone",
+      "qrBody": "The reception can show this code to guests."
+    },
+    "report": {
+      "soonTitle": "Online requests open soon",
+      "soonBody": "You will soon be able to send your request to {name} here. Until then, please call the reception."
+    },
+    "poster": {
+      "pageTitle": "Poster for {name}",
+      "pageTitleFallback": "Hotel poster",
+      "back": "Hotel page",
+      "hint": "Print on A4 and display it at reception or in the rooms.",
+      "print": "Print",
+      "headline": "Left something behind?",
+      "scan": "Scan the code",
+      "body": "Describe the item and your stay. The staff check their register and reply to you.",
+      "kept": "Found items are kept {days, plural, one {# day} other {# days}}.",
+      "qrLabel": "QR code for reporting a lost item to {name}"
+    }
+  },
+  "hotelStaff": {
+    "common": {
+      "cancel": "Cancel"
+    },
+    "meta": {
+      "section": "Sabtou Hotels",
+      "home": "My hotels",
+      "join": "Join",
+      "overview": "Overview",
+      "register": "Register",
+      "newItem": "Log an item",
+      "item": "Item",
+      "team": "Team",
+      "settings": "Settings"
+    },
+    "guard": {
+      "notMemberTitle": "This hotel is not in your list",
+      "notMemberBody": "Only the hotel's team can open its register. Ask the owner to add the email of your Sabtou account.",
+      "myHotels": "My hotels"
+    },
+    "shell": {
+      "badge": "Hotel",
+      "navLabel": "Hotel navigation",
+      "openNav": "Open navigation",
+      "backToApp": "Back to Sabtou",
+      "guestsGroup": "For guests",
+      "poster": "QR poster",
+      "publicPage": "Public page",
+      "nav": {
+        "overview": "Overview",
+        "register": "Register",
+        "team": "Team",
+        "settings": "Settings"
+      }
+    },
+    "home": {
+      "title": "My hotels",
+      "description": "The hotels whose register you keep.",
+      "join": "Add a hotel",
+      "emptyTitle": "Put your hotel on Sabtou",
+      "emptyBody": "Keep a private register of the items guests leave behind, with photos, AI categories and deadlines. Sabtou verifies each hotel before it appears in the directory.",
+      "role": {
+        "owner": "Owner",
+        "staff": "Staff"
+      }
+    },
+    "join": {
+      "title": "Put your hotel on Sabtou",
+      "description": "Tell us about the hotel. Sabtou checks these details before the hotel appears in the directory; you can start logging items meanwhile.",
+      "name": "Hotel name",
+      "nameError": "Enter the hotel's name.",
+      "wilaya": "Wilaya",
+      "wilayaPlaceholder": "Choose a wilaya",
+      "wilayaError": "Choose the wilaya.",
+      "city": "City",
+      "cityError": "Enter the city.",
+      "address": "Address",
+      "addressHint": "The full street address, as a visitor or a courier would need it.",
+      "addressError": "Enter the full address.",
+      "phone": "Reception phone",
+      "phoneError": "Enter a valid phone number.",
+      "email": "Hotel email",
+      "emailError": "Enter a valid email address.",
+      "stars": "Classification",
+      "starsPlaceholder": "Not classified",
+      "legalName": "Company name",
+      "registrationNumber": "Trade register number (RC)",
+      "registrationHint": "Only Sabtou's team sees it, to verify the hotel.",
+      "submit": "Send for verification",
+      "submitted": "Hotel sent for verification"
+    },
+    "overview": {
+      "description": "Your register at a glance.",
+      "logItem": "Log an item",
+      "poster": "Print the QR poster",
+      "verifiedOn": "Verified on {date}",
+      "pendingTitle": "Waiting for verification",
+      "pendingBody": "Sabtou is checking your hotel's details. You can already log items; the public page and the poster appear once the hotel is verified.",
+      "suspendedTitle": "This hotel is suspended",
+      "suspendedBody": "The register is read-only and the hotel is hidden from the directory. Contact Sabtou to resolve it.",
+      "stored": "Stored",
+      "storedHint": "Waiting for their owner",
+      "reserved": "Reserved",
+      "reservedHint": "Promised to a guest",
+      "returned": "Returned",
+      "team": "Team members",
+      "dueTitle": "{count, plural, one {# item reaches its deadline} other {# items reach their deadline}} within a week",
+      "overdueBody": "{count, plural, one {# item is past its deadline and can be disposed of.} other {# items are past their deadline and can be disposed of.}}",
+      "dueBody": "Extend the deadline if a guest has asked for more time.",
+      "reviewDue": "Review"
+    },
+    "register": {
+      "title": "Register",
+      "description": "Every item guests have left behind, from the day it was found to its return.",
+      "logItem": "Log an item",
+      "searchPlaceholder": "Title, reference, brand or room…",
+      "filterStatus": "Status",
+      "allStatuses": "All statuses",
+      "dueSoon": "Due within 7 days",
+      "noResults": "No item matches these filters",
+      "emptyTitle": "The register is empty",
+      "emptyBody": "Log the first item found in a room or a common area. A photo and a short title are enough; the AI suggests the category.",
+      "document": "ID document",
+      "cash": "Cash",
+      "room": "No. {room}",
+      "overdue": "Past deadline",
+      "daysLeft": "{count, plural, =0 {Last day} one {# day left} other {# days left}}"
+    },
+    "form": {
+      "photos": "Photos",
+      "addPhoto": "Add",
+      "removePhoto": "Remove this photo",
+      "photosHint": "Up to {max} photos. They stay private: only your team sees them, and the AI uses them to suggest a category.",
+      "title": "What is it?",
+      "titlePlaceholder": "e.g. Black phone charger",
+      "titleError": "Give the item a short title.",
+      "category": "Category",
+      "noCategory": "Not set",
+      "categoryHint": "Leave it empty if unsure: the AI suggests one from the photo.",
+      "color": "Colour",
+      "brand": "Brand",
+      "description": "Description",
+      "descriptionPlaceholder": "Distinctive marks, contents, condition…",
+      "descriptionHint": "For your team only. Guests never see the register.",
+      "area": "Where was it found?",
+      "areaError": "Choose where it was found.",
+      "roomNumber": "Room number",
+      "locationDetail": "Exact spot",
+      "locationDetailPlaceholder": "e.g. Under the bed, bedside drawer",
+      "foundAt": "Found on",
+      "foundAtError": "Give the date and time it was found.",
+      "foundBy": "Found by",
+      "foundByPlaceholder": "Name of the staff member",
+      "storage": "Stored at",
+      "storagePlaceholder": "e.g. Office safe, shelf B",
+      "is_document": "Identity document",
+      "is_documentHint": "Passports and ID cards go to the police when nobody claims them.",
+      "is_cash": "Cash",
+      "is_cashHint": "Count it with a colleague and write the amount in the description.",
+      "is_valuable": "Valuable",
+      "is_valuableHint": "Jewellery, watches, electronics: keep it in the safe.",
+      "cancel": "Cancel"
+    },
+    "newItem": {
+      "back": "Register",
+      "title": "Log an item",
+      "description": "Start with a photo: once the item is saved, the AI suggests its category.",
+      "submit": "Save to the register",
+      "logged": "Logged as {reference}"
+    },
+    "item": {
+      "back": "Register",
+      "edit": "Edit",
+      "extend": "Extend",
+      "dispose": "Dispose of",
+      "save": "Save changes",
+      "noPhoto": "No photo yet",
+      "addPhoto": "Add",
+      "showPhoto": "Show photo {index}",
+      "deletePhoto": "Delete photo",
+      "deletePhotoTitle": "Delete this photo?",
+      "deletePhotoBody": "The photo is removed for good.",
+      "aiThinking": "The AI is looking at the item…",
+      "aiTitle": "AI category suggestion",
+      "aiFromPhoto": "From the photo",
+      "aiFromText": "From the title and description. Add a photo for a better suggestion.",
+      "aiApplyHint": "Tap a suggestion to set it as the category.",
+      "category": "Category",
+      "noCategory": "Not set",
+      "colorBrand": "Colour · brand",
+      "where": "Found in",
+      "room": "No.",
+      "foundAt": "Found on",
+      "foundBy": "Found by",
+      "storage": "Stored at",
+      "loggedAt": "Logged on",
+      "keptUntil": "Kept until",
+      "document": "Identity document",
+      "cash": "Cash",
+      "valuable": "Valuable",
+      "description": "Description",
+      "disposedOn": "{method} on {date}",
+      "returnedOn": "Returned to its owner on {date}",
+      "reservedBody": "Reserved for a guest whose request was approved. It can no longer be disposed of.",
+      "notFoundTitle": "Item not found",
+      "notFoundBody": "It may belong to another hotel's register, or the link is wrong."
+    },
+    "dispose": {
+      "title": "Dispose of {reference}",
+      "body": "The deadline has passed. Choose what happens to the item; this cannot be undone.",
+      "earlyBody": "The item is kept until {date}. As the owner you can dispose of it now, but say why.",
+      "method": "What happens to it",
+      "hint": {
+        "donated": "Given to a charity or to staff, as the hotel's policy allows.",
+        "destroyed": "Thrown away or destroyed: for worn, broken or perishable items.",
+        "police": "Handed to the police station, against a receipt."
+      },
+      "documentsToPolice": "Identity documents always go to the police.",
+      "note": "Note (optional)",
+      "noteRequired": "Why now?",
+      "notePlaceholder": "e.g. receipt number, charity name, reason…",
+      "cancel": "Cancel",
+      "confirm": "Dispose of the item"
+    },
+    "retention": {
+      "title": "Extend the deadline",
+      "body": "Kept until {current} now. An item can be kept until {max} at the latest.",
+      "atMaximum": "This item is already kept for the longest time allowed: one year after it was found.",
+      "plusDays": "+{count} days",
+      "newDate": "New deadline",
+      "cancel": "Cancel",
+      "confirm": "Extend"
+    },
+    "team": {
+      "title": "Team",
+      "description": "The people who can open the register. Each member signs in with their own Sabtou account.",
+      "addTitle": "Add a colleague",
+      "addBody": "Enter the email of their Sabtou account. Colleagues without an account need to sign up first.",
+      "email": "Email",
+      "add": "Add",
+      "you": "you",
+      "joined": "Since {date}",
+      "remove": "Remove {name}",
+      "removeTitle": "Remove {name} from the team?",
+      "removeBody": "They lose access to the register at once. You can add them again later.",
+      "removeConfirm": "Remove",
+      "leave": "Leave the team",
+      "leaveTitle": "Leave this hotel's team?",
+      "leaveBody": "You will no longer see its register. The owner can add you again."
+    },
+    "settings": {
+      "title": "Settings",
+      "description": "The hotel's details, its register rules and where Sabtou sends the hotel's share.",
+      "ownerOnly": "Only the owner can change these settings.",
+      "suspendedReadOnly": "The hotel is suspended: its settings are read-only.",
+      "hotelTitle": "Hotel",
+      "hotelBody": "Shown on your public page and on the poster.",
+      "field": {
+        "name": "Hotel name",
+        "wilaya": "Wilaya",
+        "city": "City",
+        "address": "Address",
+        "phone": "Reception phone",
+        "email": "Hotel email",
+        "stars": "Classification",
+        "legal_name": "Company name",
+        "registration_number": "Trade register number (RC)",
+        "retention_days": "Days items are kept",
+        "courier_enabled": "Courier returns",
+        "payout_method": "Payout method",
+        "payout_account": "Account number"
+      },
+      "addressHint": "The full street address, as a visitor or a courier would need it.",
+      "noStars": "Not classified",
+      "publicPage": "Public page",
+      "publicPageAfterVerification": "Available once the hotel is verified",
+      "verificationTitle": "Verification",
+      "verificationBody": "Seen only by Sabtou's team.",
+      "registerTitle": "Register and returns",
+      "retentionHint": "Between 14 and 365 days. Applies to items logged from now on; items already in the register keep their deadline.",
+      "retentionError": "Enter a number between {min} and {max}.",
+      "courierHint": "Guests can ask for delivery. Sabtou books the courier, who collects the item at your reception.",
+      "payoutTitle": "Payout",
+      "payoutBody": "Where Sabtou sends the hotel's share of each courier return.",
+      "noPayout": "Not set",
+      "payoutAccountHint": "CCP number with its key, or RIB for a bank transfer.",
+      "save": "Save settings",
+      "nameError": "Enter the hotel's name.",
+      "cityError": "Enter the city.",
+      "addressError": "Enter the full address.",
+      "phoneError": "Enter a valid phone number.",
+      "emailError": "Enter a valid email address."
+    },
+    "toasts": {
+      "settingsSaved": "Settings saved",
+      "memberAdded": "{name} joined the team",
+      "memberRemoved": "Team updated",
+      "itemSaved": "Item saved",
+      "itemDisposed": "Item taken out of the register",
+      "retentionExtended": "Deadline extended"
     }
   }
 }

@@ -174,7 +174,8 @@ export interface AdminMatchQuery {
 // --- Payments ----------------------------------------------------------------
 
 export interface AdminPayment extends Payment {
-  user: AdminUserRef;
+  /** Null for a hotel guest's payment: guests have no account. */
+  user: AdminUserRef | null;
   provider_ref: string | null;
   updated_at: string;
 }
@@ -204,9 +205,23 @@ export type AdminActionType =
   | "reprocess_item"
   | "delete_image"
   | "retract_match"
-  | "retry_failed_items";
+  | "retry_failed_items"
+  // Sabtou Hotels
+  | "verify_hotel"
+  | "suspend_hotel"
+  | "reinstate_hotel"
+  | "refund_payment"
+  | "record_payout"
+  | "advance_shipment";
 
-export type AdminTargetType = "user" | "item" | "match" | "system";
+export type AdminTargetType =
+  | "user"
+  | "item"
+  | "match"
+  | "hotel"
+  | "payment"
+  | "hotel_return"
+  | "system";
 
 export interface AdminAction {
   id: string;
@@ -290,4 +305,54 @@ export interface AdminStats {
   };
   activity: DailyActivity[];
   generated_at: string;
+}
+
+// --- Sabtou Hotels ------------------------------------------------------------------
+
+import type { HotelStatus, MemberRole, MoneyMethod } from "./hotel";
+
+export interface AdminHotel {
+  id: string;
+  name: string;
+  slug: string;
+  status: HotelStatus;
+  wilaya_code: number;
+  city: string;
+  stars: number | null;
+  owner: AdminUserRef | null;
+  members_count: number;
+  items_count: number;
+  created_at: string;
+  verified_at: string | null;
+}
+
+export interface AdminHotelMember {
+  user: AdminUserRef;
+  role: MemberRole;
+  joined_at: string;
+}
+
+export interface AdminHotelDetail extends AdminHotel {
+  address: string;
+  phone: string;
+  email: string | null;
+  legal_name: string | null;
+  registration_number: string | null;
+  retention_days: number;
+  courier_enabled: boolean;
+  payout_method: MoneyMethod | null;
+  payout_account: string | null;
+  verified_by: AdminUserRef | null;
+  suspended_at: string | null;
+  suspension_reason: string | null;
+  members: AdminHotelMember[];
+  items_by_status: Record<string, number>;
+}
+
+export interface AdminHotelQuery {
+  status?: HotelStatus;
+  wilaya?: number;
+  q?: string;
+  page?: number;
+  page_size?: number;
 }

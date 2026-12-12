@@ -12,7 +12,7 @@ import uuid
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.models.payment import PaymentStatus
+from app.models.payment import PaymentPurpose, PaymentStatus
 
 
 class CreditPackRead(BaseModel):
@@ -64,8 +64,11 @@ class PaymentRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
     id: uuid.UUID
-    pack_id: str
-    credits: int
+    #: `credits` for a pack; `hotel_return` for a hotel guest's courier return.
+    purpose: PaymentPurpose = PaymentPurpose.credits
+    #: Set for credit packs only.
+    pack_id: str | None = None
+    credits: int | None = None
     amount: int
     currency: str
     status: PaymentStatus
@@ -74,6 +77,7 @@ class PaymentRead(BaseModel):
     failure_reason: str | None = None
     created_at: dt.datetime
     paid_at: dt.datetime | None = None
+    refunded_at: dt.datetime | None = None
 
 
 class UnlockResult(BaseModel):

@@ -238,6 +238,66 @@ Lists share the standard pagination envelope (`page_size` ≤ 100).
 
 ---
 
+## Sabtou Hotels — `/hotels`, `/staff/hotels`, `/hotel-media`
+
+A separate product line for hotels. Its data lives in its own `hotel_*` tables:
+nothing here ever appears in `/items`, search or matching, and no `/items`
+route can reach it.
+
+### Public — `/hotels`
+
+| Method | Path | Auth | Notes |
+|--------|------|------|-------|
+| GET | `/hotels` | public | Verified hotels only. `q` matches name or city (accent-insensitive), `wilaya` filters; `page_size` ≤ 50. |
+| GET | `/hotels/{slug}` | public | One verified hotel: name, city, wilaya, address, reception phone, stars, `retention_days`. Pending or suspended hotels answer `404`. |
+
+### Staff — `/staff/hotels`
+
+`user` auth plus membership of the hotel in the path. A non-member gets `404`
+(the hotel's existence is not confirmed); a member without the needed role gets
+`403`. A suspended hotel stays readable, but every change answers `403`
+(`reason: hotel_suspended`).
+
+| Method | Path | Role | Notes |
+|--------|------|------|-------|
+| GET | `/staff/hotels` | any user | The caller's memberships, each with the hotel. Payout fields only for owners. |
+| POST | `/staff/hotels` | any user | Apply: creates a `pending` hotel with the caller as owner and a unique dot-free slug. One pending application per user (`409 pending_application`). |
+| GET | `/staff/hotels/{id}` | member | The hotel. |
+| PATCH | `/staff/hotels/{id}` | owner | Settings: contact details, `retention_days` (14–365, applies to items logged afterwards), `courier_enabled`, payout method and account. The slug never changes. |
+| GET | `/staff/hotels/{id}/overview` | member | Counts by item status, items due within 7 days, overdue items, team size. |
+| GET | `/staff/hotels/{id}/members` | member | The team. |
+| POST | `/staff/hotels/{id}/members` | owner | Add by the email of an existing Sabtou account (`404 no_account`, `409 already_member`); the person is notified. |
+| DELETE | `/staff/hotels/{id}/members/{user_id}` | owner, or self | Remove a member or leave the team. The owner cannot be removed (`409`). |
+| GET | `/staff/hotels/{id}/items` | member | The register. Filters `status, area, category_id, q` (reference, title, description, brand, room), `due_within_days`. |
+| POST | `/staff/hotels/{id}/items` | member | Log an item: reference `F-XXXXXX`, deadline = Algiers date found + the hotel's retention. `found_at` defaults to now and cannot be in the future. Queues the AI job. |
+| GET | `/staff/hotels/{id}/items/{item_id}` | member | One item with signed photo links and the AI's `category_suggestions`. |
+| PATCH | `/staff/hotels/{id}/items/{item_id}` | member | Edit a stored or reserved item. Text changes re-run the AI; a corrected `found_at` keeps the same retention period. |
+| POST | `/staff/hotels/{id}/items/{item_id}/images` | member | Multipart `files`, at most 5 photos per item; re-encoded to WebP without EXIF and stored under `private/`. |
+| DELETE | `/staff/hotels/{id}/items/{item_id}/images/{image_id}` | member | Delete a photo and its file. |
+| POST | `/staff/hotels/{id}/items/{item_id}/dispose` | member | `method` ∈ `donated, destroyed, police`, optional `note`. Identity documents only to the police (`422 documents_to_police`); before the deadline only the owner may dispose, with a note (`403 before_deadline`); reserved items cannot be disposed (`409`). |
+| POST | `/staff/hotels/{id}/items/{item_id}/retention` | member | `retention_until`: later than the current deadline, at most 365 days after the item was found. |
+
+### Private photos — `/hotel-media`
+
+| Method | Path | Auth | Notes |
+|--------|------|------|-------|
+| GET | `/hotel-media/{key}?exp=&sig=` | signed link | Serves a register photo. The HMAC signature covers the key and expiry; links last about 15 minutes and are only issued inside staff responses. Expired or altered links answer `403`; a key outside the hotel photo folder answers `404`. The public `/media` route refuses every `private/` path. |
+
+### Admin — `/admin/hotels`
+
+Same rules as the rest of `/admin`: admin only, and every change writes an
+`admin_actions` row in the same transaction; the owner is notified.
+
+| Method | Path | Notes |
+|--------|------|-------|
+| GET | `/admin/hotels` | Pending applications first. Filters `q` (name or city), `status`. Rows carry the owner, item and member counts. |
+| GET | `/admin/hotels/{id}` | Identity details for verification, team, register counts, timeline. |
+| POST | `/admin/hotels/{id}/verify` | `pending` → `verified`: the hotel enters the directory. |
+| POST | `/admin/hotels/{id}/suspend` | `verified` → `suspended`, with a required `reason` shown to the owner. |
+| POST | `/admin/hotels/{id}/reinstate` | `suspended` → `verified`. |
+
+---
+
 ## Health & meta
 
 | Method | Path | Notes |
@@ -258,3 +318,5 @@ Lists share the standard pagination envelope (`page_size` ≤ 100).
 | `/matches/{id}/unlock`, `/billing/*` | payments, credit_ledger, match_unlocks | `billing_service` |
 | `/notifications` | notifications | `notification_service` |
 | `/admin/*` | users, items, matches, claims, payments, admin_actions | `services/admin/*` |
+| `/hotels`, `/staff/hotels/*`, `/hotel-media` | hotels, hotel_members, hotel_found_items, hotel_found_item_images | `services/hotels/*`, `signed_media` |
+| `/admin/hotels` | hotels, admin_actions | `services/admin/hotels` |

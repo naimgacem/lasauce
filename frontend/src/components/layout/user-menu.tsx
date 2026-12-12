@@ -1,7 +1,7 @@
 "use client";
 
 import { Link } from "@/i18n/navigation";
-import { LogOut, ShieldCheck, User as UserIcon } from "lucide-react";
+import { Building2, LogOut, ShieldCheck, User as UserIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -16,6 +16,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLogout } from "@/features/auth/hooks/use-logout";
 import { useSession } from "@/features/auth/hooks/use-session";
+import { useMyHotels } from "@/features/hotels/hooks/use-hotel-staff";
 import { ROUTES } from "@/lib/routes";
 
 function initials(name: string): string {
@@ -33,6 +34,8 @@ export function UserMenu() {
   const tc = useTranslations("common");
   const { user, isAdmin } = useSession();
   const logout = useLogout();
+  //  Most people belong to no hotel: the entry appears only for staff.
+  const { data: hotels } = useMyHotels();
 
   if (!user) return null;
 
@@ -62,6 +65,14 @@ export function UserMenu() {
             {t("profile")}
           </Link>
         </DropdownMenuItem>
+        {hotels?.length ? (
+          <DropdownMenuItem asChild>
+            <Link href={ROUTES.staffHome} className="cursor-pointer">
+              <Building2 className="h-4 w-4" />
+              {t("myHotel")}
+            </Link>
+          </DropdownMenuItem>
+        ) : null}
         {/* Only the entry is hidden from everyone else; the console itself is
             guarded, and every endpoint behind it checks the role. */}
         {isAdmin ? (

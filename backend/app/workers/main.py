@@ -25,6 +25,7 @@ from app.models.item import Item, ItemStatus, ProcessingStatus
 from app.models.item_image import ItemImage
 from app.services.matching_service import MatchingService
 from app.storage import get_storage
+from app.workers.hotel_jobs import embed_hotel_item, embed_hotel_item_image, sweep_hotels
 
 settings = get_settings()
 logger = get_logger(__name__)
@@ -208,8 +209,20 @@ class WorkerSettings:
     """arq configuration discovered by the `arq` CLI."""
 
     redis_settings = RedisSettings.from_dsn(settings.REDIS_URL)
-    functions = [ping, embed_item, embed_image, run_matching, sweep_stuck]
-    cron_jobs = [cron(sweep_stuck, minute={5, 35}, run_at_startup=False)]
+    functions = [
+        ping,
+        embed_item,
+        embed_image,
+        run_matching,
+        sweep_stuck,
+        embed_hotel_item,
+        embed_hotel_item_image,
+        sweep_hotels,
+    ]
+    cron_jobs = [
+        cron(sweep_stuck, minute={5, 35}, run_at_startup=False),
+        cron(sweep_hotels, minute={15, 45}, run_at_startup=False),
+    ]
     on_startup = on_startup
     on_shutdown = on_shutdown
     #  Embedding is CPU-bound and single-threaded inside torch; running many at

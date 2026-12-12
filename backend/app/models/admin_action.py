@@ -50,6 +50,13 @@ class AdminActionType(str, enum.Enum):
     # --- Matching ---
     retract_match = "retract_match"
     retry_failed_items = "retry_failed_items"
+    # --- Sabtou Hotels ---
+    verify_hotel = "verify_hotel"
+    suspend_hotel = "suspend_hotel"
+    reinstate_hotel = "reinstate_hotel"
+    refund_payment = "refund_payment"
+    record_payout = "record_payout"
+    advance_shipment = "advance_shipment"
 
 
 ADMIN_ACTION_VALUES: tuple[str, ...] = tuple(a.value for a in AdminActionType)
@@ -59,6 +66,9 @@ class AdminTargetType(str, enum.Enum):
     user = "user"
     item = "item"
     match = "match"
+    hotel = "hotel"
+    payment = "payment"
+    hotel_return = "hotel_return"
     #  Platform-wide operations (a bulk pipeline retry) that address no one row.
     system = "system"
 

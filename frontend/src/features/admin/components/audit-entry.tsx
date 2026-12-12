@@ -18,6 +18,7 @@ function targetHref(action: AdminAction): string | null {
   if (!action.target_id) return null;
   if (action.target_type === "user") return ROUTES.adminUser(action.target_id);
   if (action.target_type === "item") return ROUTES.adminItem(action.target_id);
+  if (action.target_type === "hotel") return ROUTES.adminHotel(action.target_id);
   return null;
 }
 

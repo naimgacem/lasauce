@@ -75,12 +75,20 @@ function PaymentSheet({ id, onClose }: { id: string | null; onClose: () => void 
             <p className="text-body-sm text-muted-foreground">{t("loadError")}</p>
           ) : (
             <>
-              <Link href={ROUTES.adminUser(payment.user.id)} className="block rounded-md">
-                <PersonCell name={payment.user.full_name} email={payment.user.email} />
-              </Link>
+              {payment.user ? (
+                <Link href={ROUTES.adminUser(payment.user.id)} className="block rounded-md">
+                  <PersonCell name={payment.user.full_name} email={payment.user.email} />
+                </Link>
+              ) : (
+                <PersonCell name={t("hotelGuest")} email="—" />
+              )}
 
               <dl className="divide-y border-y">
-                <Fact label={t("pack")}>{t("packLabel", { pack: packName(payment.pack_id), count: payment.credits })}</Fact>
+                <Fact label={t("pack")}>
+                  {payment.pack_id && payment.credits
+                    ? t("packLabel", { pack: packName(payment.pack_id), count: payment.credits })
+                    : t("hotelReturn")}
+                </Fact>
                 <Fact label={t("provider")}>{payment.provider}</Fact>
                 <Fact label={t("providerRef")}>
                   {payment.provider_ref ? <CopyableId value={payment.provider_ref} /> : "—"}
@@ -211,14 +219,17 @@ export function PaymentsView() {
                         onClick={() => filters.set({ payment: payment.id }, { keepPage: true })}
                         className="block min-w-0 max-w-full rounded-md text-start focus-visible:ring-offset-0"
                       >
-                        <PersonCell name={payment.user.full_name} email={payment.user.email} />
+                        <PersonCell
+                          name={payment.user?.full_name ?? t("hotelGuest")}
+                          email={payment.user?.email ?? "—"}
+                        />
                       </button>
                     </TableCell>
                     <TableCell className="text-end font-medium tabular-nums">
                       {formatPrice(payment.amount, payment.currency, locale)}
                     </TableCell>
                     <TableCell className="hidden text-end tabular-nums text-muted-foreground sm:table-cell">
-                      {payment.credits}
+                      {payment.credits ?? "—"}
                     </TableCell>
                     <TableCell>
                       <PaymentStatusLabel status={payment.status} />

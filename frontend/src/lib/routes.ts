@@ -48,6 +48,22 @@ export const ROUTES = {
   adminMatches: "/admin/matches",
   adminPayments: "/admin/payments",
   adminActivity: "/admin/activity",
+  adminHotels: "/admin/hotels",
+  adminHotel: (id: string) => `/admin/hotels/${id}`,
+  // Sabtou Hotels — public
+  hotels: "/hotels",
+  hotel: (slug: string) => `/hotels/${slug}`,
+  hotelReport: (slug: string) => `/hotels/${slug}/report`,
+  hotelPoster: (slug: string) => `/poster/${slug}`,
+  // Sabtou Hotels — staff (guarded by <HotelMemberGuard>, enforced by the API)
+  staffHome: "/hotel",
+  hotelJoin: "/hotel/join",
+  staff: (hotelId: string) => `/hotel/${hotelId}`,
+  staffRegister: (hotelId: string) => `/hotel/${hotelId}/register`,
+  staffNewItem: (hotelId: string) => `/hotel/${hotelId}/register/new`,
+  staffItem: (hotelId: string, itemId: string) => `/hotel/${hotelId}/register/${itemId}`,
+  staffTeam: (hotelId: string) => `/hotel/${hotelId}/team`,
+  staffSettings: (hotelId: string) => `/hotel/${hotelId}/settings`,
 } as const;
 
 /** Where to send an authenticated user by default. */

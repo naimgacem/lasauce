@@ -3,6 +3,8 @@ import type { AdminApi } from "@/services/contracts";
 import type { Paginated } from "@/types/api";
 import type {
   AdminAction,
+  AdminHotel,
+  AdminHotelDetail,
   AdminItem,
   AdminItemDetail,
   AdminMatch,
@@ -48,4 +50,16 @@ export const adminClient: AdminApi = {
   payment: (id) => request<AdminPaymentDetail>(`/admin/payments/${id}`),
 
   actions: (query) => request<Paginated<AdminAction>>("/admin/actions", { params: { ...query } }),
+
+  hotels: (query) => request<Paginated<AdminHotel>>("/admin/hotels", { params: { ...query } }),
+  hotel: (id) => request<AdminHotelDetail>(`/admin/hotels/${id}`),
+  verifyHotel: (id, reason) =>
+    request<AdminHotelDetail>(`/admin/hotels/${id}/verify`, { method: "POST", body: { reason } }),
+  suspendHotel: (id, reason) =>
+    request<AdminHotelDetail>(`/admin/hotels/${id}/suspend`, { method: "POST", body: { reason } }),
+  reinstateHotel: (id, reason) =>
+    request<AdminHotelDetail>(`/admin/hotels/${id}/reinstate`, {
+      method: "POST",
+      body: { reason },
+    }),
 };

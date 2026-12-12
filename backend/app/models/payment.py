@@ -53,6 +53,8 @@ class PaymentStatus(str, enum.Enum):
     canceled = "canceled"
     #: Gateway timed the session out without a verdict.
     expired = "expired"
+    #: Paid, then given back by hand (Sabtou Hotels). Recorded in `payment_refunds`.
+    refunded = "refunded"
 
 
 PAYMENT_STATUS_VALUES: tuple[str, ...] = tuple(s.value for s in PaymentStatus)
@@ -65,23 +67,49 @@ TERMINAL_PAYMENT_STATUSES: tuple[str, ...] = (
     PaymentStatus.failed.value,
     PaymentStatus.canceled.value,
     PaymentStatus.expired.value,
+    PaymentStatus.refunded.value,
 )
+
+
+class PaymentPurpose(str, enum.Enum):
+    #: A credit pack for match unlocks (the public side). Always has a user.
+    credits = "credits"
+    #: A courier return paid by a hotel guest, who has no account.
+    hotel_return = "hotel_return"
+
+
+PAYMENT_PURPOSE_VALUES: tuple[str, ...] = tuple(p.value for p in PaymentPurpose)
 
 
 class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     __tablename__ = "payments"
 
-    user_id: Mapped[uuid.UUID] = mapped_column(
+    #: What is being bought. Decides which fields below are set (CHECK
+    #: `purpose_shape`) and what settlement does.
+    purpose: Mapped[str] = mapped_column(
+        String(16),
+        default=PaymentPurpose.credits.value,
+        server_default=text("'credits'"),
+        nullable=False,
+    )
+    #: The buyer's account. Null for a hotel guest, who has none.
+    user_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
         ForeignKey("users.id", ondelete="CASCADE"),
-        nullable=False,
+        nullable=True,
+    )
+    #: The courier return this payment is for (purpose `hotel_return`).
+    hotel_return_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("hotel_returns.id", ondelete="RESTRICT"),
+        nullable=True,
     )
 
     #: Catalogue id (`app.core.pricing`). Kept for reporting — "which pack sells"
-    #: — never for re-deriving the price.
-    pack_id: Mapped[str] = mapped_column(String(32), nullable=False)
+    #: — never for re-deriving the price. Credit packs only.
+    pack_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
     #: Unlocks granted on settlement. Snapshotted; see the module docstring.
-    credits: Mapped[int] = mapped_column(Integer, nullable=False)
+    credits: Mapped[int | None] = mapped_column(Integer, nullable=True)
     #: Whole DZD. Chargily settles in the main unit, so this needs no scaling.
     amount: Mapped[int] = mapped_column(Integer, nullable=False)
     currency: Mapped[str] = mapped_column(
@@ -115,8 +143,11 @@ class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     paid_at: Mapped[dt.datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )
+    refunded_at: Mapped[dt.datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
-    user: Mapped[User] = relationship("User")
+    user: Mapped[User | None] = relationship("User")
 
     __table_args__ = (
         CheckConstraint(
@@ -124,7 +155,20 @@ class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
             name="status",  # -> ck_payments_status
         ),
         CheckConstraint("amount > 0", name="amount_positive"),
-        CheckConstraint("credits > 0", name="credits_positive"),
+        CheckConstraint("credits IS NULL OR credits > 0", name="credits_positive"),
+        CheckConstraint(
+            "purpose IN (" + ", ".join(repr(v) for v in PAYMENT_PURPOSE_VALUES) + ")",
+            name="purpose",
+        ),
+        #  Each purpose has exactly the fields it needs, and no others.
+        CheckConstraint(
+            "(purpose = 'credits' AND user_id IS NOT NULL AND pack_id IS NOT NULL "
+            "AND credits IS NOT NULL AND hotel_return_id IS NULL) OR "
+            "(purpose = 'hotel_return' AND hotel_return_id IS NOT NULL "
+            "AND pack_id IS NULL AND credits IS NULL)",
+            name="purpose_shape",
+        ),
+        Index("ix_payments_hotel_return_id", "hotel_return_id"),
         #  THE webhook idempotency guard. Two concurrent `checkout.paid`
         #  deliveries both look up the payment by this value; the unique index
         #  means they find the same row, and the conditional UPDATE in

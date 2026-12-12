@@ -1,10 +1,12 @@
 import type {
   AdminActionQuery,
+  AdminHotelQuery,
   AdminItemQuery,
   AdminMatchQuery,
   AdminPaymentQuery,
   AdminUserQuery,
 } from "@/types/admin";
+import type { FoundItemQuery, HotelListQuery } from "@/types/hotel";
 import type { ItemQuery } from "@/types/item";
 
 /** Query-key factories — the only place keys are spelled. */
@@ -77,4 +79,30 @@ export const adminKeys = {
   payments: (query: AdminPaymentQuery) => [...adminKeys.all, "payments", query] as const,
   payment: (id: string) => [...adminKeys.all, "payment", id] as const,
   actions: (query: AdminActionQuery) => [...adminKeys.all, "actions", query] as const,
+  hotels: (query: AdminHotelQuery) => [...adminKeys.all, "hotels", query] as const,
+  hotel: (id: string) => [...adminKeys.all, "hotel", id] as const,
+};
+
+/** Sabtou Hotels — the public directory. */
+export const hotelKeys = {
+  all: ["hotels"] as const,
+  list: (query: HotelListQuery) => [...hotelKeys.all, "list", query] as const,
+  detail: (slug: string) => [...hotelKeys.all, "detail", slug] as const,
+};
+
+/**
+ * Sabtou Hotels — staff data. Everything about one hotel hangs off
+ * `hotel(id)`, so a mutation invalidates that one prefix.
+ */
+export const hotelStaffKeys = {
+  all: ["hotel-staff"] as const,
+  mine: () => [...hotelStaffKeys.all, "mine"] as const,
+  hotel: (hotelId: string) => [...hotelStaffKeys.all, "hotel", hotelId] as const,
+  detail: (hotelId: string) => [...hotelStaffKeys.hotel(hotelId), "detail"] as const,
+  overview: (hotelId: string) => [...hotelStaffKeys.hotel(hotelId), "overview"] as const,
+  members: (hotelId: string) => [...hotelStaffKeys.hotel(hotelId), "members"] as const,
+  items: (hotelId: string, query: FoundItemQuery) =>
+    [...hotelStaffKeys.hotel(hotelId), "items", query] as const,
+  item: (hotelId: string, itemId: string) =>
+    [...hotelStaffKeys.hotel(hotelId), "item", itemId] as const,
 };

@@ -19,6 +19,8 @@ from app.core.logging import get_logger
 logger = get_logger(__name__)
 
 EMBED_ITEM = "embed_item"
+EMBED_HOTEL_ITEM = "embed_hotel_item"
+EMBED_HOTEL_ITEM_IMAGE = "embed_hotel_item_image"
 EMBED_IMAGE = "embed_image"
 RUN_MATCHING = "run_matching"
 
@@ -71,3 +73,13 @@ class JobQueue:
     async def run_matching(self, item_id: uuid.UUID) -> bool:
         """Re-match without re-embedding — for a forced rematch."""
         return await self.enqueue(RUN_MATCHING, str(item_id))
+
+    # --- Sabtou Hotels ------------------------------------------------------------
+
+    async def embed_hotel_item(self, item_id: uuid.UUID) -> bool:
+        """Embed a hotel register item and suggest its category."""
+        return await self.enqueue(EMBED_HOTEL_ITEM, str(item_id))
+
+    async def embed_hotel_item_image(self, image_id: uuid.UUID) -> bool:
+        """Encode one register photo and suggest the item's category from it."""
+        return await self.enqueue(EMBED_HOTEL_ITEM_IMAGE, str(image_id))

@@ -22,6 +22,7 @@ import type { Item } from "@/types/item";
 
 import type { AdminApi } from "@/services/contracts";
 import { daysAgo, delay, MOCK_ITEMS, MOCK_USER } from "./data";
+import { unsupported } from "./hotels";
 
 const notFound = (what: string) =>
   new ApiError({ message: `${what} not found`, code: "NOT_FOUND", status: 404 });
@@ -96,6 +97,7 @@ let matches: AdminMatch[] = (() => {
 const payments: AdminPaymentDetail[] = [
   {
     id: "p-1",
+    purpose: "credits",
     pack_id: "trio",
     credits: 3,
     amount: 500,
@@ -113,6 +115,7 @@ const payments: AdminPaymentDetail[] = [
   },
   {
     id: "p-2",
+    purpose: "credits",
     pack_id: "single",
     credits: 1,
     amount: 200,
@@ -203,7 +206,7 @@ function userDetail(id: string): AdminUserDetail {
   if (!u) throw notFound("User");
   const own = items.filter((i) => i.user_id === id);
   const ledger = ledgers[id] ?? [];
-  const paid = payments.filter((p) => p.user.id === id && p.status === "paid");
+  const paid = payments.filter((p) => p.user?.id === id && p.status === "paid");
   return {
     ...u,
     item_count: own.length,
@@ -219,7 +222,7 @@ function userDetail(id: string): AdminUserDetail {
       active_sessions: u.status === "active" ? 1 : 0,
     },
     ledger,
-    payments: payments.filter((p) => p.user.id === id),
+    payments: payments.filter((p) => p.user?.id === id),
   };
 }
 
@@ -471,7 +474,7 @@ export const mockAdminApi: AdminApi = {
     const rows = payments
       .filter((p) => !query.status || p.status === query.status)
       .filter((p) => !query.provider || p.provider === query.provider)
-      .filter((p) => !query.user_id || p.user.id === query.user_id);
+      .filter((p) => !query.user_id || p.user?.id === query.user_id);
     return page(rows, query.page, query.page_size);
   },
 
@@ -490,4 +493,11 @@ export const mockAdminApi: AdminApi = {
       .filter((a) => !query.target_id || a.target_id === query.target_id);
     return page(rows, query.page, query.page_size);
   },
+
+  // Sabtou Hotels needs the real API (see services/mock/hotels.ts).
+  hotels: async (query) => page([], query.page, query.page_size),
+  hotel: () => unsupported(),
+  verifyHotel: () => unsupported(),
+  suspendHotel: () => unsupported(),
+  reinstateHotel: () => unsupported(),
 };

@@ -203,7 +203,8 @@ class ModerationNote(BaseModel):
 
 
 class AdminPaymentRead(PaymentRead):
-    user: AdminUserRef
+    #: Null for a hotel guest's payment: guests have no account.
+    user: AdminUserRef | None = None
     provider_ref: str | None = None
     updated_at: dt.datetime
 

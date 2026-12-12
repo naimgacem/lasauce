@@ -28,6 +28,11 @@ class NotificationType(str, enum.Enum):
     item_claimed = "item_claimed"
     item_closed = "item_closed"
     system = "system"
+    # --- Sabtou Hotels (to hotel staff) ---
+    hotel_request = "hotel_request"
+    hotel_match = "hotel_match"
+    hotel_return = "hotel_return"
+    hotel_account = "hotel_account"
 
 
 NOTIFICATION_TYPE_VALUES: tuple[str, ...] = tuple(t.value for t in NotificationType)
@@ -53,6 +58,17 @@ class Notification(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         nullable=True,
     )
     match_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
+    #: Sabtou Hotels links: the hotel, and the guest request when there is one.
+    hotel_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("hotels.id", ondelete="CASCADE"),
+        nullable=True,
+    )
+    hotel_request_id: Mapped[uuid.UUID | None] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("hotel_requests.id", ondelete="CASCADE"),
+        nullable=True,
+    )
 
     user: Mapped[User] = relationship("User")
 

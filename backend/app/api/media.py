@@ -14,6 +14,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Response
 
 from app.core.exceptions import NotFoundError
+from app.core.signed_media import is_private_key
 from app.storage import get_storage
 
 router = APIRouter(tags=["media"])
@@ -29,6 +30,11 @@ CONTENT_TYPES = {
 
 @router.get("/media/{key:path}", summary="Serve a stored object")
 async def serve_media(key: str) -> Response:
+    #  Hotel registers are private: their photos are only reachable through
+    #  signed links (`/api/v1/hotel-media/...`). Checked on the normalised key,
+    #  so `items/../private/x` is refused too.
+    if is_private_key(key):
+        raise NotFoundError("Media not found")
     extension = key.rsplit(".", 1)[-1].lower() if "." in key else ""
     content_type = CONTENT_TYPES.get(extension)
     if content_type is None:

@@ -10,6 +10,7 @@ import type { PaymentStatus } from "@/types/billing";
 import type { ClaimStatus } from "@/types/claim";
 import type { ItemClosedReason, ItemStatus, ItemType, ProcessingStatus } from "@/types/item";
 import type { MatchStatus } from "@/types/match";
+import type { HotelStatus } from "@/types/hotel";
 
 /**
  * Every state in the console is a dot plus a word. The word carries the
@@ -145,7 +146,19 @@ const PAYMENT_TONE: Record<PaymentStatus, Tone> = {
   failed: "negative",
   canceled: "neutral",
   expired: "neutral",
+  refunded: "neutral",
 };
+
+const HOTEL_TONE: Record<HotelStatus, Tone> = {
+  pending: "attention",
+  verified: "positive",
+  suspended: "negative",
+};
+
+export function HotelStatusLabel({ status }: { status: HotelStatus }) {
+  const t = useTranslations("admin.status.hotel");
+  return <StatusDot tone={HOTEL_TONE[status]}>{t(status)}</StatusDot>;
+}
 
 export function PaymentStatusLabel({ status }: { status: PaymentStatus }) {
   const t = useTranslations("admin.status.payment");

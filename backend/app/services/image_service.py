@@ -152,6 +152,23 @@ def _normalise(data: bytes, filename: str) -> tuple[bytes, str | None]:
         raise ValidationError(f"'{filename}' is not a readable image") from exc
 
 
+async def prepare_upload(upload: UploadFile) -> bytes:
+    """Validate one uploaded photo and return clean WebP bytes.
+
+    The same checks as public photos — size cap, content sniffed from the bytes,
+    EXIF (and so GPS) dropped by re-encoding — for callers that store photos
+    elsewhere, such as hotel registers.
+    """
+    raw = await _read_capped(upload, settings.max_upload_bytes)
+    sniffed = _sniff_content_type(raw[:16])
+    if sniffed is None or sniffed not in settings.allowed_image_types:
+        raise ValidationError(
+            f"'{upload.filename}' is not a supported image (JPEG, PNG or WebP)"
+        )
+    normalised, _ = _normalise(raw, upload.filename or "image")
+    return normalised
+
+
 class ImageService:
     def __init__(self, session: AsyncSession, queue: JobQueue | None = None) -> None:
         self.session = session

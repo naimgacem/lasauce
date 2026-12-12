@@ -50,7 +50,11 @@ class PaymentRepository(BaseRepository[Payment]):
         self, payment_id: uuid.UUID, user_id: uuid.UUID
     ) -> Payment | None:
         result = await self.session.execute(
-            select(Payment).where(Payment.id == payment_id, Payment.user_id == user_id)
+            select(Payment).where(
+                Payment.id == payment_id,
+                Payment.user_id == user_id,
+                Payment.purpose == "credits",
+            )
         )
         return result.scalar_one_or_none()
 
@@ -67,7 +71,7 @@ class PaymentRepository(BaseRepository[Payment]):
     ) -> Sequence[Payment]:
         result = await self.session.execute(
             select(Payment)
-            .where(Payment.user_id == user_id)
+            .where(Payment.user_id == user_id, Payment.purpose == "credits")
             .order_by(Payment.created_at.desc())
             .limit(limit)
         )
@@ -79,11 +83,14 @@ class PaymentRepository(BaseRepository[Payment]):
         status: PaymentStatus | None = None,
         provider: str | None = None,
         user_id: uuid.UUID | None = None,
+        purpose: str | None = None,
         limit: int = 20,
         offset: int = 0,
     ) -> tuple[Sequence[Payment], int]:
         """Every checkout on the platform, newest first — the admin ledger view."""
         conditions = []
+        if purpose is not None:
+            conditions.append(Payment.purpose == purpose)
         if status is not None:
             conditions.append(Payment.status == status.value)
         if provider:

@@ -35,6 +35,7 @@ const STATUS_VARIANT: Record<PaymentStatus, "found-soft" | "secondary" | "destru
   failed: "destructive",
   canceled: "secondary",
   expired: "secondary",
+  refunded: "secondary",
 };
 
 /**
@@ -180,7 +181,7 @@ export default function BillingPage() {
                           keying an old purchase to a translation that no longer
                           exists would render the key path to the customer. */}
                       <CardTitle className="text-body-sm font-medium">
-                        {t("creditsPurchased", { count: payment.credits })}
+                        {t("creditsPurchased", { count: payment.credits ?? 0 })}
                       </CardTitle>
                       <p className="text-caption text-muted-foreground">
                         {formatDate(payment.created_at, locale)}

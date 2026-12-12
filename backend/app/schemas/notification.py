@@ -20,6 +20,8 @@ class NotificationRead(BaseModel):
     is_read: bool
     item_id: uuid.UUID | None
     match_id: uuid.UUID | None
+    hotel_id: uuid.UUID | None = None
+    hotel_request_id: uuid.UUID | None = None
     created_at: dt.datetime
 
 

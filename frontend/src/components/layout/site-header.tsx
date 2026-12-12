@@ -28,6 +28,7 @@ const NAV = [
   { href: ROUTES.lost, key: "lostItems" },
   { href: ROUTES.found, key: "foundItems" },
   { href: ROUTES.search, key: "search" },
+  { href: ROUTES.hotels, key: "hotels" },
 ] as const;
 
 /** Public shell header — marketing nav, auth-aware right side. */
@@ -38,7 +39,7 @@ export function SiteHeader() {
   const { isAuthed } = useSession();
   const [menuOpen, setMenuOpen] = React.useState(false);
 
-  const isActive = (href: string) => pathname === href;
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   const reportHref = isAuthed ? ROUTES.report : loginWithNext(ROUTES.report);
 
   return (

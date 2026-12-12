@@ -41,12 +41,19 @@ export type PaymentStatus =
   | "paid"
   | "failed"
   | "canceled"
-  | "expired";
+  | "expired"
+  /** Paid, then given back by hand (Sabtou Hotels). */
+  | "refunded";
+
+export type PaymentPurpose = "credits" | "hotel_return";
 
 export interface Payment {
   id: string;
-  pack_id: string;
-  credits: number;
+  /** `credits` for a pack; `hotel_return` for a hotel guest's courier return. */
+  purpose: PaymentPurpose;
+  /** Credit packs only. */
+  pack_id: string | null;
+  credits: number | null;
   amount: number;
   currency: string;
   status: PaymentStatus;
@@ -55,6 +62,7 @@ export interface Payment {
   failure_reason: string | null;
   created_at: string;
   paid_at: string | null;
+  refunded_at?: string | null;
 }
 
 /** Where to send the buyer next. */

@@ -30,8 +30,22 @@ const ACTIONS = [
   "delete_image",
   "retract_match",
   "retry_failed_items",
+  "verify_hotel",
+  "suspend_hotel",
+  "reinstate_hotel",
+  "refund_payment",
+  "record_payout",
+  "advance_shipment",
 ] as const satisfies readonly AdminActionType[];
-const TARGETS = ["user", "item", "match", "system"] as const satisfies readonly AdminTargetType[];
+const TARGETS = [
+  "user",
+  "item",
+  "match",
+  "hotel",
+  "payment",
+  "hotel_return",
+  "system",
+] as const satisfies readonly AdminTargetType[];
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const PAGE_SIZE = 30;
 

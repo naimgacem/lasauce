@@ -3,7 +3,17 @@ import { getTranslations } from "next-intl/server";
 
 import { asLocale } from "@/i18n/routing";
 
-type PageKey = "overview" | "users" | "user" | "items" | "item" | "matches" | "payments" | "activity";
+type PageKey =
+  | "overview"
+  | "users"
+  | "user"
+  | "items"
+  | "item"
+  | "matches"
+  | "payments"
+  | "activity"
+  | "hotels"
+  | "hotel";
 
 /**
  * Browser-tab title for a console page: "Users · Admin · sabtou".
