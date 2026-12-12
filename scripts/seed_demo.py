@@ -20,6 +20,8 @@ What it does, in order:
   7. Backdates the timestamps, so each report shows when it was posted rather
      than the minute the script ran.
 
+Hotels: run scripts/seed_hotels.py afterwards for the Sabtou Hotels demo.
+
 Needs: the stack running (`docker compose up -d`) and Python 3.9+ (standard
 library only). Steps 1, 2 (admin), 6 and 7 use `docker compose exec`.
 
@@ -105,7 +107,8 @@ def wipe() -> None:
     psql("""
         TRUNCATE users, items, item_images, matches, match_feedback, match_unlocks,
                  claims, notifications, payments, credit_ledger, refresh_tokens,
-                 admin_actions RESTART IDENTITY CASCADE;
+                 admin_actions, hotels, hotel_payouts, payment_refunds
+                 RESTART IDENTITY CASCADE;
     """)
     compose("exec", "-T", "api", "sh", "-c", "rm -rf /app/media/* /app/media/.[!.]* 2>/dev/null; true")
     compose("exec", "-T", "redis", "redis-cli", "FLUSHDB")

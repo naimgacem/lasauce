@@ -14,7 +14,7 @@ import datetime as dt
 import uuid
 from typing import Any
 
-from arq import cron
+from arq import cron, func
 from arq.connections import RedisSettings
 from sqlalchemy import select, update
 
@@ -222,7 +222,8 @@ class WorkerSettings:
         embed_hotel_item_image,
         sweep_hotels,
         process_hotel_request,
-        rematch_open_requests,
+        #  No kept result: the job id dedupes a burst, and a later burst must run again.
+        func(rematch_open_requests, keep_result=0),
         expire_hotel_requests,
     ]
     cron_jobs = [

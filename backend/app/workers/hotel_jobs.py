@@ -26,6 +26,18 @@ logger = get_logger(__name__)
 
 STUCK_AFTER = dt.timedelta(minutes=15)
 SWEEP_BATCH = 50
+#: New items arriving within this window share one rematch of the open requests.
+REMATCH_DELAY_SECONDS = 15
+
+
+async def enqueue_rematch(ctx: dict[str, Any], hotel_id: uuid.UUID) -> None:
+    """One deferred rematch per hotel: a burst of new items triggers it once."""
+    await ctx["redis"].enqueue_job(
+        "rematch_open_requests",
+        str(hotel_id),
+        _job_id=f"rematch-open-requests:{hotel_id}",
+        _defer_by=REMATCH_DELAY_SECONDS,
+    )
 
 
 def _has_image_suggestion(suggestions: dict[str, Any] | None) -> bool:
@@ -80,7 +92,7 @@ async def embed_hotel_item(ctx: dict[str, Any], item_id_str: str) -> str:
                 )
             )
             await session.commit()
-            await ctx["redis"].enqueue_job("rematch_open_requests", str(item.hotel_id))
+            await enqueue_rematch(ctx, item.hotel_id)
             logger.info("hotel_item_embedded", extra={"item_id": item_id_str})
         except Exception:
             logger.exception("embed_hotel_item_failed", extra={"item_id": item_id_str})
@@ -133,7 +145,7 @@ async def embed_hotel_item_image(ctx: dict[str, Any], image_id_str: str) -> str:
                 select(HotelFoundItem.hotel_id).where(HotelFoundItem.id == image.item_id)
             )
             if hotel_id is not None:
-                await ctx["redis"].enqueue_job("rematch_open_requests", str(hotel_id))
+                await enqueue_rematch(ctx, hotel_id)
             logger.info("hotel_image_embedded", extra={"image_id": image_id_str})
         except Exception:
             logger.exception("embed_hotel_image_failed", extra={"image_id": image_id_str})

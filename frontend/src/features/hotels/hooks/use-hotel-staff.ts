@@ -219,10 +219,11 @@ export function useHotelRequest(hotelId: string, requestId: string) {
     queryKey: hotelStaffKeys.request(hotelId, requestId),
     queryFn: () => api.hotelStaff.request(hotelId, requestId),
     //  Candidates arrive from the worker a few seconds after a request or a rematch.
-    refetchInterval: (query) =>
-      query.state.data && ["pending", "embedding"].includes(query.state.data.processing_status)
-        ? 2500
-        : false,
+    refetchInterval: (query) => {
+      const data = query.state.data;
+      const open = data && (data.status === "open" || data.status === "waiting");
+      return open && ["pending", "embedding"].includes(data.processing_status) ? 2500 : false;
+    },
   });
 }
 

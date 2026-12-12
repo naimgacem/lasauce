@@ -432,7 +432,9 @@ function Detail({ request }: { request: StaffRequest }) {
   const [declining, setDeclining] = React.useState(false);
   const open = request.status === "open" || request.status === "waiting";
   const canDecide = open && !isSuspended;
-  const thinking = request.processing_status === "pending" || request.processing_status === "embedding";
+  //  Matching only runs on open requests; a decided one never "thinks".
+  const thinking =
+    open && (request.processing_status === "pending" || request.processing_status === "embedding");
 
   return (
     <div className="space-y-6">
