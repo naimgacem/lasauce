@@ -45,7 +45,7 @@ function Row({ ret }: { ret: StaffReturnSummary }) {
         </div>
         <p className="text-caption text-muted-foreground">
           <bdi className="font-mono">{ret.item_reference}</bdi> → <bdi className="font-mono">{ret.request_reference}</bdi> ·{" "}
-          {ret.guest_name}
+          <bdi>{ret.guest_name}</bdi>
           {ret.storage_location ? ` · ${ret.storage_location}` : ""} · {formatRelative(ret.updated_at, locale)}
         </p>
         {ret.shipment?.tracking_number ? (

@@ -111,7 +111,7 @@ export function RequestsView() {
                     </div>
                     <p className="truncate font-medium">{r.title}</p>
                     <p className="truncate text-caption text-muted-foreground">
-                      {r.booking_name} ·{" "}
+                      <bdi>{r.booking_name}</bdi> ·{" "}
                       {t("stay", { from: formatDate(r.check_in, locale), to: formatDate(r.check_out, locale) })}
                       {r.room_number ? ` · ${t("room", { room: r.room_number })}` : ""}
                     </p>
