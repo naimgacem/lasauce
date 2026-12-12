@@ -8,6 +8,7 @@ import {
   Package,
   Receipt,
   ScrollText,
+  Truck,
   Users,
 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -16,7 +17,15 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 
-type NavKey = "overview" | "users" | "items" | "matches" | "hotels" | "payments" | "activity";
+type NavKey =
+  | "overview"
+  | "users"
+  | "items"
+  | "matches"
+  | "hotels"
+  | "hotelReturns"
+  | "payments"
+  | "activity";
 
 interface NavEntry {
   key: NavKey;
@@ -39,7 +48,13 @@ const GROUPS: { key: "moderation" | "business" | "records" | null; entries: NavE
       { key: "hotels", href: ROUTES.adminHotels, icon: Building2 },
     ],
   },
-  { key: "business", entries: [{ key: "payments", href: ROUTES.adminPayments, icon: Receipt }] },
+  {
+    key: "business",
+    entries: [
+      { key: "payments", href: ROUTES.adminPayments, icon: Receipt },
+      { key: "hotelReturns", href: ROUTES.adminHotelReturns, icon: Truck },
+    ],
+  },
   { key: "records", entries: [{ key: "activity", href: ROUTES.adminActivity, icon: ScrollText }] },
 ];
 

@@ -5,7 +5,7 @@
  * they reject with a clear 501 instead of pretending.
  */
 import { ApiError, type Paginated } from "@/types/api";
-import type { HotelStaffApi, HotelsPublicApi } from "@/services/contracts";
+import type { GuestRequestApi, HotelStaffApi, HotelsPublicApi } from "@/services/contracts";
 import type { HotelPublic } from "@/types/hotel";
 import { delay } from "./data";
 
@@ -68,6 +68,7 @@ export const mockHotelsApi: HotelsPublicApi = {
     if (!hotel) throw new ApiError({ message: "Hotel not found", code: "NOT_FOUND", status: 404 });
     return hotel;
   },
+  createRequest: () => unsupported(),
 };
 
 export const mockHotelStaffApi: HotelStaffApi = {
@@ -87,4 +88,25 @@ export const mockHotelStaffApi: HotelStaffApi = {
   deleteImage: () => unsupported(),
   dispose: () => unsupported(),
   extendRetention: () => unsupported(),
+  requests: () => unsupported(),
+  request: () => unsupported(),
+  approve: () => unsupported(),
+  wait: () => unsupported(),
+  decline: () => unsupported(),
+  rematch: () => unsupported(),
+  dismiss: () => unsupported(),
+  returns: async () => [],
+  verifyPickup: () => unsupported(),
+  handover: () => unsupported(),
+  earnings: () => unsupported(),
+};
+
+export const mockGuestRequestApi: GuestRequestApi = {
+  get: () => unsupported(),
+  addPhotos: () => unsupported(),
+  cancel: () => unsupported(),
+  choosePickup: () => unsupported(),
+  rates: () => unsupported(),
+  chooseCourier: () => unsupported(),
+  pay: () => unsupported(),
 };

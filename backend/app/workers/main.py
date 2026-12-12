@@ -25,7 +25,14 @@ from app.models.item import Item, ItemStatus, ProcessingStatus
 from app.models.item_image import ItemImage
 from app.services.matching_service import MatchingService
 from app.storage import get_storage
-from app.workers.hotel_jobs import embed_hotel_item, embed_hotel_item_image, sweep_hotels
+from app.workers.hotel_jobs import (
+    embed_hotel_item,
+    embed_hotel_item_image,
+    expire_hotel_requests,
+    process_hotel_request,
+    rematch_open_requests,
+    sweep_hotels,
+)
 
 settings = get_settings()
 logger = get_logger(__name__)
@@ -104,9 +111,7 @@ async def embed_image(ctx: dict[str, Any], image_id_str: str) -> str:
     image_id = uuid.UUID(image_id_str)
     async with AsyncSessionLocal() as session:
         try:
-            row = await session.execute(
-                select(ItemImage).where(ItemImage.id == image_id)
-            )
+            row = await session.execute(select(ItemImage).where(ItemImage.id == image_id))
             image = row.scalar_one_or_none()
             if image is None:
                 #  Deleted between upload and this job — normal, not an error.
@@ -116,9 +121,7 @@ async def embed_image(ctx: dict[str, Any], image_id_str: str) -> str:
             blob = await get_storage().open(image.image_path)
             vector = encode_images([blob])[0]
             await session.execute(
-                update(ItemImage)
-                .where(ItemImage.id == image_id)
-                .values(image_embedding=vector)
+                update(ItemImage).where(ItemImage.id == image_id).values(image_embedding=vector)
             )
             await session.commit()
             item_id_str = str(image.item_id)
@@ -218,10 +221,14 @@ class WorkerSettings:
         embed_hotel_item,
         embed_hotel_item_image,
         sweep_hotels,
+        process_hotel_request,
+        rematch_open_requests,
+        expire_hotel_requests,
     ]
     cron_jobs = [
         cron(sweep_stuck, minute={5, 35}, run_at_startup=False),
         cron(sweep_hotels, minute={15, 45}, run_at_startup=False),
+        cron(expire_hotel_requests, hour={3}, minute={10}, run_at_startup=False),
     ]
     on_startup = on_startup
     on_shutdown = on_shutdown

@@ -127,8 +127,7 @@ class ItemRepository(BaseRepository[Item]):
             # (an inline comparison would force a sequential scan).
             await self.session.execute(
                 text(
-                    "SET LOCAL pg_trgm.word_similarity_threshold = "
-                    f"{WORD_SIMILARITY_THRESHOLD}"
+                    "SET LOCAL pg_trgm.word_similarity_threshold = " f"{WORD_SIMILARITY_THRESHOLD}"
                 )
             )
             # `websearch_to_tsquery` (not `to_tsquery`) because it accepts raw
@@ -163,13 +162,13 @@ class ItemRepository(BaseRepository[Item]):
         if conditions:
             base = base.where(*conditions)
 
-        total = await self.session.scalar(
-            select(func.count()).select_from(base.subquery())
-        )
+        total = await self.session.scalar(select(func.count()).select_from(base.subquery()))
 
         # Relevance first when searching; recency is the tiebreak and the
         # default ordering when simply browsing.
-        ordering = [Item.created_at.desc()] if rank is None else [rank.desc(), Item.created_at.desc()]
+        ordering = (
+            [Item.created_at.desc()] if rank is None else [rank.desc(), Item.created_at.desc()]
+        )
 
         page_stmt = (
             base.order_by(*ordering)

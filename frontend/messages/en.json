@@ -644,7 +644,8 @@
       "payments": "Payments",
       "activity": "Activity log",
       "hotels": "Hotels",
-      "hotel": "Hotel"
+      "hotel": "Hotel",
+      "hotelReturns": "Courier returns"
     },
     "shell": {
       "badge": "Admin",
@@ -664,7 +665,8 @@
       "matches": "Matches",
       "payments": "Payments",
       "activity": "Activity log",
-      "hotels": "Hotels"
+      "hotels": "Hotels",
+      "hotelReturns": "Courier returns"
     },
     "guard": {
       "title": "Administrators only",
@@ -1173,8 +1175,23 @@
       "toasts": {
         "verified": "Hotel verified",
         "suspended": "Hotel suspended",
-        "reinstated": "Hotel reinstated"
-      }
+        "reinstated": "Hotel reinstated",
+        "payoutRecorded": "Payout recorded"
+      },
+      "earningsTitle": "Hotel's share",
+      "earned": "Earned",
+      "paidOut": "Paid out",
+      "balance": "To pay",
+      "payoutReference": "Transfer reference",
+      "recordPayout": "Record a payout of {amount}"
+    },
+    "hotelReturns": {
+      "title": "Courier returns",
+      "description": "Paid returns travelling by courier, from booking to delivery.",
+      "advance": "Next step",
+      "emptyTitle": "No courier return yet",
+      "emptyBody": "Returns appear here once a guest has paid for delivery.",
+      "simulatedNote": "The courier is simulated in this prototype: \"Next step\" plays the courier's tracking updates."
     }
   },
   "hotelEnums": {
@@ -1213,6 +1230,72 @@
       "baridimob": "BaridiMob",
       "bank_transfer": "Bank transfer",
       "cash": "Cash"
+    },
+    "requestStatus": {
+      "open": "Open",
+      "waiting": "Still looking",
+      "approved": "Found",
+      "closed": "Returned",
+      "declined": "Declined",
+      "expired": "Expired",
+      "canceled": "Canceled"
+    },
+    "returnStatus": {
+      "awaiting_choice": "Guest choosing",
+      "awaiting_pickup": "Awaiting pickup",
+      "awaiting_payment": "Awaiting payment",
+      "preparing": "To pack",
+      "in_transit": "In transit",
+      "completed": "Completed",
+      "canceled": "Canceled"
+    },
+    "returnMethod": {
+      "reception": "At reception",
+      "proxy": "Named person",
+      "courier": "Courier"
+    },
+    "deliveryMode": {
+      "stopdesk": "Courier office (stop desk)",
+      "home": "Home delivery"
+    },
+    "shipmentStatus": {
+      "pending_booking": "Booking",
+      "booked": "Courier booked",
+      "handed_over": "Collected from the hotel",
+      "in_transit": "In transit",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "failed": "Failed",
+      "canceled": "Canceled"
+    },
+    "declineReason": {
+      "not_found": "The item is not in the hotel's register",
+      "ownership_unverified": "Ownership could not be confirmed",
+      "not_our_hotel": "The stay was not at this hotel",
+      "duplicate": "Duplicate request",
+      "other": "Other reason"
+    },
+    "event": {
+      "submitted": "Request sent",
+      "photo_added": "Photo added",
+      "candidate_found": "Possible match found",
+      "marked_waiting": "Not found yet; the hotel keeps looking",
+      "approved": "Item found and reserved",
+      "declined": "Request declined",
+      "canceled": "Request canceled",
+      "expired": "Request expired",
+      "return_chosen": "Return method chosen",
+      "pickup_code_issued": "Pickup code issued",
+      "payment_started": "Payment started",
+      "payment_received": "Payment received",
+      "shipment_booked": "Courier booked",
+      "handed_over": "Handed to the courier",
+      "in_transit": "In transit",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "collected": "Collected at the hotel",
+      "return_canceled": "Return canceled",
+      "refunded": "Refunded"
     }
   },
   "hotels": {
@@ -1284,6 +1367,126 @@
       "body": "Describe the item and your stay. The staff check their register and reply to you.",
       "kept": "Found items are kept {days, plural, one {# day} other {# days}}.",
       "qrLabel": "QR code for reporting a lost item to {name}"
+    },
+    "form": {
+      "title": "Report a lost item",
+      "lead": "Tell the hotel about your stay and the item. The staff compare it with their register of found items and answer you on a private page. No account needed.",
+      "urgent": "Urgent? Call the reception:",
+      "stayTitle": "Your stay",
+      "whereTitle": "Where and when",
+      "itemTitle": "The item",
+      "proofTitle": "Proof it is yours",
+      "contactTitle": "How to reach you",
+      "field": {
+        "check_in": "Check-in",
+        "check_out": "Check-out",
+        "booking_name": "Name on the booking",
+        "booking_reference": "Booking reference",
+        "area": "Where you think you lost it",
+        "room_number": "Room number",
+        "noticed_on": "When you noticed",
+        "area_detail": "Exact spot",
+        "title": "What did you lose?",
+        "description": "Description",
+        "category_id": "Category",
+        "color": "Colour",
+        "brand": "Brand",
+        "secret_detail": "A detail only the owner knows",
+        "guest_email": "Email",
+        "guest_phone": "Phone"
+      },
+      "optional": "optional",
+      "required": "Required",
+      "bookingNameHint": "As written on the booking, so the hotel can find your stay.",
+      "areaDetailHint": "e.g. bedside drawer, sunbed near the pool",
+      "descriptionPlaceholder": "Colour, size, case, stickers, what was inside…",
+      "descriptionError": "Describe the item in a few words.",
+      "noCategory": "I don't know",
+      "photos": "Photos of the item or its box",
+      "photosHint": "Up to 3 photos. Only the hotel's staff see them.",
+      "secretPlaceholder": "e.g. a scratch on the back, the lock-screen photo, a name engraved inside",
+      "secretHint": "Never shown to anyone but the hotel's staff. It helps them make sure the item is yours.",
+      "secretError": "Give one detail only the owner would know.",
+      "emailError": "Enter a valid email address.",
+      "phoneError": "Enter a valid phone number.",
+      "checkInFuture": "The stay cannot start in the future.",
+      "checkOutBefore": "Check-out cannot be before check-in.",
+      "tooLong": "A stay is at most {max} nights.",
+      "roomRequired": "Give the room number.",
+      "privacy": "Your contact details are shared only with this hotel, to answer your request.",
+      "submit": "Send my request",
+      "sentTitle": "Request sent",
+      "sentBody": "{hotel} will check its register. You will find the answer on your private page.",
+      "reference": "Reference:",
+      "linkTitle": "Your private link",
+      "linkHint": "Keep it: anyone with this link can see your request. It is also saved on this device.",
+      "copy": "Copy the link",
+      "copied": "Link copied",
+      "open": "Open my request"
+    },
+    "guest": {
+      "pageTitle": "My request",
+      "reference": "Reference",
+      "stay": "stay {from} → {to}",
+      "room": "room {room}",
+      "openTitle": "The hotel is checking its register",
+      "openBody": "The staff compare your description with the items they found. This page updates by itself.",
+      "waitingTitle": "Not found yet",
+      "waitingBody": "Nothing matches for now, but the hotel keeps your request open and checks every new item.",
+      "declinedTitle": "The hotel declined your request",
+      "foundTitle": "Good news: the hotel has your item",
+      "foundBody": "It is reserved for you. Choose how to get it back.",
+      "chooseTitle": "How do you want to get it back?",
+      "changeMethod": "Change how I get it back",
+      "method": {
+        "reception": "At reception",
+        "proxy": "Someone I trust",
+        "courier": "By courier"
+      },
+      "methodHint": {
+        "reception": "Free. Show your code at the desk.",
+        "proxy": "Free. They show your code and their ID.",
+        "courier": "Delivered to you, paid online."
+      },
+      "proxyName": "Their full name",
+      "getCode": "Get my pickup code",
+      "codeTitle": "Your pickup code",
+      "codeHint": "Shown once. Write it down; the reception asks for it.",
+      "codeLost": "Lost the code? Get a new one; the old one stops working.",
+      "newCode": "New code",
+      "pickupReception": "Collect your item at the reception with your code.",
+      "pickupProxy": "{name} can collect the item with your code and their ID.",
+      "wilaya": "Wilaya",
+      "wilayaPlaceholder": "Choose your wilaya",
+      "commune": "Commune",
+      "address": "Address",
+      "recipient": "Recipient",
+      "recipientPhone": "Recipient's phone",
+      "feeNote": "Price = the courier's price + Sabtou's 500 DZD service fee. Paid online in advance.",
+      "confirmCourier": "See the price",
+      "payIntro": "Pay online to book the courier. The hotel then packs your item.",
+      "courierPrice": "Courier",
+      "serviceFee": "Sabtou service",
+      "total": "Total",
+      "payEdahabia": "Pay with Edahabia",
+      "payCib": "Pay with CIB",
+      "payDemo": "Prototype: the payment is simulated; no money moves.",
+      "preparing": "Paid. The hotel is packing your item for the courier.",
+      "inTransit": "Your item is on its way.",
+      "tracking": "Tracking number",
+      "delivered": "Delivered. Enjoy!",
+      "collected": "Collected. Enjoy!",
+      "timeline": "History",
+      "addPhoto": "Add",
+      "hotelPhone": "Hotel reception:",
+      "cancel": "Cancel my request",
+      "cancelTitle": "Cancel this request?",
+      "cancelBody": "The hotel stops looking. You can send a new request later.",
+      "forget": "Forget this device",
+      "noLinkTitle": "Open your private link",
+      "noLinkBody": "Your request is reached through the link you received after sending it.",
+      "badLinkTitle": "This link does not work",
+      "badLinkBody": "Check that you copied the whole link, or contact the hotel."
     }
   },
   "hotelStaff": {
@@ -1299,7 +1502,11 @@
       "newItem": "Log an item",
       "item": "Item",
       "team": "Team",
-      "settings": "Settings"
+      "settings": "Settings",
+      "requests": "Requests",
+      "request": "Request",
+      "returns": "Returns",
+      "earnings": "Earnings"
     },
     "guard": {
       "notMemberTitle": "This hotel is not in your list",
@@ -1318,7 +1525,10 @@
         "overview": "Overview",
         "register": "Register",
         "team": "Team",
-        "settings": "Settings"
+        "settings": "Settings",
+        "requests": "Requests",
+        "returns": "Returns",
+        "earnings": "Earnings"
       }
     },
     "home": {
@@ -1375,7 +1585,11 @@
       "dueTitle": "{count, plural, one {# item reaches its deadline} other {# items reach their deadline}} within a week",
       "overdueBody": "{count, plural, one {# item is past its deadline and can be disposed of.} other {# items are past their deadline and can be disposed of.}}",
       "dueBody": "Extend the deadline if a guest has asked for more time.",
-      "reviewDue": "Review"
+      "reviewDue": "Review",
+      "requestsOpen": "Open requests",
+      "requestsOpenHint": "Guests waiting for an answer",
+      "returnsActive": "Returns in progress",
+      "returnsActiveHint": "Pickups, parcels to pack, deliveries"
     },
     "register": {
       "title": "Register",
@@ -1565,7 +1779,115 @@
       "memberRemoved": "Team updated",
       "itemSaved": "Item saved",
       "itemDisposed": "Item taken out of the register",
-      "retentionExtended": "Deadline extended"
+      "retentionExtended": "Deadline extended",
+      "requestApproved": "Request approved; the item is reserved",
+      "requestWaiting": "The guest is told you keep looking",
+      "requestDeclined": "Request declined",
+      "rematchStarted": "Matching again…",
+      "candidateDismissed": "Suggestion removed",
+      "pickupDone": "Item handed over",
+      "handedOver": "Parcel handed to the courier"
+    },
+    "requests": {
+      "title": "Requests",
+      "description": "Guests looking for something they left. The AI ranks your register's items for each request.",
+      "all": "All",
+      "stay": "{from} → {to}",
+      "room": "room {room}",
+      "emptyTitle": "No request here",
+      "emptyBody": "Requests arrive from your page and your QR poster."
+    },
+    "request": {
+      "back": "Requests",
+      "received": "received {date}",
+      "wait": "Not found yet",
+      "decline": "Decline",
+      "approve": "This is it",
+      "dismiss": "Not this one",
+      "guestTitle": "The guest's request",
+      "bookingName": "Name on the booking",
+      "bookingReference": "Booking reference",
+      "stayLabel": "Stay",
+      "roomLabel": "Room",
+      "areaLabel": "Where",
+      "noticedOn": "Noticed on",
+      "itemLabel": "Description",
+      "secret": "Detail only the owner knows",
+      "timeline": "History",
+      "candidatesTitle": "Possible matches in your register",
+      "candidatesHint": "Ranked by the AI from the description, photos, stay dates and room. Check the booking and the secret detail before approving.",
+      "rematch": "Match again",
+      "matching": "The AI is comparing this request with your register…",
+      "noCandidatesTitle": "No likely item yet",
+      "noCandidatesBody": "Items you log later are compared with this request automatically.",
+      "approveTitle": "Approve with {reference}?",
+      "approveBody": "The item is reserved for this guest, who then chooses how to get it back.",
+      "ownershipChecked": "I checked the booking and the guest's secret detail.",
+      "declineTitle": "Decline this request?",
+      "declineBody": "The guest sees the reason you choose. The note stays inside the hotel.",
+      "notePlaceholder": "Internal note (optional)",
+      "cancel": "Cancel",
+      "notFoundTitle": "Request not found",
+      "notFoundBody": "It may belong to another hotel, or the link is wrong."
+    },
+    "returns": {
+      "title": "Returns",
+      "description": "Items on their way back to their owners: pickups to check and parcels to hand to the courier.",
+      "tab": {
+        "active": "To do",
+        "completed": "Completed",
+        "all": "All"
+      },
+      "emptyTitle": "Nothing to do",
+      "emptyBody": "Approved requests appear here once the guest chooses how to get the item back.",
+      "panelTitle": "Return",
+      "item": "Item",
+      "awaitingChoice": "Waiting for the guest to choose reception, a named person or a courier.",
+      "awaitingPayment": "The guest chose the courier and has not paid yet.",
+      "verifyTitle": "Check the pickup code",
+      "verifyBody": "Ask for the 6-digit code shown to the guest.",
+      "verifyProxy": "{name} collects for the guest: check their ID and the 6-digit code.",
+      "code": "Pickup code",
+      "collectedBy": "Collected by",
+      "idChecked": "I checked the identity document.",
+      "handOver": "Hand over",
+      "packTitle": "Parcel to prepare",
+      "packStep1": "Take item {item} from storage and pack it.",
+      "packStep2": "Write {code} on the parcel.",
+      "packStep3": "Give it to the courier at reception.",
+      "handedOver": "Handed to the courier",
+      "tracking": "Tracking",
+      "cancel": "Cancel"
+    },
+    "reasons": {
+      "photo_similar": "similar photo",
+      "text_similar": "similar description",
+      "during_stay": "found during the stay",
+      "after_stay": "found just after the stay",
+      "before_stay": "found before the stay",
+      "same_room": "same room",
+      "other_room": "another room",
+      "same_area": "same place",
+      "same_category": "same category",
+      "other_category": "other category",
+      "same_color": "same colour",
+      "same_brand": "same brand"
+    },
+    "earnings": {
+      "title": "Earnings",
+      "description": "The hotel's share of each courier return: 150 DZD per delivered parcel.",
+      "earned": "Earned",
+      "earnedHint": "{count, plural, one {# courier return} other {# courier returns}}",
+      "paidOut": "Paid out",
+      "balance": "To receive",
+      "balanceHint": "Sent by Sabtou to the hotel's account",
+      "payoutTo": "Payouts go to: {method} {account}",
+      "recent": "Recent shares",
+      "payouts": "Payouts",
+      "none": "No courier return delivered yet.",
+      "noPayouts": "No payout yet.",
+      "ownerOnlyTitle": "For the owner",
+      "ownerOnlyBody": "Only the hotel's owner sees its earnings."
     }
   }
 }

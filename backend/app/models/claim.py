@@ -88,9 +88,7 @@ class Claim(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     answers: Mapped[list[dict[str, Any]]] = mapped_column(
         JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False
     )
-    resolved_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    resolved_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     #  --- The Sabtou reward and the handover --------------------------------
     #  The reward the owner side promised with this claim, snapshotted in DZD.
@@ -103,9 +101,7 @@ class Claim(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         DateTime(timezone=True), nullable=True
     )
     #  The owner's confirmation that the object is back in their hands.
-    returned_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    returned_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     item: Mapped[Item] = relationship("Item")
     claimant: Mapped[User] = relationship("User")

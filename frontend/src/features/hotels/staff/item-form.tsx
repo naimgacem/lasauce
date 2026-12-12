@@ -45,10 +45,12 @@ export function PhotoPicker({
   files,
   onChange,
   max = MAX_PHOTOS,
+  hint,
 }: {
   files: File[];
   onChange: (files: File[]) => void;
   max?: number;
+  hint?: string;
 }) {
   const t = useTranslations("hotelStaff.form");
   const input = React.useRef<HTMLInputElement>(null);
@@ -95,7 +97,7 @@ export function PhotoPicker({
           e.target.value = "";
         }}
       />
-      <p className="text-caption text-muted-foreground">{t("photosHint", { max })}</p>
+      <p className="text-caption text-muted-foreground">{hint ?? t("photosHint", { max })}</p>
     </div>
   );
 }

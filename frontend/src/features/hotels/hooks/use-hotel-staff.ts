@@ -7,6 +7,7 @@ import { useSession } from "@/features/auth/hooks/use-session";
 import { hotelStaffKeys } from "@/lib/query-keys";
 import { api } from "@/services";
 import type {
+  DeclineReason,
   DisposePayload,
   FoundItem,
   FoundItemPatch,
@@ -14,6 +15,7 @@ import type {
   FoundItemQuery,
   HotelApplyPayload,
   HotelUpdatePayload,
+  RequestStatus,
 } from "@/types/hotel";
 
 /** The hotels the signed-in user belongs to (empty for most people). */
@@ -198,5 +200,121 @@ export function useExtendRetention(hotelId: string, itemId: string) {
       toast.success(t("retentionExtended"));
     },
     onError: (error) => toast.error(error.message),
+  });
+}
+
+// --- Inbox, returns and earnings ------------------------------------------------------
+
+export function useHotelRequests(hotelId: string, query: { status?: RequestStatus; page?: number }) {
+  return useQuery({
+    queryKey: hotelStaffKeys.requests(hotelId, query),
+    queryFn: () => api.hotelStaff.requests(hotelId, query),
+    placeholderData: keepPreviousData,
+    refetchInterval: 30_000,
+  });
+}
+
+export function useHotelRequest(hotelId: string, requestId: string) {
+  return useQuery({
+    queryKey: hotelStaffKeys.request(hotelId, requestId),
+    queryFn: () => api.hotelStaff.request(hotelId, requestId),
+    //  Candidates arrive from the worker a few seconds after a request or a rematch.
+    refetchInterval: (query) =>
+      query.state.data && ["pending", "embedding"].includes(query.state.data.processing_status)
+        ? 2500
+        : false,
+  });
+}
+
+type RequestAction =
+  | { kind: "approve"; itemId: string }
+  | { kind: "wait" }
+  | { kind: "decline"; reason: DeclineReason; note?: string }
+  | { kind: "rematch" }
+  | { kind: "dismiss"; candidateId: string };
+
+export function useRequestAction(hotelId: string, requestId: string) {
+  const t = useTranslations("hotelStaff.toasts");
+  const queryClient = useQueryClient();
+  const invalidate = useHotelInvalidator(hotelId);
+  return useMutation({
+    mutationFn: (action: RequestAction) => {
+      const s = api.hotelStaff;
+      switch (action.kind) {
+        case "approve":
+          return s.approve(hotelId, requestId, action.itemId);
+        case "wait":
+          return s.wait(hotelId, requestId);
+        case "decline":
+          return s.decline(hotelId, requestId, action.reason, action.note);
+        case "rematch":
+          return s.rematch(hotelId, requestId);
+        case "dismiss":
+          return s.dismiss(hotelId, requestId, action.candidateId);
+      }
+    },
+    onSuccess: (data, action) => {
+      queryClient.setQueryData(hotelStaffKeys.request(hotelId, requestId), data);
+      invalidate();
+      const key = {
+        approve: "requestApproved",
+        wait: "requestWaiting",
+        decline: "requestDeclined",
+        rematch: "rematchStarted",
+        dismiss: "candidateDismissed",
+      } as const;
+      toast.success(t(key[action.kind]));
+    },
+    onError: (error) => toast.error(error.message),
+  });
+}
+
+export function useHotelReturns(hotelId: string, status?: string) {
+  return useQuery({
+    queryKey: hotelStaffKeys.returns(hotelId, status),
+    queryFn: () => api.hotelStaff.returns(hotelId, status),
+    refetchInterval: 30_000,
+  });
+}
+
+export function useVerifyPickup(hotelId: string) {
+  const t = useTranslations("hotelStaff.toasts");
+  const invalidate = useHotelInvalidator(hotelId);
+  return useMutation({
+    mutationFn: (vars: {
+      returnId: string;
+      code: string;
+      collected_by_name?: string | null;
+      id_checked: boolean;
+    }) => {
+      const { returnId, ...payload } = vars;
+      return api.hotelStaff.verifyPickup(hotelId, returnId, payload);
+    },
+    onSuccess: () => {
+      invalidate();
+      toast.success(t("pickupDone"));
+    },
+    onError: (error) => toast.error(error.message),
+  });
+}
+
+export function useHandover(hotelId: string) {
+  const t = useTranslations("hotelStaff.toasts");
+  const invalidate = useHotelInvalidator(hotelId);
+  return useMutation({
+    mutationFn: (returnId: string) => api.hotelStaff.handover(hotelId, returnId),
+    onSuccess: () => {
+      invalidate();
+      toast.success(t("handedOver"));
+    },
+    onError: (error) => toast.error(error.message),
+  });
+}
+
+export function useEarnings(hotelId: string, enabled = true) {
+  return useQuery({
+    queryKey: hotelStaffKeys.earnings(hotelId),
+    queryFn: () => api.hotelStaff.earnings(hotelId),
+    enabled,
   });
 }

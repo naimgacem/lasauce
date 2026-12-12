@@ -24,7 +24,7 @@ class UserRole(str, enum.Enum):
 class UserStatus(str, enum.Enum):
     active = "active"
     suspended = "suspended"  # admin moderation: blocked from auth, data retained
-    deleted = "deleted"      # soft delete: row retained for audit/match history
+    deleted = "deleted"  # soft delete: row retained for audit/match history
 
 
 class User(UUIDPrimaryKeyMixin, TimestampMixin, Base):

@@ -28,9 +28,7 @@ class RefreshToken(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     # Only the hash of the opaque refresh token is stored — never the token itself.
     token_hash: Mapped[str] = mapped_column(String, unique=True, nullable=False)
     expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
-    revoked_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    revoked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     # Points to the token that replaced this one on rotation (reuse-detection chain).
     replaced_by: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), nullable=True)
     user_agent: Mapped[str | None] = mapped_column(String, nullable=True)

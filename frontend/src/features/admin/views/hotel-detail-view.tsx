@@ -8,6 +8,7 @@ import { wilayaName } from "@/lib/algeria-wilayas";
 import { formatDate, formatNumber } from "@/lib/format";
 import { ROUTES } from "@/lib/routes";
 import { AuditTrail } from "../components/audit-trail";
+import { HotelEarningsPanel } from "../components/hotel-earnings-panel";
 import { AdminPageHeader } from "../components/page-header";
 import { CopyableId, Fact, Panel, PersonCell } from "../components/primitives";
 import { AdminQueryError } from "../components/query-states";
@@ -105,6 +106,7 @@ export function HotelDetailView({ hotelId }: { hotelId: string }) {
             </dl>
           </Panel>
 
+          <HotelEarningsPanel hotelId={hotel.id} />
           <AuditTrail title={t("history")} target={{ type: "hotel", id: hotel.id }} />
         </div>
 

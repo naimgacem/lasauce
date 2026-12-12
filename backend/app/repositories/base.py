@@ -52,15 +52,11 @@ class BaseRepository(Generic[ModelType]):
         return await self.session.get(self.model, id_)
 
     async def list(self, *, limit: int = 50, offset: int = 0) -> Sequence[ModelType]:
-        result = await self.session.execute(
-            select(self.model).limit(limit).offset(offset)
-        )
+        result = await self.session.execute(select(self.model).limit(limit).offset(offset))
         return result.scalars().all()
 
     async def count(self) -> int:
-        result = await self.session.execute(
-            select(func.count()).select_from(self.model)
-        )
+        result = await self.session.execute(select(func.count()).select_from(self.model))
         return int(result.scalar_one())
 
     async def create(self, **values: Any) -> ModelType:

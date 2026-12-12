@@ -41,9 +41,7 @@ def _now() -> dt.datetime:
 #  Editing any of these changes what the item *is*, so its embedding is stale
 #  and every suggestion derived from it needs recomputing. Editing a phone
 #  number or claim question does not.
-EMBEDDING_RELEVANT_FIELDS = frozenset(
-    {"title", "description", "category_id", "color", "brand"}
-)
+EMBEDDING_RELEVANT_FIELDS = frozenset({"title", "description", "category_id", "color", "brand"})
 
 #  Fields the matcher reads directly rather than through the embedding: the date
 #  bounds the candidate window and the wilaya feeds a confidence boost. Editing
@@ -118,9 +116,7 @@ class ItemService:
         self._check_reward_text(data.type, data.title, data.description)
         if data.reward_offered and data.type != ItemType.lost:
             raise ValidationError("Only a lost report can offer a reward")
-        reward = (
-            await self._reward_amount(data.category_id) if data.reward_offered else None
-        )
+        reward = await self._reward_amount(data.category_id) if data.reward_offered else None
         item = await self.items.create(
             user_id=user.id,
             type=data.type,
@@ -173,9 +169,7 @@ class ItemService:
         if wants and item.type != ItemType.lost:
             raise ValidationError("Only a lost report can offer a reward")
 
-        category_changed = (
-            "category_id" in values and values["category_id"] != item.category_id
-        )
+        category_changed = "category_id" in values and values["category_id"] != item.category_id
         turning = wants != (item.reward_dzd is not None)
         if not turning and not (wants and category_changed):
             return

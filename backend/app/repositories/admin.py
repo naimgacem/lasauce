@@ -146,12 +146,12 @@ class PlatformStatsRepository:
             await self.session.execute(
                 select(
                     func.count().label("total"),
-                    func.count().filter(and_(is_open, Item.type == ItemType.lost)).label(
-                        "open_lost"
-                    ),
-                    func.count().filter(and_(is_open, Item.type == ItemType.found)).label(
-                        "open_found"
-                    ),
+                    func.count()
+                    .filter(and_(is_open, Item.type == ItemType.lost))
+                    .label("open_lost"),
+                    func.count()
+                    .filter(and_(is_open, Item.type == ItemType.found))
+                    .label("open_found"),
                     func.count().filter(Item.status == ItemStatus.matched).label("matched"),
                     func.count().filter(Item.status == ItemStatus.claimed).label("claimed"),
                     func.count().filter(Item.status == ItemStatus.closed).label("closed"),
@@ -214,9 +214,7 @@ class PlatformStatsRepository:
         row = (
             await self.session.execute(
                 select(
-                    func.count()
-                    .filter(Claim.status == ClaimStatus.pending.value)
-                    .label("pending"),
+                    func.count().filter(Claim.status == ClaimStatus.pending.value).label("pending"),
                     func.count()
                     .filter(Claim.status == ClaimStatus.approved.value)
                     .label("approved"),

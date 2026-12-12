@@ -124,9 +124,7 @@ class BillingService:
         """Admins and a disabled flag bypass the tier entirely."""
         return settings.MATCHING_PAYWALL_ENABLED and user.role != UserRole.admin
 
-    async def unlocked_match_ids(
-        self, user: User, match_ids: list[uuid.UUID]
-    ) -> set[uuid.UUID]:
+    async def unlocked_match_ids(self, user: User, match_ids: list[uuid.UUID]) -> set[uuid.UUID]:
         """Which of these has the viewer already opened? One query for the panel."""
         if not self._paywall_applies(user):
             return set(match_ids)
@@ -219,9 +217,7 @@ class BillingService:
         fact about two people, and billing the second party for a connection the
         first already paid for would be selling one thing twice.
         """
-        await self.unlocks.claim(
-            user_id=user_id, match_id=match_id, source=UnlockSource.grant
-        )
+        await self.unlocks.claim(user_id=user_id, match_id=match_id, source=UnlockSource.grant)
         if commit:
             await self.session.commit()
 
@@ -412,9 +408,7 @@ class BillingService:
         """
         provider = get_payment_provider()
         if event.provider_ref:
-            found = await self.payments.get_by_provider_ref(
-                provider.name, event.provider_ref
-            )
+            found = await self.payments.get_by_provider_ref(provider.name, event.provider_ref)
             if found is not None:
                 return found
         if event.payment_id:

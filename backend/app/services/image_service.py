@@ -84,9 +84,7 @@ async def _read_capped(upload: UploadFile, limit: int) -> bytes:
     while chunk := await upload.read(64 * 1024):
         total += len(chunk)
         if total > limit:
-            raise ValidationError(
-                f"'{upload.filename}' is larger than {settings.MAX_UPLOAD_MB} MB"
-            )
+            raise ValidationError(f"'{upload.filename}' is larger than {settings.MAX_UPLOAD_MB} MB")
         chunks.append(chunk)
     if total == 0:
         raise ValidationError(f"'{upload.filename}' is empty")
@@ -162,9 +160,7 @@ async def prepare_upload(upload: UploadFile) -> bytes:
     raw = await _read_capped(upload, settings.max_upload_bytes)
     sniffed = _sniff_content_type(raw[:16])
     if sniffed is None or sniffed not in settings.allowed_image_types:
-        raise ValidationError(
-            f"'{upload.filename}' is not a supported image (JPEG, PNG or WebP)"
-        )
+        raise ValidationError(f"'{upload.filename}' is not a supported image (JPEG, PNG or WebP)")
     normalised, _ = _normalise(raw, upload.filename or "image")
     return normalised
 
@@ -179,9 +175,7 @@ class ImageService:
     @staticmethod
     def _assert_can_manage(item: Item, user: User) -> None:
         if item.user_id != user.id and user.role != UserRole.admin:
-            raise PermissionDeniedError(
-                "You do not have permission to modify this item"
-            )
+            raise PermissionDeniedError("You do not have permission to modify this item")
 
     async def _get_item(self, item_id: uuid.UUID) -> Item:
         item = await self.items.get_with_relations(item_id)
@@ -198,8 +192,7 @@ class ImageService:
         remaining = settings.MAX_IMAGES_PER_ITEM - len(item.images)
         if remaining <= 0:
             raise ConflictError(
-                f"This item already has the maximum of "
-                f"{settings.MAX_IMAGES_PER_ITEM} photos"
+                f"This item already has the maximum of " f"{settings.MAX_IMAGES_PER_ITEM} photos"
             )
         if len(uploads) > remaining:
             raise ValidationError(
@@ -216,8 +209,7 @@ class ImageService:
                 sniffed = _sniff_content_type(raw[:16])
                 if sniffed is None or sniffed not in settings.allowed_image_types:
                     raise ValidationError(
-                        f"'{upload.filename}' is not a supported image "
-                        f"(JPEG, PNG or WebP)"
+                        f"'{upload.filename}' is not a supported image " f"(JPEG, PNG or WebP)"
                     )
 
                 normalised, blur_preview = _normalise(raw, upload.filename or "image")
@@ -225,9 +217,7 @@ class ImageService:
                 await self.storage.save(key, normalised, "image/webp")
                 stored_keys.append(key)
 
-                image = ItemImage(
-                    item_id=item.id, image_path=key, blur_preview=blur_preview
-                )
+                image = ItemImage(item_id=item.id, image_path=key, blur_preview=blur_preview)
                 self.session.add(image)
                 created.append(image)
 
@@ -260,9 +250,7 @@ class ImageService:
             await self.queue.embed_image(image.id)
         return created
 
-    async def delete_image(
-        self, user: User, item_id: uuid.UUID, image_id: uuid.UUID
-    ) -> None:
+    async def delete_image(self, user: User, item_id: uuid.UUID, image_id: uuid.UUID) -> None:
         item = await self._get_item(item_id)
         self._assert_can_manage(item, user)
 

@@ -27,19 +27,32 @@ import type {
 } from "@/types/admin";
 import type { Paginated } from "@/types/api";
 import type {
+  CourierChoicePayload,
+  CourierRates,
+  DeclineReason,
   DisposePayload,
   FoundItem,
   FoundItemPatch,
   FoundItemPayload,
   FoundItemQuery,
+  GuestRequest,
   Hotel,
   HotelApplyPayload,
+  HotelEarnings,
   HotelListQuery,
   HotelMember,
   HotelOverview,
   HotelPublic,
+  HotelReturn,
   HotelUpdatePayload,
   Membership,
+  PickupCodeIssued,
+  RequestCreated,
+  RequestPayload,
+  RequestStatus,
+  StaffRequest,
+  StaffRequestList,
+  StaffReturnSummary,
 } from "@/types/hotel";
 import type {
   AuthResponse,
@@ -194,12 +207,28 @@ export interface AdminApi {
   verifyHotel(id: string, reason?: string): Promise<AdminHotelDetail>;
   suspendHotel(id: string, reason: string): Promise<AdminHotelDetail>;
   reinstateHotel(id: string, reason?: string): Promise<AdminHotelDetail>;
+  hotelReturns(status?: string): Promise<StaffReturnSummary[]>;
+  advanceReturn(returnId: string): Promise<HotelReturn>;
+  hotelEarnings(hotelId: string): Promise<HotelEarnings>;
+  recordPayout(hotelId: string, method: string, reference: string): Promise<HotelEarnings>;
 }
 
 /** Sabtou Hotels — what anyone may read: the directory and each hotel's page. */
 export interface HotelsPublicApi {
   list(query: HotelListQuery): Promise<Paginated<HotelPublic>>;
   get(slug: string): Promise<HotelPublic>;
+  createRequest(slug: string, payload: RequestPayload): Promise<RequestCreated>;
+}
+
+/** Sabtou Hotels — a guest's own request, reached with the token from their link. */
+export interface GuestRequestApi {
+  get(token: string): Promise<GuestRequest>;
+  addPhotos(token: string, files: File[]): Promise<GuestRequest>;
+  cancel(token: string): Promise<GuestRequest>;
+  choosePickup(token: string, method: "reception" | "proxy", proxyName?: string): Promise<PickupCodeIssued>;
+  rates(token: string, wilaya: number): Promise<CourierRates>;
+  chooseCourier(token: string, payload: CourierChoicePayload): Promise<HotelReturn>;
+  pay(token: string, method: "edahabia" | "cib"): Promise<HotelReturn>;
 }
 
 /**
@@ -223,6 +252,21 @@ export interface HotelStaffApi {
   deleteImage(hotelId: string, itemId: string, imageId: string): Promise<FoundItem>;
   dispose(hotelId: string, itemId: string, payload: DisposePayload): Promise<FoundItem>;
   extendRetention(hotelId: string, itemId: string, until: string): Promise<FoundItem>;
+  requests(hotelId: string, query: { status?: RequestStatus; page?: number }): Promise<StaffRequestList>;
+  request(hotelId: string, requestId: string): Promise<StaffRequest>;
+  approve(hotelId: string, requestId: string, itemId: string): Promise<StaffRequest>;
+  wait(hotelId: string, requestId: string): Promise<StaffRequest>;
+  decline(hotelId: string, requestId: string, reason: DeclineReason, note?: string): Promise<StaffRequest>;
+  rematch(hotelId: string, requestId: string): Promise<StaffRequest>;
+  dismiss(hotelId: string, requestId: string, candidateId: string): Promise<StaffRequest>;
+  returns(hotelId: string, status?: string): Promise<StaffReturnSummary[]>;
+  verifyPickup(
+    hotelId: string,
+    returnId: string,
+    payload: { code: string; collected_by_name?: string | null; id_checked: boolean },
+  ): Promise<HotelReturn>;
+  handover(hotelId: string, returnId: string): Promise<HotelReturn>;
+  earnings(hotelId: string): Promise<HotelEarnings>;
 }
 
 export interface Api {
@@ -236,4 +280,5 @@ export interface Api {
   admin: AdminApi;
   hotels: HotelsPublicApi;
   hotelStaff: HotelStaffApi;
+  guestRequest: GuestRequestApi;
 }

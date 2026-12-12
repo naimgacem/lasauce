@@ -372,9 +372,7 @@ class MatchRepository(BaseRepository[Match]):
         result = await self.session.execute(
             select(Match).where(
                 (Match.lost_item_id == item_id) | (Match.found_item_id == item_id),
-                Match.status.notin_(
-                    (*SETTLED_MATCH_STATUSES, MatchStatus.expired.value)
-                ),
+                Match.status.notin_((*SETTLED_MATCH_STATUSES, MatchStatus.expired.value)),
             )
         )
         expired = 0

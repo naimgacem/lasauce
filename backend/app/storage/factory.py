@@ -19,9 +19,7 @@ def get_storage() -> StorageBackend:
     provider = settings.STORAGE_PROVIDER.lower()
 
     if provider == "local":
-        return LocalStorage(
-            root=settings.MEDIA_ROOT, url_prefix=settings.MEDIA_URL_PREFIX
-        )
+        return LocalStorage(root=settings.MEDIA_ROOT, url_prefix=settings.MEDIA_URL_PREFIX)
 
     raise NotImplementedError(
         f"Unknown STORAGE_PROVIDER {provider!r}. "

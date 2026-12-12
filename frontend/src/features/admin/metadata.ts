@@ -13,7 +13,8 @@ type PageKey =
   | "payments"
   | "activity"
   | "hotels"
-  | "hotel";
+  | "hotel"
+  | "hotelReturns";
 
 /**
  * Browser-tab title for a console page: "Users · Admin · sabtou".

@@ -12,7 +12,6 @@ after lost" in English is a visible failure. The frontend translates the codes.
 
 from __future__ import annotations
 
-import datetime as dt
 import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
@@ -169,10 +168,36 @@ _PLACE_TOKEN_RE = re.compile(r"\w+", re.UNICODE)
 #  "rue de la gare" and "rue des oliviers" from reading as two-thirds identical.
 _PLACE_STOPWORDS = frozenset(
     {
-        "the", "at", "in", "on", "of", "near", "by",
-        "le", "la", "les", "de", "du", "des", "au", "aux", "un", "une", "et",
-        "pres", "près", "vers", "chez", "sur", "dans",
-        "في", "من", "الى", "إلى", "عند", "قرب",
+        "the",
+        "at",
+        "in",
+        "on",
+        "of",
+        "near",
+        "by",
+        "le",
+        "la",
+        "les",
+        "de",
+        "du",
+        "des",
+        "au",
+        "aux",
+        "un",
+        "une",
+        "et",
+        "pres",
+        "près",
+        "vers",
+        "chez",
+        "sur",
+        "dans",
+        "في",
+        "من",
+        "الى",
+        "إلى",
+        "عند",
+        "قرب",
     }
 )
 
@@ -266,9 +291,7 @@ def score_pair(
         if lost.category_id == found.category_id:
             corroboration += settings.MATCH_BOOST_CATEGORY
             category = getattr(found, "category", None)
-            reasons.append(
-                Reason("same_category", {"name": category.name} if category else {})
-            )
+            reasons.append(Reason("same_category", {"name": category.name} if category else {}))
         else:
             doubt += settings.MATCH_PENALTY_CATEGORY
 
@@ -296,9 +319,7 @@ def score_pair(
     #  Only claimed as a reason when the two really do name one place; a single
     #  shared word out of six is a coincidence, not a landmark.
     if place >= 0.5:
-        reasons.append(
-            Reason("same_location", {"location": _shorten(found.location_text)})
-        )
+        reasons.append(Reason("same_location", {"location": _shorten(found.location_text)}))
 
     closeness, delta_days = _time_agreement(lost, found)
     if closeness > 0:

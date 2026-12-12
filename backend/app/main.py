@@ -132,6 +132,14 @@ def _register_exception_handlers(app: FastAPI) -> None:
             },
         )
 
+    def _validation_message(exc: RequestValidationError) -> str:
+        """The first readable reason, so a form can show it as is."""
+        for error in exc.errors():
+            msg = str(error.get("msg", ""))
+            if error.get("type") == "value_error" and msg:
+                return msg.removeprefix("Value error, ")
+        return "Request validation failed"
+
     @app.exception_handler(RequestValidationError)
     async def _validation_exception_handler(request: Request, exc: RequestValidationError):
         return JSONResponse(
@@ -139,8 +147,14 @@ def _register_exception_handlers(app: FastAPI) -> None:
             content={
                 "error": {
                     "code": "VALIDATION_ERROR",
-                    "message": "Request validation failed",
-                    "details": {"errors": exc.errors()},
+                    "message": _validation_message(exc),
+                    #  `ctx` can hold the raised exception object (model
+                    #  validators), which JSON cannot carry; its text is in `msg`.
+                    "details": {
+                        "errors": [
+                            {k: v for k, v in e.items() if k != "ctx"} for e in exc.errors()
+                        ]
+                    },
                 }
             },
         )

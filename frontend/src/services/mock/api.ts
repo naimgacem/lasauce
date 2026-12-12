@@ -13,7 +13,7 @@ import type { AppNotification } from "@/types/notification";
 
 import type { Api } from "@/services/contracts";
 import { mockAdminApi } from "./admin";
-import { mockHotelStaffApi, mockHotelsApi } from "./hotels";
+import { mockGuestRequestApi, mockHotelStaffApi, mockHotelsApi } from "./hotels";
 import {
   delay,
   findCategory,
@@ -558,4 +558,5 @@ export const mockApi: Api = {
   admin: mockAdminApi,
   hotels: mockHotelsApi,
   hotelStaff: mockHotelStaffApi,
+  guestRequest: mockGuestRequestApi,
 };

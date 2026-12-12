@@ -159,6 +159,10 @@ class HotelOverviewRead(BaseModel):
     #: Stored items whose retention has already ended.
     items_overdue: int
     members: int
+    #: Guest requests still open or waiting.
+    requests_open: int = 0
+    #: Returns waiting for a pickup, a parcel to pack, or in transit.
+    returns_active: int = 0
 
 
 # --- Register -----------------------------------------------------------------------

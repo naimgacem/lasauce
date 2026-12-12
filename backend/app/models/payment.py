@@ -112,9 +112,7 @@ class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     credits: Mapped[int | None] = mapped_column(Integer, nullable=True)
     #: Whole DZD. Chargily settles in the main unit, so this needs no scaling.
     amount: Mapped[int] = mapped_column(Integer, nullable=False)
-    currency: Mapped[str] = mapped_column(
-        String(3), server_default=text("'dzd'"), nullable=False
-    )
+    currency: Mapped[str] = mapped_column(String(3), server_default=text("'dzd'"), nullable=False)
 
     status: Mapped[str] = mapped_column(
         String(16),
@@ -140,12 +138,8 @@ class Payment(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     #: Why a non-`paid` payment ended that way, in the gateway's words.
     failure_reason: Mapped[str | None] = mapped_column(String(255), nullable=True)
 
-    paid_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
-    refunded_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    paid_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    refunded_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     user: Mapped[User | None] = relationship("User")
 

@@ -46,9 +46,7 @@ def _now() -> dt.datetime:
 class PaymentRepository(BaseRepository[Payment]):
     model = Payment
 
-    async def get_for_user(
-        self, payment_id: uuid.UUID, user_id: uuid.UUID
-    ) -> Payment | None:
+    async def get_for_user(self, payment_id: uuid.UUID, user_id: uuid.UUID) -> Payment | None:
         result = await self.session.execute(
             select(Payment).where(
                 Payment.id == payment_id,
@@ -60,15 +58,11 @@ class PaymentRepository(BaseRepository[Payment]):
 
     async def get_by_provider_ref(self, provider: str, ref: str) -> Payment | None:
         result = await self.session.execute(
-            select(Payment).where(
-                Payment.provider == provider, Payment.provider_ref == ref
-            )
+            select(Payment).where(Payment.provider == provider, Payment.provider_ref == ref)
         )
         return result.scalar_one_or_none()
 
-    async def list_for_user(
-        self, user_id: uuid.UUID, *, limit: int = 20
-    ) -> Sequence[Payment]:
+    async def list_for_user(self, user_id: uuid.UUID, *, limit: int = 20) -> Sequence[Payment]:
         result = await self.session.execute(
             select(Payment)
             .where(Payment.user_id == user_id, Payment.purpose == "credits")
@@ -267,9 +261,7 @@ class CreditRepository(BaseRepository[CreditLedger]):
         await self.session.flush()
         return row
 
-    async def list_for_user(
-        self, user_id: uuid.UUID, *, limit: int = 50
-    ) -> Sequence[CreditLedger]:
+    async def list_for_user(self, user_id: uuid.UUID, *, limit: int = 50) -> Sequence[CreditLedger]:
         result = await self.session.execute(
             select(CreditLedger)
             .where(CreditLedger.user_id == user_id)
@@ -278,9 +270,7 @@ class CreditRepository(BaseRepository[CreditLedger]):
         )
         return result.scalars().all()
 
-    async def spend(
-        self, *, user_id: uuid.UUID, match_id: uuid.UUID, cost: int
-    ) -> None:
+    async def spend(self, *, user_id: uuid.UUID, match_id: uuid.UUID, cost: int) -> None:
         """Write the debit for one unlock. Caller holds the user lock."""
         self.session.add(
             CreditLedger(
@@ -333,9 +323,7 @@ class MatchUnlockRepository(BaseRepository[MatchUnlock]):
         )
         return int(result.scalar_one())
 
-    async def claim(
-        self, *, user_id: uuid.UUID, match_id: uuid.UUID, source: UnlockSource
-    ) -> bool:
+    async def claim(self, *, user_id: uuid.UUID, match_id: uuid.UUID, source: UnlockSource) -> bool:
         """Record the unlock. False when one already existed — do not charge again.
 
         Leans on `uq_match_unlocks_user_match` rather than a preceding SELECT, so
@@ -346,9 +334,7 @@ class MatchUnlockRepository(BaseRepository[MatchUnlock]):
         stmt = (
             insert(MatchUnlock)
             .values(user_id=user_id, match_id=match_id, source=source.value)
-            .on_conflict_do_nothing(
-                index_elements=[MatchUnlock.user_id, MatchUnlock.match_id]
-            )
+            .on_conflict_do_nothing(index_elements=[MatchUnlock.user_id, MatchUnlock.match_id])
             .returning(MatchUnlock.id)
         )
         try:

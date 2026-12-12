@@ -26,9 +26,7 @@ class Category(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     parent: Mapped[Category | None] = relationship(
         "Category", remote_side="Category.id", back_populates="children"
     )
-    children: Mapped[list[Category]] = relationship(
-        "Category", back_populates="parent"
-    )
+    children: Mapped[list[Category]] = relationship("Category", back_populates="parent")
 
     def __repr__(self) -> str:  # pragma: no cover
         return f"<Category id={self.id} slug={self.slug!r}>"

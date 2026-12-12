@@ -158,9 +158,7 @@ class Item(UUIDPrimaryKeyMixin, TimestampMixin, Base):
 
     __table_args__ = (
         CheckConstraint(
-            "processing_status IN ("
-            + ", ".join(repr(v) for v in PROCESSING_STATUS_VALUES)
-            + ")",
+            "processing_status IN (" + ", ".join(repr(v) for v in PROCESSING_STATUS_VALUES) + ")",
             name="processing_status",  # naming convention -> ck_items_processing_status
         ),
         CheckConstraint(

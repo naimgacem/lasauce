@@ -644,7 +644,8 @@
       "payments": "Paiements",
       "activity": "Journal d'activité",
       "hotels": "Hôtels",
-      "hotel": "Hôtel"
+      "hotel": "Hôtel",
+      "hotelReturns": "Retours par coursier"
     },
     "shell": {
       "badge": "Admin",
@@ -664,7 +665,8 @@
       "matches": "Correspondances",
       "payments": "Paiements",
       "activity": "Journal d'activité",
-      "hotels": "Hôtels"
+      "hotels": "Hôtels",
+      "hotelReturns": "Retours coursier"
     },
     "guard": {
       "title": "Réservé aux administrateurs",
@@ -1173,8 +1175,23 @@
       "toasts": {
         "verified": "Hôtel vérifié",
         "suspended": "Hôtel suspendu",
-        "reinstated": "Hôtel rétabli"
-      }
+        "reinstated": "Hôtel rétabli",
+        "payoutRecorded": "Versement enregistré"
+      },
+      "earningsTitle": "Part de l'hôtel",
+      "earned": "Gagné",
+      "paidOut": "Versé",
+      "balance": "À verser",
+      "payoutReference": "Référence du virement",
+      "recordPayout": "Enregistrer un versement de {amount}"
+    },
+    "hotelReturns": {
+      "title": "Retours par coursier",
+      "description": "Les retours payés qui voyagent par coursier, de la réservation à la livraison.",
+      "advance": "Étape suivante",
+      "emptyTitle": "Aucun retour par coursier",
+      "emptyBody": "Les retours apparaissent ici dès qu'un client a payé la livraison.",
+      "simulatedNote": "Le coursier est simulé dans ce prototype : « Étape suivante » joue les mises à jour de suivi du coursier."
     }
   },
   "hotelEnums": {
@@ -1213,6 +1230,72 @@
       "baridimob": "BaridiMob",
       "bank_transfer": "Virement bancaire",
       "cash": "Espèces"
+    },
+    "requestStatus": {
+      "open": "Ouverte",
+      "waiting": "Recherche en cours",
+      "approved": "Retrouvé",
+      "closed": "Rendu",
+      "declined": "Refusée",
+      "expired": "Expirée",
+      "canceled": "Annulée"
+    },
+    "returnStatus": {
+      "awaiting_choice": "Choix du client",
+      "awaiting_pickup": "Retrait attendu",
+      "awaiting_payment": "Paiement attendu",
+      "preparing": "À emballer",
+      "in_transit": "En transit",
+      "completed": "Terminé",
+      "canceled": "Annulé"
+    },
+    "returnMethod": {
+      "reception": "À la réception",
+      "proxy": "Personne désignée",
+      "courier": "Coursier"
+    },
+    "deliveryMode": {
+      "stopdesk": "Point relais (stop desk)",
+      "home": "Livraison à domicile"
+    },
+    "shipmentStatus": {
+      "pending_booking": "Réservation",
+      "booked": "Coursier réservé",
+      "handed_over": "Récupéré à l'hôtel",
+      "in_transit": "En transit",
+      "out_for_delivery": "En cours de livraison",
+      "delivered": "Livré",
+      "failed": "Échec",
+      "canceled": "Annulé"
+    },
+    "declineReason": {
+      "not_found": "L'objet n'est pas dans le registre de l'hôtel",
+      "ownership_unverified": "La propriété n'a pas pu être confirmée",
+      "not_our_hotel": "Le séjour n'a pas eu lieu dans cet hôtel",
+      "duplicate": "Demande en double",
+      "other": "Autre raison"
+    },
+    "event": {
+      "submitted": "Demande envoyée",
+      "photo_added": "Photo ajoutée",
+      "candidate_found": "Correspondance possible trouvée",
+      "marked_waiting": "Pas encore trouvé ; l'hôtel continue de chercher",
+      "approved": "Objet retrouvé et réservé",
+      "declined": "Demande refusée",
+      "canceled": "Demande annulée",
+      "expired": "Demande expirée",
+      "return_chosen": "Mode de retour choisi",
+      "pickup_code_issued": "Code de retrait émis",
+      "payment_started": "Paiement commencé",
+      "payment_received": "Paiement reçu",
+      "shipment_booked": "Coursier réservé",
+      "handed_over": "Remis au coursier",
+      "in_transit": "En transit",
+      "out_for_delivery": "En cours de livraison",
+      "delivered": "Livré",
+      "collected": "Retiré à l'hôtel",
+      "return_canceled": "Retour annulé",
+      "refunded": "Remboursé"
     }
   },
   "hotels": {
@@ -1284,6 +1367,126 @@
       "body": "Décrivez l'objet et votre séjour. Le personnel vérifie son registre et vous répond.",
       "kept": "Objets conservés {days, plural, one {# jour} other {# jours}}.",
       "qrLabel": "Code QR pour signaler un objet perdu à {name}"
+    },
+    "form": {
+      "title": "Signaler un objet perdu",
+      "lead": "Décrivez votre séjour et l'objet. Le personnel le compare avec son registre des objets trouvés et vous répond sur une page privée. Aucun compte n'est nécessaire.",
+      "urgent": "Urgent ? Appelez la réception :",
+      "stayTitle": "Votre séjour",
+      "whereTitle": "Où et quand",
+      "itemTitle": "L'objet",
+      "proofTitle": "Preuve qu'il est à vous",
+      "contactTitle": "Comment vous joindre",
+      "field": {
+        "check_in": "Arrivée",
+        "check_out": "Départ",
+        "booking_name": "Nom sur la réservation",
+        "booking_reference": "Référence de réservation",
+        "area": "Où pensez-vous l'avoir perdu",
+        "room_number": "Numéro de chambre",
+        "noticed_on": "Constaté le",
+        "area_detail": "Endroit précis",
+        "title": "Qu'avez-vous perdu ?",
+        "description": "Description",
+        "category_id": "Catégorie",
+        "color": "Couleur",
+        "brand": "Marque",
+        "secret_detail": "Un détail que seul le propriétaire connaît",
+        "guest_email": "E-mail",
+        "guest_phone": "Téléphone"
+      },
+      "optional": "facultatif",
+      "required": "Obligatoire",
+      "bookingNameHint": "Tel qu'écrit sur la réservation, pour que l'hôtel retrouve votre séjour.",
+      "areaDetailHint": "ex. tiroir de la table de nuit, transat près de la piscine",
+      "descriptionPlaceholder": "Couleur, taille, étui, autocollants, ce qu'il contenait…",
+      "descriptionError": "Décrivez l'objet en quelques mots.",
+      "noCategory": "Je ne sais pas",
+      "photos": "Photos de l'objet ou de sa boîte",
+      "photosHint": "Jusqu'à 3 photos. Seul le personnel de l'hôtel les voit.",
+      "secretPlaceholder": "ex. une rayure au dos, la photo de l'écran de verrouillage, un nom gravé",
+      "secretHint": "Jamais montré à personne d'autre que le personnel de l'hôtel. Il l'aide à s'assurer que l'objet est bien à vous.",
+      "secretError": "Donnez un détail que seul le propriétaire connaît.",
+      "emailError": "Indiquez une adresse e-mail valide.",
+      "phoneError": "Indiquez un numéro de téléphone valide.",
+      "checkInFuture": "Le séjour ne peut pas commencer dans le futur.",
+      "checkOutBefore": "Le départ ne peut pas précéder l'arrivée.",
+      "tooLong": "Un séjour dure au plus {max} nuits.",
+      "roomRequired": "Indiquez le numéro de chambre.",
+      "privacy": "Vos coordonnées ne sont transmises qu'à cet hôtel, pour répondre à votre demande.",
+      "submit": "Envoyer ma demande",
+      "sentTitle": "Demande envoyée",
+      "sentBody": "{hotel} va vérifier son registre. Vous trouverez la réponse sur votre page privée.",
+      "reference": "Référence :",
+      "linkTitle": "Votre lien privé",
+      "linkHint": "Gardez-le : toute personne qui a ce lien peut voir votre demande. Il est aussi enregistré sur cet appareil.",
+      "copy": "Copier le lien",
+      "copied": "Lien copié",
+      "open": "Ouvrir ma demande"
+    },
+    "guest": {
+      "pageTitle": "Ma demande",
+      "reference": "Référence",
+      "stay": "séjour du {from} au {to}",
+      "room": "chambre {room}",
+      "openTitle": "L'hôtel vérifie son registre",
+      "openBody": "Le personnel compare votre description avec les objets trouvés. Cette page se met à jour toute seule.",
+      "waitingTitle": "Pas encore trouvé",
+      "waitingBody": "Rien ne correspond pour l'instant, mais l'hôtel garde votre demande ouverte et vérifie chaque nouvel objet.",
+      "declinedTitle": "L'hôtel a refusé votre demande",
+      "foundTitle": "Bonne nouvelle : l'hôtel a votre objet",
+      "foundBody": "Il vous est réservé. Choisissez comment le récupérer.",
+      "chooseTitle": "Comment voulez-vous le récupérer ?",
+      "changeMethod": "Changer de mode de retour",
+      "method": {
+        "reception": "À la réception",
+        "proxy": "Une personne de confiance",
+        "courier": "Par coursier"
+      },
+      "methodHint": {
+        "reception": "Gratuit. Présentez votre code au comptoir.",
+        "proxy": "Gratuit. Elle présente votre code et sa pièce d'identité.",
+        "courier": "Livré chez vous, payé en ligne."
+      },
+      "proxyName": "Son nom complet",
+      "getCode": "Obtenir mon code de retrait",
+      "codeTitle": "Votre code de retrait",
+      "codeHint": "Affiché une seule fois. Notez-le : la réception vous le demandera.",
+      "codeLost": "Code perdu ? Demandez-en un nouveau ; l'ancien ne fonctionnera plus.",
+      "newCode": "Nouveau code",
+      "pickupReception": "Récupérez votre objet à la réception avec votre code.",
+      "pickupProxy": "{name} peut récupérer l'objet avec votre code et sa pièce d'identité.",
+      "wilaya": "Wilaya",
+      "wilayaPlaceholder": "Choisissez votre wilaya",
+      "commune": "Commune",
+      "address": "Adresse",
+      "recipient": "Destinataire",
+      "recipientPhone": "Téléphone du destinataire",
+      "feeNote": "Prix = tarif du coursier + 500 DA de frais de service Sabtou. Payé en ligne à l'avance.",
+      "confirmCourier": "Voir le prix",
+      "payIntro": "Payez en ligne pour réserver le coursier. L'hôtel emballe ensuite votre objet.",
+      "courierPrice": "Coursier",
+      "serviceFee": "Service Sabtou",
+      "total": "Total",
+      "payEdahabia": "Payer avec Edahabia",
+      "payCib": "Payer avec CIB",
+      "payDemo": "Prototype : le paiement est simulé ; aucun argent ne circule.",
+      "preparing": "Payé. L'hôtel emballe votre objet pour le coursier.",
+      "inTransit": "Votre objet est en route.",
+      "tracking": "Numéro de suivi",
+      "delivered": "Livré. Bonne journée !",
+      "collected": "Récupéré. Bonne journée !",
+      "timeline": "Historique",
+      "addPhoto": "Ajouter",
+      "hotelPhone": "Réception de l'hôtel :",
+      "cancel": "Annuler ma demande",
+      "cancelTitle": "Annuler cette demande ?",
+      "cancelBody": "L'hôtel arrête de chercher. Vous pourrez envoyer une nouvelle demande plus tard.",
+      "forget": "Oublier cet appareil",
+      "noLinkTitle": "Ouvrez votre lien privé",
+      "noLinkBody": "Votre demande s'ouvre avec le lien reçu après l'envoi.",
+      "badLinkTitle": "Ce lien ne fonctionne pas",
+      "badLinkBody": "Vérifiez que vous avez copié le lien en entier, ou contactez l'hôtel."
     }
   },
   "hotelStaff": {
@@ -1299,7 +1502,11 @@
       "newItem": "Enregistrer un objet",
       "item": "Objet",
       "team": "Équipe",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "requests": "Demandes",
+      "request": "Demande",
+      "returns": "Retours",
+      "earnings": "Revenus"
     },
     "guard": {
       "notMemberTitle": "Cet hôtel n'est pas dans votre liste",
@@ -1318,7 +1525,10 @@
         "overview": "Vue d'ensemble",
         "register": "Registre",
         "team": "Équipe",
-        "settings": "Paramètres"
+        "settings": "Paramètres",
+        "requests": "Demandes",
+        "returns": "Retours",
+        "earnings": "Revenus"
       }
     },
     "home": {
@@ -1375,7 +1585,11 @@
       "dueTitle": "{count, plural, one {# objet arrive} other {# objets arrivent}} à échéance d'ici une semaine",
       "overdueBody": "{count, plural, one {# objet a dépassé son délai et peut être sorti du registre.} other {# objets ont dépassé leur délai et peuvent être sortis du registre.}}",
       "dueBody": "Prolongez le délai si un client a demandé plus de temps.",
-      "reviewDue": "Examiner"
+      "reviewDue": "Examiner",
+      "requestsOpen": "Demandes ouvertes",
+      "requestsOpenHint": "Clients en attente d'une réponse",
+      "returnsActive": "Retours en cours",
+      "returnsActiveHint": "Retraits, colis à emballer, livraisons"
     },
     "register": {
       "title": "Registre",
@@ -1565,7 +1779,115 @@
       "memberRemoved": "Équipe mise à jour",
       "itemSaved": "Objet enregistré",
       "itemDisposed": "Objet sorti du registre",
-      "retentionExtended": "Délai prolongé"
+      "retentionExtended": "Délai prolongé",
+      "requestApproved": "Demande acceptée ; l'objet est réservé",
+      "requestWaiting": "Le client sait que vous continuez de chercher",
+      "requestDeclined": "Demande refusée",
+      "rematchStarted": "Nouvelle comparaison…",
+      "candidateDismissed": "Suggestion retirée",
+      "pickupDone": "Objet remis",
+      "handedOver": "Colis remis au coursier"
+    },
+    "requests": {
+      "title": "Demandes",
+      "description": "Des clients cherchent ce qu'ils ont oublié. L'IA classe les objets de votre registre pour chaque demande.",
+      "all": "Toutes",
+      "stay": "{from} → {to}",
+      "room": "chambre {room}",
+      "emptyTitle": "Aucune demande ici",
+      "emptyBody": "Les demandes arrivent depuis votre page et votre affiche QR."
+    },
+    "request": {
+      "back": "Demandes",
+      "received": "reçue le {date}",
+      "wait": "Pas encore trouvé",
+      "decline": "Refuser",
+      "approve": "C'est celui-ci",
+      "dismiss": "Pas celui-ci",
+      "guestTitle": "La demande du client",
+      "bookingName": "Nom sur la réservation",
+      "bookingReference": "Référence de réservation",
+      "stayLabel": "Séjour",
+      "roomLabel": "Chambre",
+      "areaLabel": "Où",
+      "noticedOn": "Constaté le",
+      "itemLabel": "Description",
+      "secret": "Détail connu du seul propriétaire",
+      "timeline": "Historique",
+      "candidatesTitle": "Correspondances possibles dans votre registre",
+      "candidatesHint": "Classées par l'IA selon la description, les photos, les dates du séjour et la chambre. Vérifiez la réservation et le détail secret avant d'accepter.",
+      "rematch": "Comparer à nouveau",
+      "matching": "L'IA compare cette demande avec votre registre…",
+      "noCandidatesTitle": "Aucun objet probable pour l'instant",
+      "noCandidatesBody": "Les objets enregistrés plus tard sont comparés automatiquement à cette demande.",
+      "approveTitle": "Accepter avec {reference} ?",
+      "approveBody": "L'objet est réservé à ce client, qui choisit ensuite comment le récupérer.",
+      "ownershipChecked": "J'ai vérifié la réservation et le détail secret du client.",
+      "declineTitle": "Refuser cette demande ?",
+      "declineBody": "Le client voit la raison choisie. La note reste interne à l'hôtel.",
+      "notePlaceholder": "Note interne (facultatif)",
+      "cancel": "Annuler",
+      "notFoundTitle": "Demande introuvable",
+      "notFoundBody": "Elle appartient peut-être à un autre hôtel, ou le lien est erroné."
+    },
+    "returns": {
+      "title": "Retours",
+      "description": "Les objets qui repartent vers leur propriétaire : retraits à vérifier et colis à remettre au coursier.",
+      "tab": {
+        "active": "À faire",
+        "completed": "Terminés",
+        "all": "Tous"
+      },
+      "emptyTitle": "Rien à faire",
+      "emptyBody": "Les demandes acceptées apparaissent ici dès que le client choisit comment récupérer l'objet.",
+      "panelTitle": "Retour",
+      "item": "Objet",
+      "awaitingChoice": "En attente du choix du client : réception, personne désignée ou coursier.",
+      "awaitingPayment": "Le client a choisi le coursier et n'a pas encore payé.",
+      "verifyTitle": "Vérifier le code de retrait",
+      "verifyBody": "Demandez le code à 6 chiffres affiché au client.",
+      "verifyProxy": "{name} vient pour le client : vérifiez sa pièce d'identité et le code à 6 chiffres.",
+      "code": "Code de retrait",
+      "collectedBy": "Récupéré par",
+      "idChecked": "J'ai vérifié la pièce d'identité.",
+      "handOver": "Remettre",
+      "packTitle": "Colis à préparer",
+      "packStep1": "Sortez l'objet {item} du rangement et emballez-le.",
+      "packStep2": "Écrivez {code} sur le colis.",
+      "packStep3": "Remettez-le au coursier à la réception.",
+      "handedOver": "Remis au coursier",
+      "tracking": "Suivi",
+      "cancel": "Annuler"
+    },
+    "reasons": {
+      "photo_similar": "photo semblable",
+      "text_similar": "description semblable",
+      "during_stay": "trouvé pendant le séjour",
+      "after_stay": "trouvé juste après le séjour",
+      "before_stay": "trouvé avant le séjour",
+      "same_room": "même chambre",
+      "other_room": "autre chambre",
+      "same_area": "même endroit",
+      "same_category": "même catégorie",
+      "other_category": "autre catégorie",
+      "same_color": "même couleur",
+      "same_brand": "même marque"
+    },
+    "earnings": {
+      "title": "Revenus",
+      "description": "La part de l'hôtel sur chaque retour par coursier : 150 DA par colis livré.",
+      "earned": "Gagné",
+      "earnedHint": "{count, plural, one {# retour par coursier} other {# retours par coursier}}",
+      "paidOut": "Versé",
+      "balance": "À recevoir",
+      "balanceHint": "Versé par Sabtou sur le compte de l'hôtel",
+      "payoutTo": "Versements sur : {method} {account}",
+      "recent": "Parts récentes",
+      "payouts": "Versements",
+      "none": "Aucun retour par coursier livré pour l'instant.",
+      "noPayouts": "Aucun versement pour l'instant.",
+      "ownerOnlyTitle": "Réservé au propriétaire",
+      "ownerOnlyBody": "Seul le propriétaire de l'hôtel voit ses revenus."
     }
   }
 }

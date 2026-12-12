@@ -87,7 +87,13 @@ export function OverviewView() {
       {isError ? (
         <ErrorState onRetry={() => refetch()} />
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <Link href={ROUTES.staffRequests(hotelId)} className="rounded-xl transition-shadow hover:shadow-md">
+            <Figure label={t("requestsOpen")} value={n(data?.requests_open)} hint={t("requestsOpenHint")} />
+          </Link>
+          <Link href={ROUTES.staffReturns(hotelId)} className="rounded-xl transition-shadow hover:shadow-md">
+            <Figure label={t("returnsActive")} value={n(data?.returns_active)} hint={t("returnsActiveHint")} />
+          </Link>
           <Figure label={t("stored")} value={n(data?.items_stored)} hint={t("storedHint")} />
           <Figure label={t("reserved")} value={n(data?.items_reserved)} hint={t("reservedHint")} />
           <Figure label={t("returned")} value={n(data?.items_returned)} />

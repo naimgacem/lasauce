@@ -5,7 +5,10 @@ import {
   ArrowLeft,
   ClipboardList,
   ExternalLink,
+  Inbox,
   LayoutGrid,
+  PackageCheck,
+  Wallet,
   Menu,
   QrCode,
   Settings,
@@ -25,7 +28,7 @@ import { ROUTES } from "@/lib/routes";
 import { cn } from "@/lib/utils";
 import { useHotelContext } from "./hotel-context";
 
-type NavKey = "overview" | "register" | "team" | "settings";
+type NavKey = "overview" | "requests" | "register" | "returns" | "earnings" | "team" | "settings";
 
 function Brand() {
   const t = useTranslations("hotelStaff.shell");
@@ -44,10 +47,15 @@ function HotelNav({ onNavigate }: { onNavigate?: () => void }) {
   const t = useTranslations("hotelStaff.shell");
   const pathname = usePathname();
   const locale = useLocale();
-  const { hotelId, membership } = useHotelContext();
+  const { hotelId, membership, isOwner } = useHotelContext();
   const entries: { key: NavKey; href: string; icon: LucideIcon }[] = [
     { key: "overview", href: ROUTES.staff(hotelId), icon: LayoutGrid },
+    { key: "requests", href: ROUTES.staffRequests(hotelId), icon: Inbox },
     { key: "register", href: ROUTES.staffRegister(hotelId), icon: ClipboardList },
+    { key: "returns", href: ROUTES.staffReturns(hotelId), icon: PackageCheck },
+    ...(isOwner
+      ? [{ key: "earnings" as const, href: ROUTES.staffEarnings(hotelId), icon: Wallet }]
+      : []),
     { key: "team", href: ROUTES.staffTeam(hotelId), icon: Users },
     { key: "settings", href: ROUTES.staffSettings(hotelId), icon: Settings },
   ];

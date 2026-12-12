@@ -279,7 +279,6 @@ class Settings(BaseSettings):
         """True when pointed at the live gateway rather than the test sandbox."""
         return "/test/" not in self.CHARGILY_API_BASE
 
-
     @model_validator(mode="after")
     def _require_real_secret_outside_development(self) -> Settings:
         """Refuse to boot a reachable deployment with a guessable signing key.

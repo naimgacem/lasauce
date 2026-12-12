@@ -10,6 +10,7 @@ import { authClient } from "./auth.client";
 import { billingClient } from "./billing.client";
 import { categoriesClient } from "./categories.client";
 import { claimsClient } from "./claims.client";
+import { guestRequestClient } from "./guest-request.client";
 import { hotelStaffClient } from "./hotel-staff.client";
 import { hotelsClient } from "./hotels.client";
 import type { Api } from "./contracts";
@@ -29,6 +30,7 @@ const realApi: Api = {
   admin: adminClient,
   hotels: hotelsClient,
   hotelStaff: hotelStaffClient,
+  guestRequest: guestRequestClient,
 };
 
 export const api: Api = env.useMocks ? mockApi : realApi;

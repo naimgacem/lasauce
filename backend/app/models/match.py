@@ -102,9 +102,7 @@ class Match(UUIDPrimaryKeyMixin, TimestampMixin, Base):
         JSONB, default=list, server_default=text("'[]'::jsonb"), nullable=False
     )
 
-    resolved_at: Mapped[dt.datetime | None] = mapped_column(
-        DateTime(timezone=True), nullable=True
-    )
+    resolved_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
     lost_item: Mapped[Item] = relationship("Item", foreign_keys=[lost_item_id])
     found_item: Mapped[Item] = relationship("Item", foreign_keys=[found_item_id])

@@ -12,6 +12,7 @@ from app.api.v1.endpoints import (
     categories,
     claims,
     hotel_media,
+    hotel_requests,
     hotel_staff,
     hotels_public,
     images,
@@ -32,9 +33,7 @@ api_router.include_router(claims.item_claims_router, prefix="/items", tags=["cla
 api_router.include_router(claims.claims_router, prefix="/claims", tags=["claims"])
 api_router.include_router(matches.item_matches_router, prefix="/items", tags=["matches"])
 api_router.include_router(matches.matches_router, prefix="/matches", tags=["matches"])
-api_router.include_router(
-    notifications.router, prefix="/notifications", tags=["notifications"]
-)
+api_router.include_router(notifications.router, prefix="/notifications", tags=["notifications"])
 api_router.include_router(admin.router, prefix="/admin", tags=["admin"])
 
 # --- Sabtou Hotels ---
@@ -42,3 +41,7 @@ api_router.include_router(hotels_public.router, prefix="/hotels", tags=["hotels"
 api_router.include_router(hotel_staff.router, prefix="/staff/hotels", tags=["hotels"])
 api_router.include_router(hotel_media.router, tags=["hotels"])
 api_router.include_router(admin_hotels.router, prefix="/admin", tags=["admin"])
+api_router.include_router(hotel_requests.public_router, prefix="/hotels", tags=["hotels"])
+api_router.include_router(hotel_requests.guest_router, prefix="/guest", tags=["hotels"])
+api_router.include_router(hotel_requests.staff_router, prefix="/staff/hotels", tags=["hotels"])
+api_router.include_router(hotel_requests.admin_router, prefix="/admin", tags=["admin"])

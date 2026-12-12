@@ -209,9 +209,7 @@ class MatchService:
     # --- Entitlement -------------------------------------------------------
 
     @staticmethod
-    def _is_locked(
-        match: Match, unlocked: set[uuid.UUID], entitlements: EntitlementsRead
-    ) -> bool:
+    def _is_locked(match: Match, unlocked: set[uuid.UUID], entitlements: EntitlementsRead) -> bool:
         """Is this suggestion behind the paywall for this viewer?
 
         `paywall_enabled` already accounts for the global flag and for admins,
@@ -297,9 +295,7 @@ class MatchService:
         raise PermissionDeniedError("You do not have access to this match")
 
     @staticmethod
-    def _to_read(
-        match: Match, *, viewer_item_id: uuid.UUID, locked: bool
-    ) -> MatchRead:
+    def _to_read(match: Match, *, viewer_item_id: uuid.UUID, locked: bool) -> MatchRead:
         """Render from the viewer's perspective: the candidate is the other item.
 
         When `locked`, the identifying fields are **omitted from the response**
@@ -309,9 +305,7 @@ class MatchService:
         one place: a privacy rule scattered across endpoints is a rule that gets
         forgotten in the next endpoint.
         """
-        candidate = (
-            match.found_item if viewer_item_id == match.lost_item_id else match.lost_item
-        )
+        candidate = match.found_item if viewer_item_id == match.lost_item_id else match.lost_item
         images = sorted(candidate.images, key=lambda i: i.created_at)
         reasons = [MatchReason(**r) for r in (match.explanation or [])]
 

@@ -55,7 +55,9 @@ class MatchingService:
         #  Second, independent route into the candidate set: items whose photos
         #  resemble ours but whose wording never surfaced them. This is what
         #  rescues a good photograph attached to a two-word description.
-        own_vectors = [img.image_embedding for img in item.images if img.image_embedding is not None]
+        own_vectors = [
+            img.image_embedding for img in item.images if img.image_embedding is not None
+        ]
         image_only_ids = await self.matches.retrieve_image_candidates(
             item=item, embeddings=own_vectors
         )
@@ -177,9 +179,7 @@ class MatchingService:
         await self.session.execute(text(f"SET LOCAL hnsw.ef_search = {ef_search}"))
         try:
             async with self.session.begin_nested():
-                await self.session.execute(
-                    text("SET LOCAL hnsw.iterative_scan = relaxed_order")
-                )
+                await self.session.execute(text("SET LOCAL hnsw.iterative_scan = relaxed_order"))
         except DBAPIError:
             #  pgvector < 0.8 has no iterative scans. The wider ef_search still
             #  helps, and a stale image must not stop matching altogether.

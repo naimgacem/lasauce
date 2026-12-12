@@ -81,6 +81,8 @@ export const adminKeys = {
   actions: (query: AdminActionQuery) => [...adminKeys.all, "actions", query] as const,
   hotels: (query: AdminHotelQuery) => [...adminKeys.all, "hotels", query] as const,
   hotel: (id: string) => [...adminKeys.all, "hotel", id] as const,
+  hotelReturns: (status?: string) => [...adminKeys.all, "hotel-returns", status ?? "all"] as const,
+  hotelEarnings: (id: string) => [...adminKeys.all, "hotel-earnings", id] as const,
 };
 
 /** Sabtou Hotels — the public directory. */
@@ -105,4 +107,16 @@ export const hotelStaffKeys = {
     [...hotelStaffKeys.hotel(hotelId), "items", query] as const,
   item: (hotelId: string, itemId: string) =>
     [...hotelStaffKeys.hotel(hotelId), "item", itemId] as const,
+  requests: (hotelId: string, query: object) =>
+    [...hotelStaffKeys.hotel(hotelId), "requests", query] as const,
+  request: (hotelId: string, requestId: string) =>
+    [...hotelStaffKeys.hotel(hotelId), "request", requestId] as const,
+  returns: (hotelId: string, status?: string) =>
+    [...hotelStaffKeys.hotel(hotelId), "returns", status ?? "all"] as const,
+  earnings: (hotelId: string) => [...hotelStaffKeys.hotel(hotelId), "earnings"] as const,
+};
+
+/** A hotel guest's own request, keyed by a short hash of the token (never the token). */
+export const guestKeys = {
+  request: (tokenKey: string) => ["guest-request", tokenKey] as const,
 };

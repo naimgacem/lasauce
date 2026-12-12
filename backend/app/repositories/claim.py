@@ -51,9 +51,7 @@ class ClaimRepository(BaseRepository[Claim]):
         )
         return result.unique().scalars().all()
 
-    async def get_open_for(
-        self, item_id: uuid.UUID, claimant_id: uuid.UUID
-    ) -> Claim | None:
+    async def get_open_for(self, item_id: uuid.UUID, claimant_id: uuid.UUID) -> Claim | None:
         result = await self.session.execute(
             select(Claim).where(
                 Claim.item_id == item_id,
@@ -146,15 +144,11 @@ class ClaimRepository(BaseRepository[Claim]):
 
     async def list_pending_for_item(self, item_id: uuid.UUID) -> Sequence[Claim]:
         result = await self.session.execute(
-            select(Claim).where(
-                Claim.item_id == item_id, Claim.status == ClaimStatus.pending.value
-            )
+            select(Claim).where(Claim.item_id == item_id, Claim.status == ClaimStatus.pending.value)
         )
         return result.scalars().all()
 
-    async def count_pending_by_item(
-        self, item_ids: Sequence[uuid.UUID]
-    ) -> dict[uuid.UUID, int]:
+    async def count_pending_by_item(self, item_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, int]:
         if not item_ids:
             return {}
         result = await self.session.execute(

@@ -32,6 +32,7 @@ TOKEN_TYPE_VERIFY = "verify"
 
 # --- Passwords -------------------------------------------------------------
 
+
 def hash_password(password: str) -> str:
     return _password_hasher.hash(password)
 
@@ -48,6 +49,7 @@ def password_needs_rehash(password_hash: str) -> bool:
 
 
 # --- JWTs ------------------------------------------------------------------
+
 
 def create_token(
     subject: str | Any,
@@ -93,6 +95,7 @@ def decode_token(token: str) -> dict[str, Any]:
 
 
 # --- Opaque refresh tokens -------------------------------------------------
+
 
 def generate_refresh_token() -> str:
     """Return a cryptographically-random, URL-safe opaque token."""

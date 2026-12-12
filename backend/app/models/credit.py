@@ -149,10 +149,7 @@ class CreditLedger(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )
 
     def __repr__(self) -> str:  # pragma: no cover
-        return (
-            f"<CreditLedger user={self.user_id} delta={self.delta:+d} "
-            f"reason={self.reason}>"
-        )
+        return f"<CreditLedger user={self.user_id} delta={self.delta:+d} " f"reason={self.reason}>"
 
 
 class MatchUnlock(UUIDPrimaryKeyMixin, TimestampMixin, Base):

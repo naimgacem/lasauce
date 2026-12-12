@@ -108,9 +108,7 @@ class ClaimService:
     # --- Reads -------------------------------------------------------------
 
     @staticmethod
-    def _to_read(
-        claim: Claim, viewer: User, evidence: ClaimEvidence | None = None
-    ) -> ClaimRead:
+    def _to_read(claim: Claim, viewer: User, evidence: ClaimEvidence | None = None) -> ClaimRead:
         """Serialise a claim for `viewer`, attaching what they have earned.
 
         THE privacy rule of the product. Contact details are released when the
@@ -142,9 +140,7 @@ class ClaimService:
         elif viewer.id == _finder_id(claim):
             viewer_role = "finder"
 
-        reward_hidden = (
-            item.type == ItemType.found and viewer_role == "finder" and not approved
-        )
+        reward_hidden = item.type == ItemType.found and viewer_role == "finder" and not approved
 
         return ClaimRead(
             id=claim.id,
@@ -152,9 +148,7 @@ class ClaimService:
             status=ClaimStatus(claim.status),
             message=claim.message,
             answers=claim.answers,
-            claimant=ClaimClaimant(
-                id=claim.claimant.id, full_name=claim.claimant.full_name
-            ),
+            claimant=ClaimClaimant(id=claim.claimant.id, full_name=claim.claimant.full_name),
             created_at=claim.created_at,
             resolved_at=claim.resolved_at,
             contact=contact,
@@ -275,9 +269,7 @@ class ClaimService:
 
     # --- Commands ----------------------------------------------------------
 
-    async def submit(
-        self, user: User, item_id: uuid.UUID, data: ClaimCreate
-    ) -> ClaimRead:
+    async def submit(self, user: User, item_id: uuid.UUID, data: ClaimCreate) -> ClaimRead:
         item = await self._get_item(item_id)
 
         if item.user_id == user.id:
@@ -473,9 +465,7 @@ class ClaimService:
         logger.info("claim_returned", extra={"claim_id": str(claim.id)})
         return await self.get_claim(user, claim.id)
 
-    async def settle_reward(
-        self, user: User, claim_id: uuid.UUID, *, received: bool
-    ) -> ClaimRead:
+    async def settle_reward(self, user: User, claim_id: uuid.UUID, *, received: bool) -> ClaimRead:
         """The finder's word on the reward: received, or not paid.
 
         `paid` is final. `unpaid` can still turn into `paid` if the owner makes
@@ -491,9 +481,7 @@ class ClaimService:
         if claim.reward_status == RewardStatus.paid.value:
             raise ConflictError("The reward is already confirmed as received")
 
-        claim.reward_status = (
-            RewardStatus.paid.value if received else RewardStatus.unpaid.value
-        )
+        claim.reward_status = RewardStatus.paid.value if received else RewardStatus.unpaid.value
         claim.reward_settled_at = _now()
 
         if not received:
@@ -502,7 +490,7 @@ class ClaimService:
                 type_=NotificationType.system,
                 title="Reward reported unpaid",
                 body=(
-                    f'The finder says the {claim.reward_dzd} DZD reward for '
+                    f"The finder says the {claim.reward_dzd} DZD reward for "
                     f'"{claim.item.title}" was not paid. Settle it with them and '
                     "ask them to confirm, or it stays on your record."
                 ),

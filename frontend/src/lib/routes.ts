@@ -64,6 +64,13 @@ export const ROUTES = {
   staffItem: (hotelId: string, itemId: string) => `/hotel/${hotelId}/register/${itemId}`,
   staffTeam: (hotelId: string) => `/hotel/${hotelId}/team`,
   staffSettings: (hotelId: string) => `/hotel/${hotelId}/settings`,
+  staffRequests: (hotelId: string) => `/hotel/${hotelId}/requests`,
+  staffRequest: (hotelId: string, requestId: string) => `/hotel/${hotelId}/requests/${requestId}`,
+  staffReturns: (hotelId: string) => `/hotel/${hotelId}/returns`,
+  staffEarnings: (hotelId: string) => `/hotel/${hotelId}/earnings`,
+  // Sabtou Hotels — a guest's private page (the token travels in the #fragment)
+  guestRequest: "/request",
+  adminHotelReturns: "/admin/hotel-returns",
 } as const;
 
 /** Where to send an authenticated user by default. */

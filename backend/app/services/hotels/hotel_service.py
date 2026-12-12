@@ -6,6 +6,7 @@ import dataclasses
 import datetime as dt
 import uuid
 
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.exceptions import (
@@ -235,6 +236,34 @@ class HotelService:
             items_due_soon=due_soon,
             items_overdue=overdue,
             members=len(members),
+            requests_open=await self._count_open_requests(hotel_id),
+            returns_active=await self._count_active_returns(hotel_id),
+        )
+
+    async def _count_open_requests(self, hotel_id: uuid.UUID) -> int:
+        from app.models.hotel_request import HotelRequest
+
+        return int(
+            await self.session.scalar(
+                select(func.count()).where(
+                    HotelRequest.hotel_id == hotel_id,
+                    HotelRequest.status.in_(("open", "waiting")),
+                )
+            )
+            or 0
+        )
+
+    async def _count_active_returns(self, hotel_id: uuid.UUID) -> int:
+        from app.models.hotel_return import HotelReturn
+
+        return int(
+            await self.session.scalar(
+                select(func.count()).where(
+                    HotelReturn.hotel_id == hotel_id,
+                    HotelReturn.status.in_(("awaiting_pickup", "preparing", "in_transit")),
+                )
+            )
+            or 0
         )
 
     # --- Team ---------------------------------------------------------------------

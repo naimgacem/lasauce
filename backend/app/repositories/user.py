@@ -41,10 +41,7 @@ class UserRepository(BaseRepository[User]):
         token's lifetime without a write on every request.
         """
         item_count = (
-            select(func.count())
-            .where(Item.user_id == User.id)
-            .correlate(User)
-            .scalar_subquery()
+            select(func.count()).where(Item.user_id == User.id).correlate(User).scalar_subquery()
         )
         last_active = (
             select(func.max(RefreshToken.created_at))
@@ -91,9 +88,7 @@ class UserRepository(BaseRepository[User]):
         if verified is not None:
             conditions.append(User.is_verified.is_(verified))
 
-        total = await self.session.scalar(
-            select(func.count()).select_from(User).where(*conditions)
-        )
+        total = await self.session.scalar(select(func.count()).select_from(User).where(*conditions))
         result = await self.session.execute(
             self._with_activity()
             .where(*conditions)
@@ -102,7 +97,6 @@ class UserRepository(BaseRepository[User]):
             .offset(offset)
         )
         rows = [
-            UserWithActivity(row[0], int(row.item_count), row.last_active)
-            for row in result.all()
+            UserWithActivity(row[0], int(row.item_count), row.last_active) for row in result.all()
         ]
         return rows, int(total or 0)

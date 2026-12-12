@@ -1,3 +1,4 @@
+import type { HotelEarnings, HotelReturn, StaffReturnSummary } from "@/types/hotel";
 import { request } from "@/services/http/client";
 import type { AdminApi } from "@/services/contracts";
 import type { Paginated } from "@/types/api";
@@ -61,5 +62,15 @@ export const adminClient: AdminApi = {
     request<AdminHotelDetail>(`/admin/hotels/${id}/reinstate`, {
       method: "POST",
       body: { reason },
+    }),
+  hotelReturns: (status) =>
+    request<StaffReturnSummary[]>("/admin/hotel-returns", { params: { status } }),
+  advanceReturn: (returnId) =>
+    request<HotelReturn>(`/admin/hotel-returns/${returnId}/advance`, { method: "POST" }),
+  hotelEarnings: (hotelId) => request<HotelEarnings>(`/admin/hotels/${hotelId}/earnings`),
+  recordPayout: (hotelId, method, reference) =>
+    request<HotelEarnings>(`/admin/hotels/${hotelId}/payouts`, {
+      method: "POST",
+      body: { method, reference },
     }),
 };

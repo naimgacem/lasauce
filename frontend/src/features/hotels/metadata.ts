@@ -11,7 +11,11 @@ type StaffPage =
   | "newItem"
   | "item"
   | "team"
-  | "settings";
+  | "settings"
+  | "requests"
+  | "request"
+  | "returns"
+  | "earnings";
 
 /**
  * Browser-tab title for a staff page: "Register · Sabtou Hotels · sabtou".

@@ -24,9 +24,9 @@ from sqlalchemy.orm import joinedload
 
 from app.core.logging import configure_logging, get_logger
 from app.db.session import AsyncSessionLocal, dispose_engine
+from app.ml.text import build_document, encode
 from app.models.item import Item, ItemStatus, ProcessingStatus
 from app.models.item_image import ItemImage
-from app.ml.text import build_document, encode
 from app.services.matching_service import MatchingService
 
 logger = get_logger(__name__)
@@ -106,9 +106,7 @@ async def _embed_images(*, force: bool) -> int:
             vectors = encode_images(blobs)
             for image, vector in zip(usable, vectors, strict=True):
                 await session.execute(
-                    update(ItemImage)
-                    .where(ItemImage.id == image.id)
-                    .values(image_embedding=vector)
+                    update(ItemImage).where(ItemImage.id == image.id).values(image_embedding=vector)
                 )
             await session.commit()
             done += len(usable)
@@ -202,9 +200,7 @@ async def _match_all(items: list[Item]) -> None:
 async def _load_open_items() -> list[Item]:
     async with AsyncSessionLocal() as session:
         result = await session.execute(
-            select(Item).where(
-                Item.status != ItemStatus.closed, Item.text_embedding.is_not(None)
-            )
+            select(Item).where(Item.status != ItemStatus.closed, Item.text_embedding.is_not(None))
         )
         return list(result.scalars().all())
 

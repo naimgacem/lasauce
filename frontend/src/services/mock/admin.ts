@@ -500,4 +500,8 @@ export const mockAdminApi: AdminApi = {
   verifyHotel: () => unsupported(),
   suspendHotel: () => unsupported(),
   reinstateHotel: () => unsupported(),
+  hotelReturns: async () => [],
+  advanceReturn: () => unsupported(),
+  hotelEarnings: () => unsupported(),
+  recordPayout: () => unsupported(),
 };
