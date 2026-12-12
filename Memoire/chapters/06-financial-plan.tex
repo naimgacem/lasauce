@@ -230,6 +230,75 @@ With these values, one report brings 3.0~DZD of net revenue in the cautious
 scenario, 10.1~DZD in the base scenario and 25.9~DZD in the favourable one ---
 and 2.5, 8.4 and 21.6~DZD once the company charges VAT.
 
+\section{Sabtou Hotels: revenue per courier return}
+\label{sec:hotel-revenue}
+
+\projectname{} Hotels (Section~\ref{sec:hotels}) adds a second source of revenue
+that does not depend on owners buying unlocks. The hotel pays nothing; the guest
+pays only when the item travels by courier, and pays in advance: the courier's
+price, passed on at cost, plus a 500~DZD service fee, of which 150~DZD goes to
+the hotel for packing and handing over the parcel. Collection at reception, or
+through a person the guest names, stays free. Table~\ref{tab:hotel-unit} follows
+one return through the accounts, using Chargily's Comfort plan as in
+Table~\ref{tab:fees}; the fee applies to the whole amount paid, including the
+courier's part.
+
+\begin{table}[htbp]
+\centering
+\caption[What one courier return leaves to Sabtou]{What one courier return leaves
+to \projectname{}, in DZD: a home delivery from Oran to Algiers
+(Table~\ref{tab:courier-prices})}
+\label{tab:hotel-unit}
+\small
+\begin{tabular}{@{}l r r@{}}
+\toprule
+ & \textbf{Pilot (no VAT)} & \textbf{Company (19\,\% VAT)} \\
+\midrule
+Paid by the guest                         & 1\,100  & 1\,100 \\
+Courier, passed on at cost               & $-600$  & $-600$ \\
+VAT included in the 500~DZD fee          & ---     & $-80$ \\
+Hotel's share                             & $-150$  & $-150$ \\
+Payment fee, 1.5\,\% of 1\,100            & $-16.5$ & $-16.5$ \\
+\midrule
+\textbf{Left to \projectname{}}           & \textbf{333.5} & \textbf{253.5} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A return therefore brings about 333~DZD during the pilot and about 253~DZD once
+the company charges VAT, whatever the destination: the courier's price only
+moves the payment fee, by at most 4~DZD. One courier return is worth as much as
+33 reports in the base scenario of Section~\ref{sec:revenue-factors}. How many
+returns a hotel generates is not yet known: it depends on the hotel's size, on
+how many guests ask, and on how many of them choose the courier rather than the
+desk. Table~\ref{tab:hotel-breakeven} therefore expresses the break-even in
+courier returns per month, and converts it into partner hotels for three
+assumed rates of two, five and ten courier returns per hotel per month.
+
+\begin{table}[htbp]
+\centering
+\caption[Break-even in courier returns and partner hotels]{Break-even of the
+hotel line alone, without any unlock revenue: courier returns per month, and the
+partner hotels needed at 2, 5 or 10 returns per hotel per month}
+\label{tab:hotel-breakeven}
+\small
+\begin{tabular}{@{}l r r r r r@{}}
+\toprule
+\textbf{Cost level} & \textbf{Per month} & \textbf{Returns} & \textbf{Hotels at 2} & \textbf{at 5} & \textbf{at 10} \\
+\midrule
+A: pilot, founders unpaid      & 15\,771  & 48  & 24  & 10  & 5  \\
+C: company, two salaries       & 190\,324 & 751 & 376 & 151 & 76 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent Ten partner hotels returning five items a month by courier would cover
+the pilot on their own, and about 150 such hotels would pay a company with two
+salaries, with every unlock sold on the public platform as extra. The rates are
+assumptions to be replaced by the pilot's own figures: the first partner hotels
+will give the real number of requests, of courier returns and of collections at
+the desk.
+
 \section{Break-even analysis}
 
 Table~\ref{tab:breakeven} gives the number of new reports per month needed to
@@ -425,8 +494,11 @@ conversion.} At the base assumptions a report brings about ten dinars. A
 company paying two developers breaks even at about 8\,800 reports a month in the
 favourable scenario, at about 30\,100 in the base scenario, and not at all in
 the cautious one. Growth must therefore be geographic, and a second revenue
-line, such as accounts for the institutions that hold large numbers of found
-objects (Chapter~\ref{ch:business}), may be needed before the team can be paid.
+line is needed before the team can be paid. \projectname{} Hotels provides it:
+each courier return leaves about 333~DZD during the pilot, as much as 33
+reports, so ten partner hotels returning five items a month by courier would
+cover the pilot, and about 150 would pay the company's two salaries
+(Section~\ref{sec:hotel-revenue}).
 
 \paragraph{The risk is commercial, not technical.} Every uncertain figure in
 this chapter is a volume or a conversion rate. The pilot's purpose is to measure

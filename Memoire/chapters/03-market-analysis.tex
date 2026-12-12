@@ -113,6 +113,12 @@ characteristics define it:
   \item \textbf{People who already report losses online}, in social-media
         groups. They have demonstrated the behaviour the platform needs; what
         they lack is a system that does the comparing.
+  \item \textbf{Hotels and their guests.} A hotel keeps what its guests leave
+        behind, and the guest has usually gone home, often to another wilaya,
+        so coming back for the object is rarely possible. The booking records
+        make it easy to check who stayed where and when. \projectname{} Hotels
+        (Section~\ref{sec:hotels}) serves this segment with a private register
+        for the hotel and a delivery the guest pays for online.
 \end{itemize}
 
 \section{Competitor analysis}
@@ -140,6 +146,15 @@ are not really competitors --- they are the intended partners of
 Chapter~\ref{ch:organization}. But as things stand they compete for the same
 event, and they fail at it: the registers are private, local, paper-based, and
 searchable only by physically visiting during opening hours.
+
+\paragraph{Lost-and-found software for venues.} Abroad, services such as
+Chargerback~\cite{chargerback2026} give hotels, airports and stadiums a register
+of found items in which the owner pays for the return shipment and the venue
+pays nothing --- the model that \projectname{} Hotels follows. They are built for
+other markets: they are paid in foreign currency and keep their data abroad,
+which Law 18-07 makes difficult for an Algerian hotel~\cite{law1807}.
+\projectname{} Hotels works in Arabic, French and English, is paid in dinars by
+EDAHABIA or CIB card, and is hosted in Algeria.
 
 \subsection{Indirect competitors}
 
@@ -235,7 +250,7 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
 
 \subsection{SWOT matrix}
 
-\begin{table}[H]
+\begin{table}[p]
 \centering
 \singlespacing
 \caption{SWOT analysis of the current Sabtou prototype}
@@ -256,6 +271,9 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
   \item The models run locally on a CPU. In the measured setup, the platform
         used about 1.2\,GB of memory and required no per-request fee to an
         external AI provider.
+  \item A second product, \projectname{} Hotels, runs on the same engine and
+        brings a revenue line that does not depend on unlocks: about 333\,DZD
+        per courier return during the pilot.
 \end{itemize}
 &
 \textbf{Weaknesses (internal)}\par\smallskip
@@ -269,7 +287,8 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
         suggestion's relative ranking, not a measured probability of success.
   \item Arabic descriptions are matched less reliably than French ones: the
         text model finds Arabic reports of different objects too alike.
-  \item Payment checkout is simulated, and outbound e-mail is not yet active.
+  \item Payment checkout and the courier are simulated, and outbound e-mail
+        is not yet active.
   \item The current location list covers 58 wilayas; newer wilayas remain to be
         added.
 \end{itemize} \\
@@ -288,6 +307,8 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
         (Figure~\ref{fig:positioning}).
   \item Adding newer wilayas and refining matching for different item
         categories offer ways to expand as the service gains data.
+  \item Hotels hold objects whose owners live far away; a delivery paid online
+        in advance turns that problem into a service.
 \end{itemize}
 &
 \textbf{Threats (external)}\par\smallskip
@@ -301,6 +322,8 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
         spend credits to reveal the details of a suggested match.
   \item Hosting and payment-processing costs could put pressure on the
         service's low-priced credit packs~(Chapter~\ref{ch:finance}).
+  \item A parcel delayed or lost by the courier would be blamed on the
+        platform and on the hotel.
 \end{itemize} \\
 \bottomrule
 \end{tabularx}

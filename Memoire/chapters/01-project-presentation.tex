@@ -39,6 +39,13 @@ even when they use different languages or wording. A match does not reveal
 contact details: the person who reported the item reviews the claimant's
 answer to a verification question and approves any exchange of identities.
 
+The same engine runs a second product, \projectname{} Hotels. A hotel keeps a
+private register of the objects its guests leave behind; a guest who lost
+something sends a request from the hotel's page without creating an account;
+the AI ranks the hotel's own items using the stay dates and the room; and once
+the staff approve, the guest collects the object at reception or has it
+delivered by courier, paid online in advance.
+
 The service is designed for smartphone browsers and requires no installation.
 Algeria had 36.2~million internet users at the start of 2025, with internet
 penetration of 76.9\,\%~\cite{datareportal2025}; mobile subscriptions accounted
@@ -103,7 +110,7 @@ Main roles and competencies:
         the choice to hold vectors in the primary database alongside relational
         data.
   \item Implemented the backend: a versioned REST API over FastAPI, the
-        asynchronous data layer, ten database migrations, authentication with
+        asynchronous data layer, eleven database migrations, authentication with
         rotating refresh tokens, and the image ingestion pipeline.
   \item Designed and implemented the multimodal matching engine: embedding
         generation, two-route candidate retrieval, score fusion, similarity
@@ -112,6 +119,9 @@ Main roles and competencies:
         trilingual interface and its right-to-left layout.
   \item Built the paid matching tier (credit ledger and payment gateway
         integration), the finder's reward and the administration console.
+  \item Built \projectname{} Hotels: the hotels' private registers, guests'
+        requests without accounts, matching within one hotel, and returns at
+        reception or by courier with online payment.
   \item Packaged the system with Docker Compose and wrote the production
         deployment kit, with automatic HTTPS, rehearsed end to end on the
         development machine.
@@ -238,6 +248,10 @@ Claims and operations
   & Added the verification-based claim process, the finder's reward,
     credit-based match unlocks, simulated checkout and administration
     tools. \\
+\projectname{} Hotels
+  & Added hotels' private registers, guests' requests, matching within one
+    hotel, and returns at reception or by courier, with simulated payment and
+    courier. \\
 Evaluation and delivery
   & Evaluated the prototype, measured its resource use and prepared the
     deployment configuration and thesis documentation. \\

@@ -30,7 +30,7 @@ out of date.
 
 | File | What it is |
 |---|---|
-| `sabtou-defense.pptx` | **The current deck** (10 December, with the reward): 21 slides in the talk + an appendix of 15, animated, with the full script in the speaker notes. `sabtou-defense-v2.pptx` is an older version, with the old title and order: delete it. |
+| `sabtou-defense.pptx` | **The current deck** (12 December, with the reward and Sabtou Hotels): 22 slides in the talk + an appendix of 16, animated, with the full script in the speaker notes. `sabtou-defense-v2.pptx` is an older version, with the old title and order: delete it. |
 | `sabtou-defense.pdf` | The current slides without animations, as a fallback |
 | `sabtou-defense-speaker-script.pdf` | For rehearsal: each slide with its script underneath, (click) cues in red, and a guide to the appendix |
 
@@ -62,22 +62,23 @@ out of date.
 | 6 | | 04 Architecture and the matching engine | Abdelmounaim | 0:40 |
 | 7 | | 05 Innovation and added value | Abdelmounaim | 0:45 |
 | 8 | | 06 The finder's reward: fixed per category, hidden while the finder chooses | Abdelmounaim | 0:45 |
-| 9 | 3 · Prototype and results | 07 Prototype: the screens, what works today | Abdelmounaim | 0:35 |
-| 10 | | 08 Results: measured on the prototype | Abdelmounaim | 0:35 |
-| 11 | 4 · Market and SWOT | 09 Market | Houcine | 0:40 |
-| 12 | | 10 Competition | Houcine | 0:35 |
-| 13 | | 11 Marketing strategy | Houcine | 0:35 |
-| 14 | | 12 SWOT analysis | Houcine | 0:45 |
-| 15 | 5 · Business model and financing | 13 Production and organization | Houcine | 0:35 |
-| 16 | | 14 Revenue model | Houcine | 0:35 |
-| 17 | | 15 Costs and financing | Houcine | 0:45 |
-| 18 | | 16 Break-even | Houcine | 0:45 |
-| 19 | | 17 Business Model Canvas | Houcine | 0:55 |
-| 20 | 6 · Roadmap | 18 Roadmap and what we need | Houcine | 0:40 |
-| 21 | | Conclusion, thank you | Abdelmounaim | 0:40 |
+| 9 | | 07 Sabtou Hotels: private register, requests without an account, courier paid online | Abdelmounaim | 0:35 |
+| 10 | 3 · Prototype and results | 08 Prototype: the screens, what works today | Abdelmounaim | 0:35 |
+| 11 | | 09 Results: measured on the prototype | Abdelmounaim | 0:35 |
+| 12 | 4 · Market and SWOT | 10 Market | Houcine | 0:40 |
+| 13 | | 11 Competition | Houcine | 0:35 |
+| 14 | | 12 Marketing strategy | Houcine | 0:35 |
+| 15 | | 13 SWOT analysis | Houcine | 0:45 |
+| 16 | 5 · Business model and financing | 14 Production and organization | Houcine | 0:35 |
+| 17 | | 15 Revenue model | Houcine | 0:35 |
+| 18 | | 16 Costs and financing | Houcine | 0:45 |
+| 19 | | 17 Break-even | Houcine | 0:45 |
+| 20 | | 18 Business Model Canvas | Houcine | 0:55 |
+| 21 | 6 · Roadmap | 19 Roadmap and what we need | Houcine | 0:40 |
+| 22 | | Conclusion, thank you | Abdelmounaim | 0:40 |
 
-Abdelmounaim presents the project and the technology (slides 1–10) and
-concludes; Houcine presents the market and the business (11–20). There is a
+Abdelmounaim presents the project and the technology (slides 1–11) and
+concludes; Houcine presents the market and the business (12–21). There is a
 single handover each way. The split follows the roles in Chapter 4. Change it
 freely: the speaker is named at the top of each slide's notes.
 

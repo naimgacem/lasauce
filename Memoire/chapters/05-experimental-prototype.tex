@@ -19,8 +19,10 @@ made on the running prototype. Table~\ref{tab:glance} summarizes the result.
 \textbf{Aspect} & \textbf{State of the prototype} \\
 \midrule
 Functions    & Reporting, automatic suggestions, claims and handover with
-               the Sabtou reward, paid suggestions, administration console \\
-Languages    & Arabic (right to left), French and English, with 963 interface
+               the Sabtou reward, paid suggestions, administration console;
+               \projectname{} Hotels: hotel registers, guest requests, and
+               returns at reception or by courier \\
+Languages    & Arabic (right to left), French and English, with 1\,645 interface
                texts in each \\
 Artificial intelligence
              & Two free pre-trained models, one for text and one for
@@ -29,9 +31,10 @@ Artificial intelligence
 Speed        & About 0.6~seconds of processing per report; server responses in
                under 40~milliseconds \\
 Memory       & About 1.2\,GB for the whole platform \\
-Size         & About 28\,000 lines of code, 65 API routes, 197 automated tests \\
-Not yet live & Real payments (a simulated payment provider is used) and e-mail
-               delivery (messages are written to the server log) \\
+Size         & About 43\,000 lines of code, 113 API routes, 278 automated tests \\
+Not yet live & Real payments (a simulated payment provider is used), the
+               courier (simulated), and e-mail delivery (messages are written
+               to the server log) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -185,7 +188,8 @@ safer choice.
 \subsection{The data the platform keeps}
 
 Table~\ref{tab:entities} lists the main records, in plain terms. The database
-has thirteen tables in all, created by ten versioned migrations. Lost and found
+has twenty-five tables in all, created by eleven versioned migrations; the
+twelve that serve hotels are described in Section~\ref{sec:hotels}. Lost and found
 reports share one table, because they have the same fields and differ only in
 the direction of the search.
 
@@ -710,7 +714,7 @@ line.
 
 \subsection{Three languages and security}
 
-Every page exists in Arabic, French and English, with 963 interface texts in
+Every page exists in Arabic, French and English, with 1\,645 interface texts in
 each; Arabic is laid out right to left (Figure~\ref{fig:rtl}). Wilayas are
 stored as numeric codes and displayed in the reader's language. One limitation
 is known: the list holds the 58 wilayas in force since 2019, whereas eleven new
@@ -726,19 +730,207 @@ token is detected when it is reused. Password-reset links expire after 30
 minutes and work only once. The prototype does not yet limit the rate of
 requests.
 
+\section{Sabtou Hotels: the version for hotels}
+\label{sec:hotels}
+
+Hotels keep what their guests leave behind, and their guests usually live far
+away. \projectname{} Hotels is a second product built on the same engine for
+them. A hotel keeps a private register of the items its staff find; a guest
+who lost something sends a request from the hotel's page without creating an
+account; the AI ranks the hotel's items against the request; the staff approve
+the right one; and the guest gets it back at reception, through a person they
+name, or by courier, paid online in advance. Everything described here runs in
+the prototype; only the payment gateway and the courier are simulated, as
+Table~\ref{tab:glance} says.
+
+\subsection{Separate data, same engine}
+
+Hotel data never mixes with the public reports. It lives in twelve tables of
+its own, added by the eleventh migration, and no public page, search or match
+can reach it. Four kinds of visitor use it, each through its own door: anyone
+sees the directory of verified hotels and a hotel's page; a guest reaches their
+own request through a private link; a hotel's staff see their own hotel only,
+and a stranger who guesses a hotel's address is told it does not exist; the
+administrators verify new hotels and follow the money. A hotel joins by filling
+in a form; it is listed only after an administrator has checked its trade
+register details. Table~\ref{tab:hotel-records} lists the new records.
+
+\begin{table}[htbp]
+\centering
+\caption{The records kept for hotels}
+\label{tab:hotel-records}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.4cm} X@{}}
+\toprule
+\textbf{Record} & \textbf{What it holds} \\
+\midrule
+Hotels and teams & Name, address, verification state, how long items are kept,
+           where the hotel's share is paid; one owner and any number of staff,
+           each with their own \projectname{} account \\
+Register  & Each item found: reference (\code{F-}\ldots), description, where and
+           when it was found, where it is stored, photographs, deadline, and
+           what became of it \\
+Requests  & The guest's stay, the item, a detail only the owner knows, contact
+           details and a timeline; the private link is stored only as a
+           fingerprint \\
+Candidates & The AI's opinion that a register item answers a request, with its
+           confidence and reasons \\
+Returns, parcels and payouts & How the item goes back, the pickup code's
+           fingerprint, the price, the parcel's tracking, and the transfers that
+           pay the hotel's share \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The register}
+
+Staff log an item in under a minute: a photograph, a short title, where it was
+found (with the room number for a room or a bathroom) and where it is stored
+(Figure~\ref{fig:hotel-item}). The photographs are private: they are never
+served at a public address, only through links that expire after about fifteen
+minutes and are given to the hotel's staff alone. Each item gets a deadline,
+sixty days by default (the owner can choose between 14 and 365), and the
+register shows how many days remain. When the deadline has passed, the item can
+be donated, destroyed or handed to the police; identity documents always go to
+the police, and only the owner may dispose of an item early, with a reason.
+
+The AI proposes the item's category. With a photograph, the image model compares
+it with short descriptions of each category, as it compares two photographs,
+without any training (``zero-shot''). Without one, a small list of the nouns
+staff actually type, in the three languages, names the category, and the text
+model ranks the rest. Measured on twenty-five typical titles, the text model
+alone was right for only thirteen, mostly failing on single French and Arabic
+words such as ``Passeport''; the word list is what makes this path dependable.
+The suggestion is a chip that staff tap to accept.
+
+\screenshot[0.8\linewidth][A register item and its AI category]{hotel-register-item.png}{A register item: the photograph, where it was found and stored, its deadline, and the AI's category suggestion (88\,\% electronics, from the photograph)}{hotel-item}
+
+\subsection{A request without an account}
+
+The guest scans the QR code on the hotel's poster, or opens the hotel's page,
+and fills in one form in five parts: the stay (dates and the name on the
+booking), where and when the item was lost, the item itself with up to three
+photographs, a detail only the owner knows, and how to reach them
+(Figure~\ref{fig:hotel-request}). The form checks what it can at once: a stay
+that starts in the future, a departure before the arrival, or a room left empty
+for an item lost in a room are refused with a clear message. The guest then
+receives a private link to follow the request; the secret part of the link
+travels after the \code{\#} sign, so it is never sent to the server's logs, and
+the server keeps only its fingerprint. A field hidden from people catches form
+robots, which receive a polite answer and create nothing.
+
+The poster is generated by the platform in Arabic, French and English, ready to
+print on A4 and display at reception or in the rooms
+(Figure~\ref{fig:hotel-poster}).
+
+\begin{figure}[tb]
+\centering
+\begin{minipage}[b]{0.52\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/hotel-request-form.png}
+  \caption[The guest's request form]{The guest's request form, first two parts}
+  \label{fig:hotel-request}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.42\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/hotel-poster.png}
+  \caption[The hotel's QR poster]{The printable poster in three languages}
+  \label{fig:hotel-poster}
+\end{minipage}
+\end{figure}
+
+\subsection{Matching inside one hotel}
+
+A request is compared only with the items of the hotel it was sent to: an
+identical item in another hotel is never proposed. The engine reuses the two
+models of Section~\ref{sec:retrieval}, comparing the descriptions and, when both
+sides have one, the photographs. It then uses what a hotel knows and a public
+platform does not: an item found during the guest's stay counts in favour, one
+found before the guest arrived counts against; the same room counts in favour,
+another room against; the area, the category, the colour and the brand refine
+the score. The eight best items above 35\,\% are shown to the staff, each with
+its confidence and the reasons behind it, in green when they support the match
+and in red when they weigh against it (Figure~\ref{fig:hotel-candidates}). A
+candidate above 70\,\% alerts the staff. Before approving, the staff confirm
+that they compared the name on the booking and the secret detail; the item is
+then reserved for this guest. The staff can also answer ``not found yet'',
+which keeps the request open thirty more days and compares it with every new
+item, or decline it with a reason the guest sees.
+
+\screenshot[0.88\linewidth][A request and its ranked candidates]{hotel-candidates.png}{A guest's request in the staff inbox, with the register item the AI ranks first (99\,\%) and its reasons: similar photograph and description, found during the stay, same room}{hotel-candidates}
+
+\subsection{Getting the item back}
+
+Once the item is approved, the guest chooses how to get it back. At reception,
+or through a person they name, the return is free: the guest receives a
+six-digit code, shown once, and the staff check it before handing the item
+over; after five wrong codes the return is locked. By courier, the guest gives
+the destination and sees the price before paying
+(Figure~\ref{fig:hotel-payment}): the courier's price, which depends on the
+distance and on delivery to a courier office or to the door
+(Table~\ref{tab:courier-prices}), plus \projectname{}'s fee of 500\,DZD, of
+which 150\,DZD goes to the hotel. Cash is never sent by courier. Payment is
+online and in advance, by Edahabia or CIB card; in the prototype it is
+simulated, and no money moves. The hotel then receives a task: pack the item,
+write the request's reference on the parcel, and give it to the courier at
+reception. The guest follows the parcel step by step
+(Figure~\ref{fig:hotel-tracking}); when it is delivered, the item is marked
+returned and the hotel's share is counted on its earnings page, until an
+administrator records the transfer that pays it.
+
+\begin{table}[htbp]
+\centering
+\caption{Courier prices used by the simulated courier, in DZD}
+\label{tab:courier-prices}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+\textbf{Distance from the hotel} & \textbf{Courier office} & \textbf{Door} \\
+\midrule
+Same wilaya                         & 300 & 400 \\
+Same region of the north            & 350 & 500 \\
+Another region of the north         & 400 & 600 \\
+To or from the south                & 450 & 750 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent The prices are the ranges couriers advertise publicly; they will be
+replaced by the contracted courier's own rates. A home delivery from Oran to
+Algiers therefore costs the guest $600 + 500 = 1\,100$\,DZD.
+
+\begin{figure}[tb]
+\centering
+\begin{minipage}[b]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/hotel-guest-payment.png}
+  \caption[The guest's price before paying]{The guest sees the price before paying}
+  \label{fig:hotel-payment}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{figures/hotel-tracking-ar.png}
+  \caption[Following the parcel, in Arabic]{Following the parcel, in Arabic}
+  \label{fig:hotel-tracking}
+\end{minipage}
+\end{figure}
+
 \section{Testing and evaluation}
 \label{sec:evaluation}
 
 \subsection{Automated tests}
 
-The server has 197 automated tests. The 157 that need no database run in
-seconds; the other 40 use a real PostgreSQL database with \code{pgvector}.
+The server has 278 automated tests. The 211 that need no database run in
+seconds; the other 67 use a real PostgreSQL database with \code{pgvector}.
 They cover the scoring rules, which are written as plain functions so that they
 can be tested without loading any model; the main API functions --- accounts,
 reports, claims, credits and administration; security, including token renewal
 and the check of payment signatures; the reward rules, from the refusal of
 money offers in three languages to the hiding of the reward from a finder who
-is still choosing; and a complete matching pass on the real database.
+is still choosing; a complete matching pass on the real database; and, for hotels, the separation
+between hotels (another hotel's staff and items are never reachable), the
+disposal and deadline rules, the private photo links, and a request followed
+from submission to a paid courier return, delivered and paid out to the hotel.
 
 \subsection{Evaluation data}
 
@@ -929,10 +1121,13 @@ involving Arabic, and the calibration of the photographs stops an ordinary,
 unrelated picture from counting as evidence. The demonstration data of December
 2026 also exposed its main weakness: Arabic descriptions of different objects
 look alike to the text model, so a loss written in Arabic can miss the French
-report of its find.
+report of its find. The same engine also serves hotels: \projectname{} Hotels
+keeps each hotel's register private, lets a guest send a request without an
+account, ranks the hotel's own items with what a hotel knows about the stay,
+and returns the item at reception or by a courier the guest pays online.
 
 The prototype also shows what remains: a fairer comparison of Arabic
-descriptions, real payments, e-mail delivery, and measurements on reports
+descriptions, real payments, a contracted courier, e-mail delivery, and measurements on reports
 written by the public. Running the service costs little
 processing time per report; its needs are memory and storage, which
 Chapter~\ref{ch:organization} sized and Chapter~\ref{ch:finance} prices.

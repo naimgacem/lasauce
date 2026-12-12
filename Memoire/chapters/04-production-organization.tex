@@ -220,6 +220,39 @@ empty platform produces no matches: a partner desk publishes found items from
 its first day, so the first person who arrives after a loss already has
 something to be compared with.
 
+\subsection{For partner hotels}
+\label{sec:org-hotels}
+
+Hotels are a special kind of partner: they hold many objects, and the people who
+lost them have usually gone home, often to another wilaya. \projectname{} Hotels
+(Section~\ref{sec:hotels}) organizes the work as follows.
+
+\begin{enumerate}
+  \item \textbf{Logging.} The housekeeping or reception staff photograph each
+        object they find, note where it was found and where it is stored, and
+        file it in the hotel's private register. The object stays in the hotel
+        until its deadline, sixty days by default.
+  \item \textbf{Request.} The guest scans the poster at reception or in the
+        room, or opens the hotel's page, and sends a request with the dates of
+        the stay, the name on the booking and a detail only the owner knows.
+  \item \textbf{Approval.} The staff open the request, see the register's items
+        ranked by the AI, and approve one after comparing the booking and the
+        secret detail; the item is reserved for that guest.
+  \item \textbf{Return.} If the guest comes back, or sends someone, the
+        reception checks the six-digit code (and the identity of a person sent
+        in the guest's place) and hands the object over. If the guest chooses
+        delivery and pays online, the staff pack the object, write the request's
+        reference on the parcel and give it to the courier when the courier
+        calls at reception; \projectname{} books the courier.
+\end{enumerate}
+
+The hotel pays nothing and installs nothing: its staff use ordinary
+\projectname{} accounts in a browser. It receives 150~DZD for each parcel it
+hands to the courier, paid by transfer to its postal or bank account. Each hotel
+signs a short agreement that names the staff accounts, the retention period and
+the processing of its guests' personal data, which the hotel collects and
+\projectname{} keeps on its behalf, under Law 18-07~\cite{law1807}.
+
 \subsection{Division of work between the platform and people}
 
 Table~\ref{tab:division-of-work} summarizes who performs each task. The
@@ -262,6 +295,17 @@ Answering users, settling disputes and payment questions
 Installing new versions, watching the servers, checking the backups
   & The team (operations) & Staging server, monitoring alerts, monthly
     restore test \\
+\addlinespace
+Logging found items, approving guests' requests, checking pickup codes and
+packing parcels
+  & The partner hotel's staff & The hotel's register and inbox \\
+\addlinespace
+Booking the courier, collecting the guest's payment, recording each hotel's
+share
+  & The platform, automatically & Courier and payment services \\
+\addlinespace
+Verifying new hotels; paying hotels their shares
+  & The team & Administration console: hotels, returns, payouts \\
 \addlinespace
 Signing and supporting partners; outreach
   & The founders & Partnership agreements, posters \\
@@ -517,7 +561,17 @@ Hostarts and ICOSNET, Algerian hosts
   & Pilot \\
 \addlinespace
 Chargily Pay
-  & Credit packs sold in dinars by EDAHABIA or CIB card~\cite{chargily2026}
+  & Credit packs and courier returns paid in dinars by EDAHABIA or CIB
+    card~\cite{chargily2026}
+  & Pilot \\
+\addlinespace
+Partner hotels, starting with hotels the founders know in person
+  & Private registers of the objects their guests leave behind; the first
+    courier returns & Pilot \\
+\addlinespace
+A courier company with pickup at the sender's address
+  & Collects parcels at hotel receptions and delivers them to a courier office
+    or to the door; until a contract is signed, the prototype simulates it
   & Pilot \\
 \addlinespace
 Brevo
@@ -634,9 +688,10 @@ Campus launch & 4--6
   & First recoveries recorded; first measured buying rate \\
 \addlinespace
 Consolidation & 7--12
-  & A second partner in Bouira; review of the matching weights using the
-    owners' verdicts; preparation of a second city, Algiers, and of the
-    regional infrastructure
+  & A second partner in Bouira; the first partner hotels, with posters at
+    reception and in the rooms, and a contract with a courier; review of the
+    matching weights using the owners' verdicts; preparation of a second city,
+    Algiers, and of the regional infrastructure
   & Measured figures replace the assumptions of Chapter~\ref{ch:finance};
     decision on Phase~2 \\
 \bottomrule
@@ -658,7 +713,10 @@ administration console already computes:
   \item approved claims and objects recovered;
   \item the buying rate --- the factor $b$ of Chapter~\ref{ch:finance} --- and
         revenue;
-  \item processing health: reports waiting in the matching queue or failed.
+  \item processing health: reports waiting in the matching queue or failed;
+  \item for hotels: requests received, the share approved, and how many
+        returns go by courier rather than through the desk --- the figure that
+        replaces the assumed rates of Table~\ref{tab:hotel-breakeven}.
 \end{itemize}
 
 The first and the last are operational. The others are the figures that an
@@ -730,6 +788,20 @@ Non-compliance with the personal-data law
   & Declaration to the ANPDP before launch; hosting in Algeria, so that the
     only transfer abroad to authorize is the e-mail service \\
 \addlinespace
+A parcel lost or damaged in transit
+  & The courier's tracking is shown to the guest and the hotel; the item is
+    packed by the hotel and the parcel carries the request's reference; the
+    contract with the courier must cover loss \\
+\addlinespace
+A hotel that stops looking after its register, or cannot hand an item over
+  & Deadlines and overdue items shown on the hotel's overview; suspension by the
+    administrators, which hides the hotel and freezes its register; a payment
+    for a return that cannot happen is refunded \\
+\addlinespace
+Identity documents, cash and valuables
+  & Documents always go to the police when unclaimed; cash is never sent by
+    courier; valuables are flagged so that staff keep them in the safe \\
+\addlinespace
 A small team that depends on two people
   & The system starts with a single command and is covered by an automated
     test suite (Chapter~\ref{ch:prototype}), so a new developer can take it
@@ -743,8 +815,9 @@ Three points summarize how \projectname{} is produced and organized.
 
 \paragraph{The service is produced mainly by software, on rented servers.}
 Matching a report takes about six-tenths of a second of processing, and
-physical objects never pass through the platform, so there is no stock, no
-premises and no logistics. What grows with activity is the infrastructure: from
+physical objects never pass through \projectname{}'s hands: they stay with their
+finders or with partner hotels, and a contracted courier carries those that
+travel, so there is no stock and no premises. What grows with activity is the infrastructure: from
 two servers for the pilot, at about 12\,800~DZD a month, to eleven for a
 national service, at about 127\,000~DZD --- all in Algeria, all paid in dinars,
 each step rented only when the measured activity requires it. Per report, that
