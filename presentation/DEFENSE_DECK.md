@@ -25,12 +25,19 @@ name the weakness the demonstration data revealed: the text model finds Arabic
 reports of different objects too alike. Be ready for the question; the answer
 is on slide 34 and in thesis Section 5.5.6.
 
+On 13 December, the launch story was revised across the deck: the first stage is
+direct B2C reporting by residents and visitors, alongside B2B onboarding of
+partner hotels. Hotel registers remain private and separate from the public
+report pool. University and government integrations are possible later, after
+the commercial pilot; they are not launch dependencies. The university remains
+identified on the cover as the academic institution.
+
 It replaces the October pitch deck (`sabtou-pitch-deck.*`), whose numbers are
 out of date.
 
 | File | What it is |
 |---|---|
-| `sabtou-defense.pptx` | **The current deck** (12 December, with the reward and Sabtou Hotels): 22 slides in the talk + an appendix of 16, animated, with the full script in the speaker notes. `sabtou-defense-v2.pptx` is an older version, with the old title and order: delete it. |
+| `sabtou-defense.pptx` | **The current deck** (13 December, with the revised B2B and B2C launch story): 22 slides in the talk + an appendix of 16, animated, with the full script in the speaker notes. `sabtou-defense-v2.pptx` is an older version, with the old title and order. |
 | `sabtou-defense.pdf` | The current slides without animations, as a fallback |
 | `sabtou-defense-speaker-script.pdf` | For rehearsal: each slide with its script underneath, (click) cues in red, and a guide to the appendix |
 

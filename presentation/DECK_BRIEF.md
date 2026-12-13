@@ -63,7 +63,9 @@ number formatting (`4 915 DZD`, `0,578`).
 4. **The model is fair.** Reporting, searching and claiming are free, and finders
    never pay. People pay only to unlock a result, and the first unlock is free.
 5. **The remaining risk is commercial, not technical.** It is about volume and
-   conversion, and the UAMOB pilot is designed to measure exactly that.
+   conversion. The first launch pairs direct B2C public reports with B2B hotel
+   partners; universities and government facilities are possible later
+   integrations, not launch dependencies.
 
 ---
 
@@ -84,8 +86,9 @@ number formatting (`4 915 DZD`, `0,578`).
    - that real payments have been processed. Payments run in simulated mode; the
      Chargily integration is built and tested against the documented API but
      needs a merchant account;
-   - that a field pilot, users, customers, partnerships or institutional
-     agreements exist. Institutions are *target* partners;
+  - that a field pilot, users, customers, partnerships or institutional
+    agreements exist. Hotels and a courier are prospective commercial partners;
+    institutional integrations are a later option;
    - that the corpus contains Arabic reports. It does not; Arabic matching is
      shown by the controlled experiment;
    - a native mobile app, cross-modal (text ↔ photo) matching, or learned
@@ -123,7 +126,7 @@ number formatting (`4 915 DZD`, `0,578`).
 | S12 | MARKET | Market and why now | 0:50 | Ch.3 | ● |
 | S13 | COMPETITION | The empty quadrant | 0:45 | Ch.3 | ● |
 | S14 | BUSINESS MODEL | Pay only to unlock a result | 0:50 | Ch.5, Ch.6, Ch.7 | ● |
-| S15 | GO-TO-MARKET | Win one campus first | 0:40 | Ch.3, Ch.4 | ● |
+| S15 | GO-TO-MARKET | Direct public reports and private hotel registers | 0:40 | Ch.3, Ch.4 | ● |
 | S16 | ORGANIZATION | Team and a lean operation | 0:40 | Ch.1, Ch.4 | ● |
 | S17 | FINANCIAL PLAN | Costs by phase | 0:45 | Ch.6 | ● |
 | S18 | FINANCIAL PLAN | Revenue and break-even | 0:50 | Ch.6 | ● |
@@ -375,14 +378,17 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
 - **Left:** a funnel (§10.5):
   - TAM 36.2 M internet users;
   - SAM ≈ 24 M urban connected users, marked "indicative";
-  - SOM: the pilot campus and wilaya (UAMOB → Bouira → then Algiers).
+  - SOM: Bouira residents and visitors on the public platform; B2B hotels are
+    assessed separately, followed by other dense urban markets.
 - **Right, three traits, each with its number and its consequence:**
   - Mobile-first: 88.71 % of 59.10 M internet subscriptions are mobile → a web
     app that needs no install.
   - Urban: about 66.8 % of people live in cities → density drives the match rate.
   - Multilingual: Arabic, French and English, often in one sentence → one
     multilingual pool.
-  - Pilot ground: more than 1.8 M students in more than 130 institutions.
+  - Launch segment: connected residents and visitors, alongside first partner
+    hotels. Public reports come directly from users; hotel registers stay
+    private and separate.
 - **"Why now" box:**
   - 76.9 % of Algerians are online;
   - AI that understands meaning across three languages now runs on a cheap CPU
@@ -390,8 +396,7 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
   - card payment in dinars is available online (EDAHABIA, CIB through Chargily);
   - national startup support exists (Startup Label, Decree 20-254; ANADE
     financing).
-- **Sources line:** DataReportal 2025; ARPCE Q2 2025; Macrotrends 2025; MESRS
-  2024–25.
+- **Sources line:** DataReportal 2025; ARPCE Q2 2025; Macrotrends 2025.
 - **Notes:** density matters more than national totals: "1,000 reports in one
   wilaya are worth more than 10,000 spread across the country."
 
@@ -404,7 +409,8 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
   - **Social-media groups** | free, already populated | posts scroll away; no
     index; contact details exposed.
   - **Institutional desks** | hold the objects; trusted | one private register
-    each; in person only. These are *partners, not competitors*.
+    each; in person only. Potential integration partners after the commercial
+    launch, not launch dependencies.
   - **Classified ads (e.g. Ouedkniss)** | structure, national audience | built
     for someone who already knows what they are searching for.
   - **Trackers and "Find My"** | precise for a prepared object | must be bought
@@ -442,29 +448,27 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
   - paid accounts for institutions are an option, not in the plan.
 
 ### S15 — GO-TO-MARKET
-- **Headline:** "Win one campus first, and fill the found side through
-  institutions."
+- **Headline:** "Launch with direct public reports and private hotel registers."
 - **Left, five numbered moves:**
-  1. Fill the found side before chasing demand: partner desks publish their
-     registers as found reports.
-  2. Concentrate: one campus (UAMOB), then Bouira, then Algiers.
-  3. Own the moment of search: be the result people find after a loss, in all
-     three languages.
-  4. Be where losses happen: signage with a QR code at desks, stations and campus
-     buildings.
+  1. Grow the public pool through direct B2C reports from Bouira residents and
+     visitors; hotel registers remain private to each hotel.
+  2. Concentrate in Bouira, then expand into other dense urban markets.
+  3. Own the moment of search: be visible after a loss in all three languages.
+  4. Reach users through search, social media, referrals and QR codes in partner
+     hotels.
   5. Lead with recovered objects: each return is the most convincing marketing
      there is.
-- **Right, "What a partner institution gains":**
-  - a searchable register in place of a paper one, with no licence cost;
-  - fewer speculative counter visits;
-  - automatic matching against loss reports from anywhere in the country;
-  - a record of restitutions.
-  - Under the list: "No software to buy, no training beyond the citizens' form."
-- **Bottom row**, text chips labelled "Target partners": Universities (UAMOB
-  first) · Transport operators · Airports and stations · Municipalities ·
-  Commercial centres · University incubator / Algeria Venture · ANADE.
-- **Notes:** the cold-start problem. A matching platform is worthless until both
-  sides are populated. An empty platform converts nobody and is never revisited.
+- **Right, "Two separate launch channels":**
+  - the public platform grows through direct resident and visitor reports;
+  - the B2B hotel product uses private registers and guest requests;
+  - hotel records do not seed the shared public pool;
+  - university and government integrations may be considered after validation.
+- **Bottom row**, text chips labelled "First-stage focus": Bouira residents and
+  visitors · Partner hotels · Local search and social outreach · Hotel QR codes.
+- **Notes:** the cold-start problem. Start locally and invite people to report
+  both lost and found items directly. Hotel registers are a separate product
+  workflow. Do not imply that an institutional agreement or data feed is
+  required for launch.
 
 ### S16 — ORGANIZATION
 - **Headline:** "A lean operation: what grows with use is computing, not people."
@@ -548,19 +552,18 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
     136 automated tests pass. The deployment kit was rehearsed end to end: over
     HTTPS, a test report matched its counterpart at 94 %. If fill-in 8 = yes,
     add "Online at [URL]".
-  - **Next 12 months.** Deploy publicly → pilot at UAMOB with its lost-property
-    desk → sign the first institutional partners → register as an
-    auto-entrepreneur and open live payments → measure confirmation rates,
-    precision at the notification threshold, recoveries and conversion →
-    learned scoring, calibrated on the owners' verdicts.
-  - **2 – 5 years.** Expand across the wilayas, dense urban ones first · bring
-    institutional registers into the shared pool · native mobile app with
+  - **Next 12 months.** Deploy publicly in Bouira → onboard the first hotel
+    partners and their private registers → open B2C reporting to residents and
+    visitors → activate hotel courier returns → register as an
+    auto-entrepreneur and open live payments → measure match quality, recoveries
+    and conversion → refine scoring from owners' verdicts.
+  - **2 – 5 years.** Expand across the wilayas, dense urban ones first · consider
+    institutional registers after validation and agreement · native mobile app with
     reporting from the camera · new categories (documents, vehicle papers, pets)
     · form a company and obtain the Startup Label once salaries are needed.
 - **"What we need" box:**
-  1. A pilot partnership with UAMOB's lost-property desk, plus signage on campus.
-  2. Incubator support: legal registration, the Startup Label path, and
-     introductions to transport operators and municipalities.
+  1. First partner hotels and direct participation from local public users.
+  2. A registered activity, payment onboarding and a courier agreement.
   3. Only at Phase 2: ≈ 1.17 M DZD (company formation 283,610 + capital 100,000
      + six months of running costs 788,850). That is within the range of ANADE
      schemes (up to 10 M DZD).
@@ -587,7 +590,7 @@ B15, then the rest.
 
 | # | Title | Content (from §7 / §10) |
 |---|---|---|
-| B1 | Risks and how we handle them | Cold start → institutions fill the found side; concentrate geographically. Fraudulent claims → reporter-set questions, the reporter decides, one pending claim per person per item, audited moderation. Users who won't pay → first unlock free, confidence visible, coffee-level prices, and the pilot measures b. Network effects → be first where density is. Personal data → no contact details exposed; locked suggestions redacted on the server. Trust between strangers → verified claim and reporter approval. Free server reclaimed → redeploy kit; Hetzner for the pilot. |
+| B1 | Risks and how we handle them | Cold start → grow public reports through direct local participation; keep hotel registers private and the launch focused geographically. Fraudulent claims → reporter-set questions, the reporter decides, one pending claim per person per item, audited moderation. Users who won't pay → first unlock free, confidence visible, coffee-level prices, and the pilot measures b. Network effects → be first where density is. Personal data → no contact details exposed; locked suggestions redacted on the server. Trust between strangers → verified claim and reporter approval. Free server reclaimed → redeploy kit; Hetzner for the pilot. |
 | B2 | Calibrating image similarity | The full histogram (§10.2) and the rescaling formula. Median 0.578 → 0; 90th percentile 0.738 → 0.25; confirmed 0.861–0.949 → 0.60–0.85. About a third of unrelated pairs keep a small positive score, which is why the image channel never decides alone. |
 | B3 | Matching parameters | The table in §7.5 (TEC-5). |
 | B4 | Scoring, step by step | The four formulas (§7.5, TEC-6), in plain notation. |
@@ -669,7 +672,7 @@ marked otherwise, everything comes from the thesis.
   | Contact | Face to face at the counter | Verified claim, then disclosure |
   | Record | Paper, private | Searchable, with restitution history |
 
-- **For institutions:**
+- **For institutions (possible later extension, not a launch dependency):**
   - the register stops being a dead archive;
   - counter load falls;
   - verification is handled by the platform, with an audit trail;
@@ -685,10 +688,10 @@ marked otherwise, everything comes from the thesis.
 | MKT-3 | 59.10 M internet subscriptions (Q2 2025): 88.71 % mobile, 11.29 % fixed | ARPCE |
 | MKT-4 | 54.80 M mobile lines; mobile penetration 115.77 % | ARPCE |
 | MKT-5 | Urban population ≈ 66.8 % | Macrotrends |
-| MKT-6 | More than 1.8 M university students, in more than 130 institutions (2024–2025) | MESRS |
+| MKT-6 | More than 1.8 M university students, in more than 130 institutions (2024–2025); possible later user segment | MESRS |
 | MKT-7 | TAM = 36.2 M internet users | DataReportal |
 | MKT-8 | SAM ≈ 24 M (36.2 M × 66.8 %). Indicative, not surveyed | derived |
-| MKT-9 | SOM = pilot wilayas and partner campuses. Year one: Bouira, then Algiers | thesis |
+| MKT-9 | SOM = Bouira public users; the hotel market is assessed separately, then expand to other dense urban markets | thesis |
 | MKT-10 | Classified-ads example: Ouedkniss. Tracker examples: Apple AirTag, Samsung SmartTag | thesis |
 | MKT-11 | Startup Label (Executive Decree 20-254); ANADE interest-free schemes up to 10 M DZD | startup.dz, ANADE |
 
@@ -997,25 +1000,22 @@ marked otherwise, everything comes from the thesis.
   |---|---|---|---|
   | Development and operation | founders, unpaid | founders, unpaid | 2 salaried developers |
   | Moderation and support | founders | founders, through the console | the developers, then a moderator |
-  | Institutional partnerships | founders | founders | founders |
+  | Partner hotels and courier | founders | founders | founders |
   | Accounting | — | founders (simplified regime) | external accountant |
   | Salaried staff | 0 | 0 | 2 |
 
-- **ORG-2, key partners (targets, none signed):**
-  - universities, UAMOB first, then the more than 130 institutions;
-  - public transport operators (metro, tramway, rail, bus);
-  - airports and stations;
-  - municipalities;
-  - commercial centres and large retailers;
-  - the university incubator and Algeria Venture;
-  - ANADE;
-  - hosting: Oracle's free tier for the demo, Hetzner for the pilot;
-  - Chargily.
+- **ORG-2, key partners:**
+  - first phase: partner hotels, a courier, Chargily and hosting providers;
+  - public users join directly through the B2C platform and local outreach;
+  - later option: universities, transport operators, airports, stations,
+    municipalities and commercial centres, subject to agreement;
+  - incubator, Algeria Venture and ANADE are optional later support or financing
+    routes, not launch requirements.
 - **ORG-3, go-to-market:**
-  1. Fill the found side before chasing demand.
-  2. Concentrate geographically: one campus, then one wilaya.
-  3. Own the moment of search, in all three languages.
-  4. Be present where losses happen (signage).
+  1. Grow the public pool with direct B2C lost and found reports.
+  2. Onboard hotels separately; their registers stay private.
+  3. Concentrate in Bouira, then other dense urban markets.
+  4. Reach people through search, social media, referrals and hotel QR codes.
   5. Lead with recovered objects.
   - Demand is event-driven: nobody looks for the service until something is
     lost.
@@ -1025,15 +1025,16 @@ marked otherwise, everything comes from the thesis.
   - **Price:** reporting, search and claims are free and finders never pay;
     unlocks cost 200 DZD, or 167 and 120 in packs of 3 and 10; the first unlock
     is free; it is an impulse purchase, not a subscription.
-  - **Place:** the web from any smartphone browser, plus partner desks.
-  - **Promotion:** search visibility in AR/FR/EN; signage; campus partnerships;
-    recovery stories; institutional press.
+  - **Place:** the web from any smartphone browser, plus QR codes and information
+    at partner hotels.
+  - **Promotion:** search visibility in AR/FR/EN; social media; hotel QR codes;
+    local referrals and recovery stories.
   - **People:** a small technical team, with moderation growing alongside claim
     volume.
   - **Process:** report → automatic matching → notification → verified claim →
     approved handover → closure.
   - **Physical evidence:** the interface, notifications, published recovery
-    statistics, and the service's presence at partner desks.
+    statistics, and the service's presence at partner hotels.
 - **ORG-5, SWOT:**
   - **Strengths:**
     - a working multimodal engine;
@@ -1052,9 +1053,9 @@ marked otherwise, everything comes from the thesis.
   - **Opportunities:**
     - 76.9 % internet penetration and 115.77 % mobile penetration;
     - an empty automatic-matching quadrant;
-    - institutions holding registers nobody can search;
+    - optional future integration with institutions holding registers;
     - Startup Label and ANADE;
-    - more than 1.8 M students on bounded campuses;
+    - more than 1.8 M students as a possible later user segment;
     - adjacent categories (documents, vehicle papers, pets).
   - **Threats:**
     - a social network adding structured lost-and-found;
@@ -1065,17 +1066,14 @@ marked otherwise, everything comes from the thesis.
     - low trust in handovers between strangers.
 - **ORG-6, Business Model Canvas (Ch.7):**
   - **Key partners:**
-    - universities, UAMOB first;
-    - transport operators, airports and stations;
-    - municipalities and commercial centres, which fill the found side;
+    - partner hotels and a courier;
     - Chargily Pay (EDAHABIA, CIB);
-    - Hetzner, and Oracle for the demo;
-    - the university incubator and Algeria Venture;
-    - ANADE.
+    - hosting provider(s);
+    - later option: institutional integrations after validation and agreement.
   - **Key activities:**
     - operating the platform and its engine;
     - moderating reports, accounts and claims;
-    - signing institutions to fill the found side;
+    - onboarding hotels and growing direct public reports;
     - measuring conversion and recoveries.
   - **Key resources:**
     - the multimodal, multilingual engine;
@@ -1089,7 +1087,7 @@ marked otherwise, everything comes from the thesis.
       reasons;
     - *for finders:* report free in a few minutes; contact only after an
       approved claim;
-    - *for institutions:* a searchable register; fewer counter visits.
+    - *for hotel partners:* a private register, guest requests and courier returns.
   - **Customer relationships:**
     - self-service, no install;
     - a notification when a match appears;
@@ -1097,14 +1095,14 @@ marked otherwise, everything comes from the thesis.
     - human moderation of disputes.
   - **Channels:**
     - the mobile web;
-    - partner desks;
-    - signage where losses occur;
+    - QR signage at partner hotels;
+    - local referrals;
     - search engines at the moment of loss;
     - social-media lost-and-found groups.
   - **Customer segments:**
     - *paying:* people who lost something and received a suggestion;
-    - *free and essential:* finders, and institutions holding found objects;
-    - *launch:* students and residents of Bouira.
+    - *free and essential:* finders, hotel partners and public report contributors;
+    - *launch:* Bouira residents, visitors and first partner hotels.
   - **Cost structure:**
     - the pilot at ≈ 4,900 DZD/month (servers 1,956, IFU + CASNOS 2,833,
       domain 125);
@@ -1120,8 +1118,11 @@ marked otherwise, everything comes from the thesis.
 
 ### 7.9 Objectives and timeline
 - **PLN-1, short term (first 12 months):**
-  - production and a supervised pilot at UAMOB;
-  - deliberate work on the cold start, through institutional supply;
+  - production and a B2C public launch in Bouira alongside first B2B hotel
+    partners;
+  - grow public reports directly from residents and visitors; keep hotel
+    registers private and separate;
+  - no university or government data feed is required for launch;
   - an operational report volume concentrated in the pilot wilayas;
   - measure real quality: confirm and reject rates, precision at the
     notification threshold, recovery rate;
@@ -1131,7 +1132,8 @@ marked otherwise, everything comes from the thesis.
   - presence at the moment of loss, through search.
 - **PLN-2, long term (2–5 years):**
   - extend across the wilayas, dense urban ones first;
-  - integrate institutional registers;
+  - consider institutional registers after the commercial pilot is validated
+    and appropriate agreements are in place;
   - a native mobile app with reporting from the camera;
   - new categories: documents, vehicle papers, pets;
   - become the reference platform, "measured not by user count but by the
@@ -1368,7 +1370,8 @@ DZD per month, 0–36,000):
 **10.5 Market funnel** (three stacked rounded bars, narrowing):
 - TAM 36.2 M internet users;
 - SAM ≈ 24 M urban connected (36.2 M × 66.8 %), indicative;
-- SOM: pilot campus and wilaya (UAMOB → Bouira → Algiers).
+- SOM: Bouira public users; assess the B2B hotel market separately, then
+  expand to other dense urban markets.
 
 **10.6 Positioning matrix** (x = who searches, manual → automatic; y = works on
 any object without preparation, no → yes; coordinates 0–1):
@@ -1384,8 +1387,8 @@ any object without preparation, no → yes; coordinates 0–1):
 - Inputs:
   - "Person who lost → Lost report" (rose chip);
   - "Person who found → Found report + verification questions" (teal chip);
-  - "Partner institution → publishes its register as found reports" (teal,
-    dashed, "target").
+  - "Later partner institution → possible agreed register integration" (teal,
+    dashed, "future option").
 - The inputs converge on a forest box: "Sabtou AI matching · ≈ 0.6 s".
 - Then the steps:
   - "Ranked suggestions + reasons · both notified at ≥ 70 %";
@@ -1469,9 +1472,12 @@ presenter.
    report with the whole opposite pool, and keeps comparing for as long as the
    report is open. It works across languages and photos, and it never exposes
    anyone's contact details.
-2. **"What about the cold start?"** The found side is the scarce one. We fill it
-   through institutions, whose registers become found reports. We concentrate on
-   one campus, then one wilaya, and put signage where losses happen.
+2. **"What about the cold start?"** The public pool grows from direct lost and
+   found reports by residents and visitors, so we start in Bouira and build
+   local participation through search, social media, referrals and hotel QR
+   codes. Hotel registers are private and serve each hotel's guests separately.
+   University and government integrations can be considered after the B2B and
+   B2C launch is validated.
 3. **"Why would anyone pay if every report is searchable?"** The paywall sells
    convenience, not access; searching by hand stays free. The first unlock is
    free, and the confidence is visible before paying. The buying rate is not
@@ -1545,10 +1551,10 @@ presenter.
     4 GB server is enough for the pilot, and the 8 GB CX33 covers growth. Storage
     is not a cost driver: photos average 63 KB, so 40 GB holds several hundred
     thousand. The modular monolith allows modules to be extracted later.
-20. **"Why would an institution join?"** It gets a searchable register with no
-    licence cost, fewer counter visits, automatic matching against loss reports
-    nationwide, and a record of restitutions. Its staff use the same form as
-    citizens.
+20. **"Could an institution join later?"** Potentially. It could gain a
+    searchable register, fewer counter visits, matching against public loss
+    reports and a record of restitutions. That would require a suitable
+    agreement and is not part of the initial launch plan.
 21. **"Are there similar platforms abroad?"** The thesis doesn't cover foreign
     platforms. Answer from your own knowledge if asked, and do **not** put any on
     the slides.

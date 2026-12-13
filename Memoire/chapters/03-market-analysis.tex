@@ -32,8 +32,6 @@ Internet subscriptions (Q2 2025)         & 59.10 M  & ARPCE~\cite{arpce2025} \\
 Mobile lines                             & 54.80 M  & ARPCE~\cite{arpce2025} \\
 Mobile penetration rate                  & 115.77\,\% & ARPCE~\cite{arpce2025} \\
 Urban population                         & $\approx$ 66.8\,\% & Macrotrends~\cite{macrotrends2025} \\
-University students (2024--2025)         & $>$ 1.80 M & MESRS~\cite{mesrs2025} \\
-Higher-education institutions            & $>$ 130   & MESRS~\cite{mesrs2025} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -49,7 +47,7 @@ anything is the friction that loses the report.
 
 \paragraph{It is urban.} Roughly two thirds of Algerians live in urban
 areas~\cite{macrotrends2025}, and loss events concentrate further still --- in
-transport, markets, campuses and commercial centres. Density matters more than
+transport, markets, hotels and commercial centres. Density matters more than
 national totals for this product, because matching only works where both a loss
 and a discovery occur within the same place and period.
 
@@ -84,8 +82,8 @@ narrows deliberately, as shown in Figure~\ref{fig:market-funnel}.
   \node[draw=uamobblue, fill=uamobblue!30, rounded corners=2pt, align=center,
         font=\footnotesize, text width=6.4cm, inner sep=6pt] (som) at (0,0.4)
     {\textbf{SOM --- Serviceable obtainable market}\\
-     pilot wilayas and partner campuses\\
-     {\scriptsize(year one: Bouira, then Algiers)}};
+     B2C: Bouira residents and visitors\\
+     {\scriptsize(B2B hotel market assessed separately)}};
 
   \draw[flowarrow] (tam.south) -- (sam.north);
   \draw[flowarrow] (sam.south) -- (som.north);
@@ -97,19 +95,17 @@ indicative rather than surveyed.}
 \label{fig:market-funnel}
 \end{figure}
 
-The launch segment is therefore \textbf{connected urban residents of dense
-wilayas, reached first through institutions rather than individually}. Three
-characteristics define it:
+The launch has two complementary segments: \textbf{B2C residents and visitors}
+who submit public lost and found reports, and \textbf{B2B partner hotels} using
+private registers for their guests. Both start in Bouira to build local usage
+density. The public report pool grows through direct user participation; hotel
+records are not fed into that shared pool. No university or government data
+partnership is needed at launch. The first users and customers are:
 
 \begin{itemize}
-  \item \textbf{Students and campus staff.} More than 1.8 million students study
-        across over 130 institutions~\cite{mesrs2025}. A campus is a bounded
-        space with high object turnover, an existing lost-property desk, and a
-        population already comfortable with digital services --- the ideal pilot
-        ground, and the reason the first deployment targets Akli Mohand Oulhadj
-        University of Bouira.
-  \item \textbf{Users of public transport and commercial centres}, where loss
-        events cluster and where operators already hold unsearchable registers.
+  \item \textbf{Connected residents and visitors in Bouira.} They can report
+        losses and discoveries directly, use the shared public pool, and
+        validate whether local report density produces useful matches.
   \item \textbf{People who already report losses online}, in social-media
         groups. They have demonstrated the behaviour the platform needs; what
         they lack is a system that does the comparing.
@@ -141,11 +137,11 @@ are looking for. Lost property inverts that: neither party knows the other
 exists, and neither can formulate the query that would surface the other.
 
 \paragraph{Institutional lost-property desks.} Universities, transport
-operators and municipalities each hold objects and each keeps a register. These
-are not really competitors --- they are the intended partners of
-Chapter~\ref{ch:organization}. But as things stand they compete for the same
-event, and they fail at it: the registers are private, local, paper-based, and
-searchable only by physically visiting during opening hours.
+operators and municipalities each hold objects and keep their own registers.
+They are part of the current landscape and could become integration partners in
+a later stage, but they are not launch dependencies. As things stand, their
+registers are private, local, paper-based, and searchable only by physically
+visiting during opening hours.
 
 \paragraph{Lost-and-found software for venues.} Abroad, services such as
 Chargerback~\cite{chargerback2026} give hotels, airports and stadiums a register
@@ -245,8 +241,9 @@ weaknesses describe the implemented prototype and its current limits;
 opportunities and threats describe the market and operating environment. The
 main launch challenge is to gather enough lost and found reports in each area
 for matching to be useful. The marketing strategy in
-Section~\ref{sec:marketing} addresses this by beginning with a concentrated
-pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
+Section~\ref{sec:marketing} addresses this with direct public-user outreach
+and a separate hotel product, without relying on institutional data feeds.
+Table~\ref{tab:swot} summarizes the analysis.
 
 \subsection{SWOT matrix}
 
@@ -279,7 +276,8 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
 \textbf{Weaknesses (internal)}\par\smallskip
 \begin{itemize}[leftmargin=1em,nosep,topsep=2pt]
   \item At launch, the service may have too few lost and found reports in one
-        area to suggest useful matches. It has no institutional data feeds yet.
+        area to suggest useful matches. Public reports depend on direct user
+        participation; hotel registers remain private to each hotel.
   \item The prototype has not been evaluated in a public pilot, so its real
         matching performance, recovery outcomes and whether users will pay for
         suggestions remain unknown.
@@ -298,10 +296,11 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
   \item Algeria's large, multilingual internet audience and widespread mobile
         access create favourable conditions for a browser-based service
         (Table~\ref{tab:market-size}).
-  \item More than 1.8 million students across over 130 institutions offer
-        concentrated settings for a campus pilot~\cite{mesrs2025}.
-  \item Partnerships with universities, transport operators and municipalities
-        could add found-item reports from existing lost-property registers.
+  \item More than 1.8 million students across over 130 institutions are a
+        possible later user segment and outreach opportunity~\cite{mesrs2025}.
+  \item After the initial B2B and B2C model is validated, agreements with
+        universities, transport operators and municipalities could support
+        optional register integrations.
   \item Existing alternatives leave room for automated pairing based on
         multilingual descriptions and image similarity
         (Figure~\ref{fig:positioning}).
@@ -329,10 +328,11 @@ pilot and institutional partners. Table~\ref{tab:swot} summarizes the analysis.
 \end{tabularx}
 \end{table}
 
-The practical response is to begin the pilot in one community, work with
-partners to add found-item reports, and measure match and recovery outcomes
-before expanding. Feedback from owners can guide improvements to the suggestions,
-while moderation and privacy controls help protect users' trust.
+The practical response is to begin in one community, invite residents and
+visitors to report both lost and found items directly, and onboard hotels for
+their separate private registers. Measure match and recovery outcomes before
+expanding. Feedback from owners can guide improvements to suggestions, while
+moderation and privacy controls help protect users' trust.
 
 \section{The marketing strategy}
 \label{sec:marketing}
@@ -349,19 +349,18 @@ converts.
 The strategy follows from that, and from the cold-start weakness named above.
 
 \begin{enumerate}
-  \item \textbf{Seed supply before demand.} Sign institutional partners first
-        and publish their existing registers into the pool. A user arriving
-        after a loss must find something to match against; an empty platform
-        converts nobody and is never revisited.
-  \item \textbf{Concentrate geographically.} Saturate one campus, then one
-        wilaya, before widening. Match rate depends on density, and a thin
+  \item \textbf{Build the public pool through direct participation.} Invite
+        residents and visitors to submit both lost and found reports through
+        local search, social media and referrals. Hotel registers serve each
+        hotel's guests privately and do not seed the public pool.
+  \item \textbf{Concentrate geographically.} Start in Bouira, then widen to
+        other dense urban markets. Match rate depends on density, and a thin
         national presence produces no matches anywhere.
   \item \textbf{Own the moment of search.} Optimize for the queries people
         actually type after a loss, in all three languages.
-  \item \textbf{Be present where losses happen.} Physical signage at
-        lost-property desks, transport hubs and campus buildings, carrying a
-        direct link --- the cheapest acquisition channel available, placed
-        exactly where the trigger occurs.
+  \item \textbf{Be present where losses happen.} Use QR signage in partner
+        hotels, search visibility and local social channels, with direct links
+        to report or request an item.
   \item \textbf{Lead with recovered objects.} Each successful recovery is the
         only marketing asset that convinces a sceptic, and it is free to
         produce.
@@ -386,12 +385,11 @@ The strategy follows from that, and from the cold-start weakness named above.
         see Chapter~\ref{ch:finance}.
 
   \item \textbf{Place.} The web, reachable from any smartphone browser without
-        installation; and physically, the partner institutions where objects are
-        handed in.
+        installation; and physically, QR codes and information at partner hotels.
 
   \item \textbf{Promotion.} Search visibility in Arabic, French and English;
-        signage at lost-property desks and transport hubs; campus partnerships;
-        recovered-object stories; institutional press.
+        social-media outreach, QR signage at partner hotels, referrals and
+        recovered-object stories.
 
   \item \textbf{People.} A small technical team, with moderation and support
         capacity growing alongside claim volume --- disputes are handled by
@@ -403,8 +401,7 @@ The strategy follows from that, and from the cold-start weakness named above.
 
   \item \textbf{Physical evidence.} The interface itself; notifications;
         published recovery statistics; and the visible presence of the service
-        at partner desks, which is what transfers institutional trust to a new
-        platform.
+        at partner hotels.
 \end{itemize}
 
 \section{Conclusion}
@@ -412,7 +409,8 @@ The strategy follows from that, and from the cold-start weakness named above.
 The market is large, connected and multilingual, but matching creates value
 only where reports are dense. The existing alternatives either leave the search
 to people or require preparation before a loss, which leaves room for a service
-that searches automatically for any object. The strategy therefore starts
-narrow --- one campus, then one wilaya --- fills the found side through
-institutions, and keeps reporting free. Chapter~\ref{ch:organization} describes
-how the service will be produced and organized.
+that searches automatically for any object. The strategy therefore starts in
+Bouira with direct B2C reports and the B2B hotel product, keeps the hotel
+registers private, and keeps public reporting free. Institutional integrations
+remain a possible later expansion. Chapter~\ref{ch:organization} describes how
+the service will be produced and organized.

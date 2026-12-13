@@ -18,8 +18,11 @@ Hotels**:
 - the item comes back at the desk, through a named person with a code, or **by
   courier booked by Sabtou with pickup at the hotel, paid online in advance**.
 
-Hotels come first because partner hotels are available for the pilot, guests
-live far away (courier makes sense), and bookings make claims easy to check. The public Sabtou stays exactly as it is.
+The initial commercial launch combines B2B partner hotels with B2C use of the
+public platform in Bouira. Residents and visitors submit public reports
+directly; each hotel's register stays private and separate. No university or
+government data feed is required. Hotels are a practical first business segment
+because guests often live far away and booking records make claims easy to check.
 
 **User's decisions**
 
@@ -433,7 +436,8 @@ tab:entities, the fig:usecase actors, the test paragraph, the text count.
   fallback, codes) and the division of work.
 - Procurement: courier contract, envelopes.
 - Partners table.
-- Pilot stages: partner hotels + university.
+- Pilot stages: direct B2C reports from Bouira residents and visitors, alongside
+  B2B hotel onboarding; institutional data feeds are a possible later extension.
 - Indicators.
 - Risks: transit loss; the data agreement with each hotel (Law 18-07);
   documents and cash; staff adoption.
