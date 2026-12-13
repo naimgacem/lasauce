@@ -109,7 +109,7 @@ thesis/
 │   ├── 06-financial-plan.tex          ← costs of Ch. 4's servers and of the company, cited; revenue from the real packs
 │   ├── 07-business-model.tex          ← written, canvas drawn in TikZ
 │   └── conclusion.tex                 ← general conclusion
-├── bibliography/references.bib        ← 48 entries, all cited
+├── bibliography/references.bib        ← 51 entries, all cited
 └── figures/                    ← screenshots (8 used in Ch. 5); see figures/README.md
 ```
 
@@ -151,12 +151,16 @@ dinars. Each source is in `references.bib` with the figure used recorded in its
 `note`. The model behind Chapter 6's tables can be re-run from the inputs it
 states; every total was computed, not typed.
 
-**Assumed** — three quantities in Chapter 6 are hypotheses, each varied across
-three scenarios: the share of reports with more suggestions than the free
-unlock covers, the share of those owners who buy, and the monthly report
-volume. The pack mix (50 / 40 / 10 %) is also an assumption, and so is the
-price of the developers' laptops (about 130,000 DZD each, to be replaced by a
-quotation).
+**Assumed** — Chapter 6 varies public report volume, the share of reports with
+a suggestion, the share of those owners who buy, partner hotel counts and
+courier returns per hotel across pessimistic and optimistic scenarios. The
+pack mix (50 / 40 / 10 %), the 5,000 DZD acquisition allowance per new hotel,
+the 30,000 DZD annual base
+marketing allowance, and the laptop and telephone prices are estimates to be
+replaced by measured pilot data or quotations. The 5 % withholding listed by
+the DGI for some digital-platform transactions and the tax treatment of courier
+amounts require confirmation for Sabtou's exact arrangement; the chapter states
+these limitations and the model's assumptions.
 
 **Check before printing** — prices move. Re-verify the cited figures near your
 defence date.

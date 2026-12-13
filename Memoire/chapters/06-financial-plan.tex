@@ -1,519 +1,358 @@
 \chapter{Financial Plan}
 \label{ch:finance}
 
-This chapter prices the platform as it was built (Chapter~\ref{ch:prototype})
-and as it will be operated (Chapter~\ref{ch:organization}). It sets out the
-assumptions of the plan, the operating costs of each phase, the revenue model,
-the volumes needed to break even, the first year of the pilot and the financing
-the project requires.
-
-\section{Basis of the plan}
-
-The costs are the subscriptions, levies and salaries the project would actually
-pay, at public prices consulted in September and December 2026 and cited line
-by line. The revenue comes from the two things the prototype sells --- first,
-returning an object by courier for \projectname{} Hotels
-(Section~\ref{sec:hotels}), and second, unlocking a match suggestion on the
-public platform (Section~\ref{sec:paid-matching}) --- at the prices written in
-its code. What cannot be known before launch, such as how many people will
-report an object in a month, is stated as an assumption and varied across three
-scenarios. Table~\ref{tab:assumptions} lists the assumptions.
-
-\begin{table}[H]
-\centering
-\caption{Assumptions underlying the plan}
-\label{tab:assumptions}
-\singlespacing
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.6cm} X@{}}
-\toprule
-\textbf{Assumption} & \textbf{Basis} \\
-\midrule
-All costs in dinars
-  & The servers are rented from Algerian hosts and the payment gateway is
-    Algerian, so no cost is billed in foreign currency and the plan carries no
-    exchange-rate risk \\
-\addlinespace
-No inference cost
-  & Both AI models run on the platform's own servers: there is no fee per
-    request to any AI provider and no software licence \\
-\addlinespace
-Founders unpaid at first
-  & No one is paid during the demonstration and the pilot year. The cost of
-    paying people is computed separately, as a break-even level, so that it is
-    visible rather than hidden \\
-\addlinespace
-Infrastructure follows activity
-  & The three server configurations of Table~\ref{tab:infrastructure} ---
-    pilot, regional, national --- each rented only when activity requires it \\
-\addlinespace
-Legal form follows revenue
-  & No legal entity is needed to demonstrate the platform. Selling credits
-    requires a registered activity: the pilot runs under the auto-entrepreneur
-    status, and a company is formed only when salaries or the Startup Label
-    are needed \\
-\addlinespace
-Value-added tax
-  & An auto-entrepreneur neither charges nor recovers VAT. The company charges
-    19\,\% on its sales and recovers it on its purchases~\cite{tva2026} \\
-\addlinespace
-Conversion and volume
-  & Unknown before launch: for hotels, three assumed rates of courier returns
-    (Section~\ref{sec:hotel-revenue}); for unlocks, three scenarios
-    (Section~\ref{sec:revenue-factors}) \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\section{Operating costs by phase}
-
-\subsection{Phase 0 --- the demonstration: 0~DZD per month}
-
-Until the defence, the prototype runs on the development laptop, which serves
-both for tests and for demonstrations: no server is rented and no payment card
-is needed. When a demonstration must be reached from elsewhere, the laptop can
-publish it through a free, temporary encrypted tunnel that needs no account; the
-script that opens it is part of the code. Payments run in simulated mode and
-notifications stay inside the application, so no paid service is needed. The
-laptop holds only demonstration accounts, never real users' data.
-
-\subsection{Phase 1 --- the public pilot: about
-  \texorpdfstring{15\,800}{15 800}~DZD per month}
-
-The pilot runs on the servers sized for it in Chapter~\ref{ch:organization}
-and opens real payments, which requires a registered activity. The
-auto-entrepreneur status is the lightest available: its tax (IFU) is 0.5\,\% of
-turnover with a minimum of 10\,000~DZD a year, its social contribution (CASNOS)
-is a flat 24\,000~DZD a year, and it covers turnover up to 5\,000\,000~DZD a
-year~\cite{autoentrepreneur2026} --- far above every scenario of this chapter.
-Table~\ref{tab:phase1-costs} lists every recurring cost.
-
-\begin{table}[htbp]
-\centering
-\caption[Phase~1 recurring costs]{Phase~1 recurring costs. Totals are computed before rounding.}
-\label{tab:phase1-costs}
-\small
-\begin{tabularx}{\textwidth}{@{}L{4.6cm} X r@{}}
-\toprule
-\textbf{Line} & \textbf{Supplier and basis} & \textbf{DZD per month} \\
-\midrule
-Production server (4 vCPU, 8\,GB)        & Hostarts~\cite{hostartsvps2026}               & 7\,200 \\
-Staging and monitoring server (4\,GB)    & Hostarts                                      & 4\,900 \\
-Off-site copies, 100\,GB                 & ICOSNET iBOX, 599 + 19\,\% VAT~\cite{icosnetibox2026} & 713 \\
-Domain name (\code{.dz})                 & 1\,500~DZD a year~\cite{hostarts2026}         & 125 \\
-HTTPS certificates                       & Let's Encrypt through Caddy~\cite{caddy2026}  & 0 \\
-Transactional e-mail                     & Brevo free plan~\cite{brevo2026}              & 0 \\
-IFU, annual minimum                      & 10\,000~DZD a year~\cite{autoentrepreneur2026} & 833 \\
-CASNOS                                   & 24\,000~DZD a year                            & 2\,000 \\
-\midrule
-\textbf{Total per month}                 &                                               & \textbf{15\,771} \\
-\textbf{Total per year}                  &                                               & \textbf{189\,254} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-The servers and the domain are the pilot configuration of
-Table~\ref{tab:infrastructure}, 12\,824~DZD a month before VAT; because an
-auto-entrepreneur cannot recover VAT, the ICOSNET line costs 114~DZD more.
-Infrastructure is therefore 82\,\% of the pilot's running costs: being in
-business costs 2\,833~DZD a month, while running the service properly ---
-with a spare server, off-site copies and monitoring --- costs 12\,938~DZD.
-
-\paragraph{Payment fees.} Chargily charges no subscription. Its free Starter
-plan covers the first 300 transactions or 300\,000~DZD; beyond that, the Comfort
-plan takes 1.5\,\% of each transaction with a minimum of 15~DZD, includes one
-free payout to the merchant's account per month, and charges 2\,\% on
-refunds~\cite{chargily2026}. The 15~DZD minimum weighs very differently on the
-three packs (Table~\ref{tab:fees}).
-
-\begin{table}[htbp]
-\centering
-\caption[Payment fee on each pack]{Payment fee on each pack under Chargily's Comfort plan, in DZD. The
-average purchase uses the mix assumed in Section~\ref{sec:revenue-factors}.}
-\label{tab:fees}
-\small
-\begin{tabular}{@{}l r r r r@{}}
-\toprule
-\textbf{Pack} & \textbf{Price} & \textbf{Fee} & \textbf{Fee share} & \textbf{Net} \\
-\midrule
-Single unlock & 200    & 15.0 & 7.5\,\% & 185.0 \\
-Pack of 3     & 500    & 15.0 & 3.0\,\% & 485.0 \\
-Pack of 10    & 1\,200 & 18.0 & 1.5\,\% & 1\,182.0 \\
-\midrule
-Average purchase   & 420    & 15.3 & 3.6\,\% & 404.7 \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-The single unlock loses 7.5\,\% of its price to the fee floor, the pack of 3
-only 3\,\%, which supports the interface's choice of presenting the pack of 3 as
-the default (Figure~\ref{fig:billing}).
-
-\subsection{Phase 2 --- a company with salaries: about
-  \texorpdfstring{190\,300}{190 300}~DZD per month}
-
-Two events end the auto-entrepreneur phase: turnover approaching the
-5\,000\,000~DZD ceiling, or the need for the Startup Label, which is granted only
-to companies~\cite{startuplabel2026}. The label exempts the company from profit
-tax (IBS) for four years, renewable for two more, and gives priority access to
-public startup financing. Forming a two-partner SARL costs 283\,610~DZD through
-a turnkey provider, including the notary, the commercial register, the legal
-publication and twelve months of domiciliation, plus a capital of
-100\,000~DZD~\cite{creation2026}. Table~\ref{tab:phase2-costs} gives the
-recurring costs once two developers are paid and the platform runs on the
-regional configuration of Chapter~\ref{ch:organization}.
-
-\begin{table}[htbp]
-\centering
-\caption[Phase~2 recurring costs]{Phase~2 recurring costs, excluding VAT, which the company recovers}
-\label{tab:phase2-costs}
-\small
-\begin{tabularx}{\textwidth}{@{}X r@{}}
-\toprule
-\textbf{Line} & \textbf{DZD per month} \\
-\midrule
-Regional infrastructure: seven servers, off-site copies and domain (Table~\ref{tab:infrastructure}) & 62\,824 \\
-Accountant (range 8\,000--30\,000~DZD)~\cite{creation2026}                                           & 15\,000 \\
-Two developers, 45\,000~DZD gross each, the bottom of the junior range~\cite{ctadz2026}              & 90\,000 \\
-Employer's social contributions on those salaries, 25\,\%~\cite{cleiss2026}                         & 22\,500 \\
-\midrule
-\textbf{Total per month}                                                                             & \textbf{190\,324} \\
-\textbf{Total per year}                                                                              & \textbf{2\,283\,888} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Salaries and contributions are 59\,\% of this total and the servers 33\,\%. As a
-company, the platform must also charge VAT at the normal rate of
-19\,\%~\cite{tva2026}. Keeping the advertised prices unchanged, an average
-purchase of 420~DZD then leaves 337.6~DZD after tax and fees, instead of
-404.7~DZD under the auto-entrepreneur status.
+This chapter presents one five-year forecast for the public platform and
+\projectname{} Hotels. All amounts are in constant 2026 DZD; forecast years
+are N+1 to N+5.
 
 \section{Revenue model}
 
-Reporting, searching and claiming are free, and finders never pay. The platform
-has two sources of revenue, presented here in order of importance. The main one
-is \projectname{} Hotels: guests pay to have their object delivered by courier,
-and each delivery leaves more than thirty times what a report brings on the
-public platform. The second is the public platform itself, where owners pay to
-unlock a suggested match. The hotels pay nothing.
+Revenue comes from a 500~DZD service fee on hotel courier returns and public
+match unlocks. Reporting, searching and claiming are free; finders are never
+charged.
 
 \subsection{\projectname{} Hotels: courier returns}
 \label{sec:hotel-revenue}
 
-\projectname{} Hotels (Section~\ref{sec:hotels}) is the main source of revenue,
-and it does not depend on owners buying unlocks. The hotel pays nothing; the guest
-pays only when the item travels by courier, and pays in advance: the courier's
-price, passed on at cost, plus a 500~DZD service fee, of which 150~DZD goes to
-the hotel for packing and handing over the parcel. Collection at reception, or
-through a person the guest names, stays free. Table~\ref{tab:hotel-unit} follows
-one return through the accounts, using Chargily's Comfort plan as in
-Table~\ref{tab:fees}; the fee applies to the whole amount paid, including the
-courier's part.
+Collection at reception is free. For courier delivery, the guest pays the
+carrier's quoted price plus a 500~DZD service fee; 150~DZD goes to the hotel
+for handling. The carrier's charge is passed on at cost, not recorded as
+\projectname{} revenue. Table~\ref{tab:hotel-unit} illustrates a 600~DZD
+Oran--Algiers delivery (Table~\ref{tab:courier-prices}); Chargily charges on
+the full payment.
 
 \begin{table}[H]
 \centering
-\caption[What one courier return leaves to Sabtou]{What one courier return leaves
-to \projectname{}, in DZD: a home delivery from Oran to Algiers
-(Table~\ref{tab:courier-prices})}
+\singlespacing
+\caption[What one courier return leaves to Sabtou]{What one courier return
+leaves to \projectname{}, in DZD. The company column removes the 19\% VAT
+included in the service fee.}
 \label{tab:hotel-unit}
 \small
 \begin{tabular}{@{}l r r@{}}
 \toprule
- & \textbf{Pilot (no VAT)} & \textbf{Company (19\,\% VAT)} \\
+ & \textbf{Pilot: auto-entrepreneur} & \textbf{Company} \\
 \midrule
-Paid by the guest                         & 1\,100  & 1\,100 \\
-Courier, passed on at cost               & $-600$  & $-600$ \\
-VAT included in the 500~DZD fee          & ---     & $-80$ \\
-Hotel's share                             & $-150$  & $-150$ \\
-Payment fee, 1.5\,\% of 1\,100            & $-16.5$ & $-16.5$ \\
+Paid by the guest & 1\,100 & 1\,100 \\
+Courier, passed on at cost & $-600$ & $-600$ \\
+VAT included in the 500~DZD service fee & --- & $-79.83$ \\
+Hotel's share & $-150$ & $-150$ \\
+Chargily fee on the full payment & $-16.50$ & $-16.50$ \\
 \midrule
-\textbf{Left to \projectname{}}           & \textbf{333.5} & \textbf{253.5} \\
+\textbf{Left to \projectname{}} & \textbf{333.50} & \textbf{253.67} \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-A return therefore brings about 333~DZD during the pilot and about 253~DZD once
-the company charges VAT, whatever the destination: the courier's price only
-moves the payment fee, by at most 4~DZD. One courier return is worth as much as
-33 reports in the base scenario of Section~\ref{sec:revenue-factors}. How many
-returns a hotel generates is not yet known: it depends on the hotel's size, on
-how many guests ask, and on how many of them choose the courier rather than the
-desk. Table~\ref{tab:hotel-breakeven} therefore expresses the break-even in
-courier returns per month, and converts it into partner hotels for three
-assumed rates of two, five and ten courier returns per hotel per month.
+\subsection{Public platform: unlocking match suggestions}
 
-\begin{table}[H]
-\centering
-\caption[Break-even in courier returns and partner hotels]{Break-even of the
-hotel line alone, without any unlock revenue: courier returns per month, and the
-partner hotels needed at 2, 5 or 10 returns per hotel per month}
-\label{tab:hotel-breakeven}
-\small
-\begin{tabular}{@{}l r r r r r@{}}
-\toprule
-\textbf{Cost level} & \textbf{Per month} & \textbf{Returns} & \textbf{Hotels at 2} & \textbf{at 5} & \textbf{at 10} \\
-\midrule
-A: pilot, founders unpaid      & 15\,771  & 48  & 24  & 10  & 5  \\
-C: company, two salaries       & 190\,324 & 751 & 376 & 151 & 76 \\
-\bottomrule
-\end{tabular}
-\end{table}
+Credit packs follow prototype prices: one unlock for 200~DZD, three for
+500~DZD, or ten for 1\,200~DZD. Finder rewards are paid at handover and are
+not platform revenue.
 
-\noindent Ten partner hotels returning five items a month by courier would cover
-the pilot on their own, and about 150 such hotels would pay a company with two
-salaries; every unlock sold on the public platform, described next, comes on
-top. The rates are
-assumptions to be replaced by the pilot's own figures: the first partner hotels
-will give the real number of requests, of courier returns and of collections at
-the desk.
-
-\subsection{Unlocking match suggestions}
-
-The second source of revenue is the public platform. What is sold there is the
-identity of a suggested match, at the prices of Table~\ref{tab:packs}. The reward an owner
-may offer a finder (Section~\ref{sec:claims}) is not part of this revenue: it
-passes from hand to hand at the handover, so the platform takes no commission
-on it, pays no fee on it and never holds money on anyone's behalf. There is no free
-allowance: an owner pays from the first suggestion they unlock. Revenue per report is therefore the product of three factors:
+The assumed pack mix (50\% single, 40\% triple, 10\% ten-pack) averages
+420~DZD for 2.7 unlocks. After the 15.30~DZD average payment fee, contribution
+is 404.70~DZD as an auto-entrepreneur and 337.64~DZD after company VAT at the
+same advertised price~\cite{chargily2026,tva2026}.
 
 \begin{equation}
-\text{revenue per report} \;=\; o \times b \times \bar{p},
+\text{public contribution per report}
+  = o \times b \times (\text{average purchase net of VAT and payment fee}),
 \label{eq:revenue}
 \end{equation}
 
-\noindent where $o$ is the share of reports that receive at least one
-suggestion, $b$ the share of those owners who buy, and $\bar{p}$ the
-average purchase net of the payment fee --- 404.7~DZD under the
-auto-entrepreneur status, and 337.6~DZD once the company also charges VAT.
+\noindent Here $o$ is the share of reports with a suggestion and $b$ the share
+of those owners who buy. The forecast rates are below the deliberately
+match-rich evaluation corpus (31 of 56 reports, or 55\%; Chapter~\ref{ch:prototype}).
 
-\subsection{The three factors}
+\subsection{Forecast assumptions}
 \label{sec:revenue-factors}
 
-\begin{itemize}
-  \item \textbf{Opportunity, $o$.} On the evaluation corpus, 31 of 56 reports
-        (55\,\%) have at least one live suggestion
-        (Section~\ref{sec:eval-matching}). That corpus was written to exercise
-        the matcher and is denser in matching pairs than real traffic will be,
-        so the scenarios stay well below it: 15\,\% (cautious), 25\,\% (base)
-        and 32\,\% (favourable).
-  \item \textbf{Buying rate, $b$.} No measurement exists before launch. The
-        scenarios use 5\,\%, 10\,\% and 20\,\% of the owners who see a locked
-        suggestion. The pilot's first task is to replace these figures with
-        observed ones; the platform already records every unlock and purchase.
-  \item \textbf{Average purchase, $\bar{p}$.} Assuming that half of purchases
-        are single unlocks, 40\,\% packs of 3 and 10\,\% packs of 10, the average
-        purchase is 420~DZD for 2.7 unlocks, which leaves 404.7~DZD after the
-        payment fee.
-\end{itemize}
-
-With these values, one report brings 3.0~DZD of net revenue in the cautious
-scenario, 10.1~DZD in the base scenario and 25.9~DZD in the favourable one ---
-and 2.5, 8.4 and 21.6~DZD once the company charges VAT.
-
-\section{Break-even analysis}
-
-For the hotel line, the break-even is a matter of courier returns, and
-Table~\ref{tab:hotel-breakeven} has already given it: 48 returns a month cover
-the pilot. This section measures the second line on its own, in case no hotel
-signs. Table~\ref{tab:breakeven} gives the number of new reports per month needed to
-cover four levels of cost: the pilot's running costs (level~A); the same plus
-one founder paid the national minimum wage of 24\,000~DZD a
-month~\cite{cleiss2026} (level~B); the company with two salaried developers on
-the regional servers (level~C); and the same company on the national servers
-(level~D). Each server configuration serves a range of activity --- up to
-1\,000 reports a month for the pilot, 15\,000 for the regional configuration,
-about 50\,000 for the national one (Chapter~\ref{ch:organization}) --- so a
-break-even volume is reachable only if it falls inside the range of its own
-configuration. Those volumes are shown in bold.
+Public activity starts in month 4 and hotel returns in month 7 of N+1, giving
+nine and six active months respectively; later years have twelve. Hotels
+remain active after signing. The first partners will measure actual return and
+delivery rates.
 
 \begin{table}[htbp]
 \centering
-\caption[Monthly break-even volumes]{Monthly break-even volumes. Purchases average 420~DZD, counted at
-404.7~DZD after fees for levels A and B and at 337.6~DZD after fees and VAT for
-levels C and D. In bold: volumes inside the range of the configuration that
-produces them.}
+\caption{Five-year volume assumptions by scenario}
+\label{tab:assumptions}
+\small
+\begin{tabularx}{\textwidth}{@{}L{2.6cm} X X@{}}
+\toprule
+\textbf{Input} & \textbf{Pessimistic} & \textbf{Optimistic} \\
+\midrule
+Reports per month, N+1 to N+5
+  & 200, 400, 600, 800, 1\,000
+  & 1\,000, 3\,000, 6\,000, 10\,000, 15\,000 \\
+Partner hotels at year end
+  & 3, 10, 20, 30, 40
+  & 10, 50, 120, 200, 300 \\
+Returns per hotel per month & 2 & 10 \\
+Reports with a suggestion, $o$ & 15\% & 32\% \\
+Suggestion owners who buy, $b$ & 5\% & 20\% \\
+Average public purchase & 420~DZD & 420~DZD \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The 40- and 300-hotel targets equal about 4\% and one third of the 901 coastal
+hotels reported for summer 2026; these are scenarios, not commitments or
+measured demand~\cite{hotelmarket2026}. Costs remain at 2026 levels with no
+inflation. The Chargily Starter allowance (300 transactions or 300\,000~DZD,
+whichever comes first) is prorated across N+1 payments~\cite{chargily2026}.
+
+\section{Forecast costs}
+
+Costs follow Chapter~\ref{ch:organization}; founders are unpaid during the
+pilot. The company forms when its recurring margin can cover company costs or
+after three consecutive years above the auto-entrepreneur threshold, consistent
+with the planning rule in the law~\cite{dgiifu2026}. The model compares gross
+payments, including courier charges, with the threshold, while excluding the
+assumed courier pass-through from revenue. An accountant should confirm
+whether transport disbursements qualify for deduction~\cite{taxcode2026}.
+
+\subsection{Demonstration and pilot}
+
+The local demonstration uses simulated payments. The live pilot adds Algerian
+servers, off-site copies, domain, levies and marketing; hotel acquisition is
+budgeted separately at 5\,000~DZD per new partner (Table~\ref{tab:phase1-costs}).
+
+\begin{table}[htbp]
+\centering
+\caption[Phase~1 recurring costs]{Phase~1 baseline costs, excluding the
+5\,000~DZD acquisition budget for each newly signed hotel.}
+\label{tab:phase1-costs}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.4cm} X r@{}}
+\toprule
+\textbf{Line} & \textbf{Supplier and basis} & \textbf{DZD/month} \\
+\midrule
+Production server (4 vCPU, 8~GB) & Hostarts~\cite{hostartsvps2026} & 7\,200 \\
+Staging and monitoring server (4~GB) & Hostarts & 4\,900 \\
+Off-site copies, 100~GB & ICOSNET iBOX, incl. 19\% VAT~\cite{icosnetibox2026} & 713 \\
+Domain name (.dz) & 1\,500~DZD per year~\cite{hostarts2026} & 125 \\
+HTTPS certificates and transactional e-mail & Caddy and Brevo free tiers~\cite{caddy2026,brevo2026} & 0 \\
+IFU, annual minimum & 10\,000~DZD per year~\cite{dgiifu2026} & 833 \\
+CASNOS & 24\,000~DZD per year~\cite{autoentrepreneur2026} & 2\,000 \\
+Basic marketing budget & Annual planning allowance of 30\,000~DZD & 2\,500 \\
+\midrule
+\textbf{Baseline per month} & & \textbf{18\,271} \\
+\textbf{Baseline per year} & & \textbf{219\,254} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The 12\,938~DZD infrastructure baseline includes non-recoverable VAT on
+off-site copies; the full pilot baseline is 18\,271~DZD/month before partner
+acquisition. IFU and CASNOS assumptions follow the cited rates
+\cite{dgiifu2026,autoentrepreneur2026}.
+
+\subsection{Company and staffing}
+
+The company baseline adds two junior developers at 45\,000~DZD/month each,
+25\% employer contributions, regional servers, accounting and administration:
+202\,824~DZD/month or 2\,433\,888~DZD/year
+(Table~\ref{tab:phase2-costs})~\cite{ctadz2026,cleiss2026}.
+
+\begin{table}[htbp]
+\centering
+\caption[Phase~2 recurring costs]{Phase~2 recurring company baseline, excluding
+the acquisition budget for new hotels and the one-time formation and equipment
+costs.}
+\label{tab:phase2-costs}
+\small
+\begin{tabularx}{\textwidth}{@{}X r@{}}
+\toprule
+\textbf{Line} & \textbf{DZD/month} \\
+\midrule
+Regional servers, off-site copies and domain (Table~\ref{tab:infrastructure}) & 62\,824 \\
+Two junior developers, 45\,000~DZD gross each~\cite{ctadz2026} & 90\,000 \\
+Employer social contributions, 25\%~\cite{cleiss2026} & 22\,500 \\
+Accountant~\cite{creation2026} & 15\,000 \\
+Administration and domiciliation (estimate) & 10\,000 \\
+Base marketing budget & 2\,500 \\
+\midrule
+\textbf{Baseline per month} & \textbf{202\,824} \\
+\textbf{Baseline per year} & \textbf{2\,433\,888} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Formation (283\,610~DZD) and equipment (306\,000~DZD) are one-time
+589\,610~DZD costs. The 100\,000~DZD share capital is a financing use, not an
+expense. Startup Label approval, and its tax exemption, is assumed but not
+guaranteed~\cite{creation2026,startuplabel2026}.
+
+\subsection{Five-year cost schedule}
+
+The five-year cost totals in Table~\ref{tab:annual-results} vary with the
+scenario's transition date. They include operating and one-time costs; hotel
+shares and payment fees are listed separately.
+
+Regional servers begin above 1\,000 reports/month; no scenario reaches national
+capacity. Company revenue excludes 19\% VAT. The model uses 0.5\% IFU on
+platform turnover and excludes documented courier pass-throughs. A possible
+5\% withholding on digital-platform transactions is not included and requires
+tax advice before launch~\cite{dgiifu2026}.
+
+\section{Sales forecasts}
+
+Table~\ref{tab:annual-sales} combines both products. Revenue excludes the
+carrier's pass-through and, in company years, output VAT.
+
+\begin{table}[htbp]
+\centering
+\caption{Five-year sales forecast by scenario, in DZD except volumes}
+\label{tab:annual-sales}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
+\toprule
+\textbf{Line} & \textbf{N+1} & \textbf{N+2} & \textbf{N+3} & \textbf{N+4} & \textbf{N+5} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Pessimistic}} \\
+Hotels at year end & 3 & 10 & 20 & 30 & 40 \\
+Hotel returns & 36 & 240 & 480 & 720 & 960 \\
+Public reports & 1\,800 & 4\,800 & 7\,200 & 9\,600 & 12\,000 \\
+Paid unlocks & 14 & 36 & 54 & 72 & 90 \\
+Hotel revenue & 18\,000 & 120\,000 & 240\,000 & 360\,000 & 480\,000 \\
+Public revenue & 5\,670 & 15\,120 & 22\,680 & 30\,240 & 37\,800 \\
+\textbf{Total revenue} & \textbf{23\,670} & \textbf{135\,120} & \textbf{262\,680} & \textbf{390\,240} & \textbf{517\,800} \\
+Payments processed & 45\,270 & 279\,120 & 550\,680 & 822\,240 & 1\,093\,800 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textbf{Optimistic}} \\
+Hotels at year end & 10 & 50 & 120 & 200 & 300 \\
+Hotel returns & 600 & 6\,000 & 14\,400 & 24\,000 & 36\,000 \\
+Public reports & 9\,000 & 36\,000 & 72\,000 & 120\,000 & 180\,000 \\
+Paid unlocks & 576 & 2\,304 & 4\,608 & 7\,680 & 11\,520 \\
+Hotel revenue & 300\,000 & 3\,000\,000 & 6\,050\,420 & 10\,084\,034 & 15\,126\,050 \\
+Public revenue & 241\,920 & 967\,680 & 1\,626\,353 & 2\,710\,588 & 4\,065\,882 \\
+\textbf{Total revenue} & \textbf{541\,920} & \textbf{3\,967\,680} & \textbf{7\,676\,773} & \textbf{12\,794\,622} & \textbf{19\,191\,933} \\
+Payments processed & 901\,920 & 7\,567\,680 & 17\,775\,360 & 29\,625\,600 & 44\,438\,400 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Projected results}
+
+Table~\ref{tab:annual-results} deducts hotel shares, payment fees and forecast
+costs from revenue. The pessimistic case remains an auto-entrepreneur; the
+optimistic case forms a company in N+3. These planning cash results include
+full equipment costs when purchased (no depreciation); Startup Label approval
+is assumed and possible 5\% withholding is excluded.
+
+\begin{table}[htbp]
+\centering
+\caption{Projected cash result by scenario, in DZD}
+\label{tab:annual-results}
+\small
+\begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
+\toprule
+\textbf{Scenario and line} & \textbf{N+1} & \textbf{N+2} & \textbf{N+3} & \textbf{N+4} & \textbf{N+5} \\
+\midrule
+\multicolumn{6}{@{}l}{\textbf{Pessimistic}} \\
+Revenue & 23\,670 & 135\,120 & 262\,680 & 390\,240 & 517\,800 \\
+Hotel shares & 5\,400 & 36\,000 & 72\,000 & 108\,000 & 144\,000 \\
+Payment fees & 0 & 4\,511 & 8\,746 & 12\,982 & 17\,217 \\
+Forecast costs & 234\,254 & 254\,254 & 269\,254 & 269\,254 & 269\,254 \\
+\textbf{Cash surplus/(deficit)} & \textbf{$-$215\,984} & \textbf{$-$159\,645} & \textbf{$-$87\,320} & \textbf{5} & \textbf{87\,329} \\
+Cumulative cash result & $-$215\,984 & $-$375\,628 & $-$462\,948 & $-$462\,943 & $-$375\,614 \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textbf{Optimistic}} \\
+Revenue & 541\,920 & 3\,967\,680 & 7\,676\,773 & 12\,794\,622 & 19\,191\,933 \\
+Hotel shares & 90\,000 & 900\,000 & 2\,160\,000 & 3\,600\,000 & 5\,400\,000 \\
+Payment fees & 13\,939 & 134\,251 & 308\,102 & 513\,504 & 770\,256 \\
+Forecast costs & 269\,254 & 1\,033\,652 & 3\,313\,498 & 2\,833\,888 & 2\,933\,888 \\
+\textbf{Cash surplus/(deficit)} & \textbf{168\,727} & \textbf{1\,899\,777} & \textbf{1\,895\,173} & \textbf{5\,847\,230} & \textbf{10\,087\,789} \\
+Cumulative cash result & 168\,727 & 2\,068\,504 & 3\,963\,677 & 9\,810\,906 & 19\,898\,695 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The pessimistic case's cumulative deficit peaks at 462\,948~DZD in N+3 and
+ends at 375\,614~DZD below zero in N+5. The optimistic case is cash-positive
+from N+1. Founder labour is unpaid before incorporation.
+
+\section{Analysis and financing needs}
+
+\subsection{Break-even}
+
+Each product's break-even is shown separately. The hotel table uses
+Table~\ref{tab:hotel-unit}'s contribution per return and excludes hotel
+acquisition and one-time formation costs.
+
+\begin{table}[H]
+\centering
+\singlespacing
+\caption[Hotel-only break-even]{Hotel-only break-even: hotels needed at the
+pessimistic rate of 2 or optimistic rate of 10 returns per hotel per month.}
+\label{tab:hotel-breakeven}
+\small
+\begin{tabularx}{\textwidth}{@{}X r r r r@{}}
+\toprule
+\textbf{Cost level} & \textbf{DZD/month} & \textbf{Returns/month} &
+  \shortstack{\textbf{Pessimistic}\\2 returns/hotel} &
+  \shortstack{\textbf{Optimistic}\\10 returns/hotel} \\
+\midrule
+A: pilot, founders unpaid & 18\,271 & 55 & 28 & 6 \\
+C: company, two developers, regional servers & 202\,824 & 800 & 400 & 80 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The public-only table shows required monthly reports at each cost level under
+both conversion scenarios. Capacity is 1\,000 reports on pilot servers,
+15\,000 on regional and about 50\,000 on national servers.
+
+\begin{table}[htbp]
+\centering
+\caption[Monthly break-even volumes]{Public-only monthly break-even volumes.
+Purchases average 420~DZD before payment fees, and 337.64~DZD net of VAT and
+fees under the company status. Bold values fall within the server range for
+their cost level.}
 \label{tab:breakeven}
 \small
 \setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\textwidth}{@{}X r r r r r@{}}
+\begin{tabularx}{\textwidth}{@{}X r r r r@{}}
 \toprule
- & \textbf{Cost} & & \multicolumn{3}{c}{\textbf{New reports per month}} \\
-\cmidrule(l){4-6}
-\textbf{Level} & \textbf{DZD/month} & \textbf{Purchases} & \textbf{Cautious} & \textbf{Base} & \textbf{Favourable} \\
+ & \textbf{Cost} & \textbf{Purchases} & \multicolumn{2}{c}{\textbf{New reports per month}} \\
+\cmidrule(l){4-5}
+\textbf{Level} & \textbf{DZD/month} & & \textbf{Pessimistic} & \textbf{Optimistic} \\
 \midrule
-A: pilot, founders unpaid                  & 15\,771  & 39  & 5\,196   & 1\,559  & \textbf{609} \\
-B: A + one minimum wage                    & 39\,771  & 98  & 13\,103  & 3\,931  & 1\,536 \\
-C: company, two salaries, regional servers & 190\,324 & 564 & 75\,158  & 22\,547 & \textbf{8\,808} \\
-D: company, two salaries, national servers & 254\,424 & 754 & 100\,471 & \textbf{30\,141} & 11\,774 \\
+A: pilot, founders unpaid & 18\,271 & 46 & 6\,020 & \textbf{706} \\
+B: A + one minimum-wage employee & 48\,271 & 120 & 15\,904 & 1\,864 \\
+C: company, two developers, regional & 202\,824 & 601 & 80\,095 & \textbf{9\,387} \\
+D: company, two developers, national & 266\,924 & 791 & 105\,408 & \textbf{12\,353} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{axis}[
-    width=0.94\textwidth, height=7.0cm,
-    xmin=0, xmax=6000, ymin=0, ymax=50000,
-    xlabel={New reports per month},
-    ylabel={Net revenue, DZD per month},
-    xtick={0,1000,2000,3000,4000,5000,6000},
-    ytick={0,10000,20000,30000,40000,50000},
-    scaled ticks=false,
-    /pgf/number format/.cd, 1000 sep={\,},
-    axis lines*=left,
-    ymajorgrids, grid style={draw=black!10},
-    tick label style={font=\scriptsize},
-    label style={font=\scriptsize},
-    legend style={font=\scriptsize, draw=none, at={(0.5,-0.2)},
-                  anchor=north, legend columns=3,
-                  /tikz/every even column/.append style={column sep=8pt}},
-    legend cell align=left,
-    clip=true,
-  ]
-  \addplot[very thick, draw=uamobblue, domain=0:6000, samples=2]
-    {25.901*x};
-  \addlegendentry{Favourable}
-  \addplot[very thick, draw=uamobblue!60, domain=0:6000, samples=2]
-    {10.117*x};
-  \addlegendentry{Base}
-  \addplot[very thick, draw=uamobblue!30, domain=0:6000, samples=2]
-    {3.035*x};
-  \addlegendentry{Cautious}
+Public-only break-even is within pilot capacity only in the optimistic case
+(706 reports/month); the pessimistic case needs 6\,020. At company scale,
+optimistic conversion needs 9\,387 reports on regional servers, while the
+pessimistic case needs 80\,095, beyond national capacity. For hotels, the
+pessimistic and optimistic rates require 28 and 6 partners to cover pilot
+costs, or 400 and 80 to cover company costs.
 
-  \addplot[thick, dashed, draw=todoborder, domain=0:6000, samples=2, forget plot]
-    {15771};
-  \addplot[thick, dashed, draw=todoborder, domain=0:6000, samples=2, forget plot]
-    {39771};
-  \draw[thin, dotted, draw=black!60] (axis cs:1000,0) -- (axis cs:1000,50000);
-  %  Labels sit where no revenue line passes: between the base line and the
-  %  cautious line for A, above the base line's crossing for B, and left of the
-  %  dotted line for the pilot's range.
-  \node[font=\scriptsize, text=todoborder, anchor=south west] at (axis cs:2050,15771)
-    {Level A: 15\,771 DZD};
-  \node[font=\scriptsize, text=todoborder, anchor=south west] at (axis cs:2050,39771)
-    {Level B: 39\,771 DZD};
-  \node[font=\scriptsize, text=black!60, anchor=north east]
-    at (axis cs:970,49000) {pilot range};
-\end{axis}
-\end{tikzpicture}
-\caption[Net monthly revenue against the number of new reports]{Net monthly revenue against the number of new reports, for the three
-scenarios (favourable: $o=32\,\%$, $b=20\,\%$; base: $o=25\,\%$, $b=10\,\%$;
-cautious: $o=15\,\%$, $b=5\,\%$), compared with cost level A (the pilot's running
-costs) and level B (A plus one minimum wage). The dotted line marks the volume
-the pilot servers are sized for. Levels C and D (190\,324 and 254\,424~DZD) lie
-far above the chart.}
-\label{fig:breakeven}
-\end{figure}
+\subsection{Financing requirement}
 
-Read together, Table~\ref{tab:breakeven} and Figure~\ref{fig:breakeven} say
-three things.
+The pessimistic case needs at most 462\,948~DZD in working capital; the
+optimistic case is cash-positive from N+1. A company launch without retained
+earnings needs about 1.91~million~DZD: six months' operating costs
+(1\,216\,944~DZD), formation and equipment (589\,610~DZD), and share capital
+(100\,000~DZD). This reserve excludes hotel acquisition and is separate from
+the scenario forecasts. Funding applications should use pilot results and
+consider incubator and public startup schemes (Chapter~\ref{ch:organization}).
 
-\begin{itemize}
-  \item \textbf{In the favourable scenario the business works at regional
-        scale.} The pilot covers its own costs from about 600 reports a month,
-        and a company paying two developers breaks even at about 8\,800 reports
-        a month, within the regional configuration.
-  \item \textbf{In the base scenario it needs national scale.} The pilot does
-        not cover its costs within its own range, and the company breaks even at
-        about 30\,100 reports a month, on the national servers.
-  \item \textbf{In the cautious scenario the paid tier alone cannot pay a
-        team}: the volumes needed exceed every configuration of
-        Chapter~\ref{ch:organization}.
-\end{itemize}
-
-The buying rate is the lever. At 15\,000 reports a month --- the top of the
-regional range --- the company breaks even if, with $o = 25\,\%$, 15\,\% of the
-owners shown a locked suggestion buy one. That figure is the target the pilot
-must approach, and it is measured by the platform itself.
-
-\section{First-year projection}
-
-Table~\ref{tab:year1} follows the stages of the pilot
-(Table~\ref{tab:pilot-stages}): the servers and the levies are paid for twelve
-months, but the platform is open to the public, and sells, only from the fourth
-month. The nine months of activity are taken at three steady volumes, each
-paired with its scenario: 200 reports a month for the cautious case, 500 for
-the base case and 1\,000 for the favourable case. Chargily's Starter allowance
-is treated as a one-time allowance, which is the conservative reading.
-
-\begin{table}[htbp]
-\centering
-\caption[First year of the pilot]{First year of the pilot, in DZD: twelve months of costs, nine months
-open to the public. Purchases are expected values, rounded.}
-\label{tab:year1}
-\small
-\begin{tabularx}{\textwidth}{@{}X r r r@{}}
-\toprule
- & \textbf{Cautious} & \textbf{Base} & \textbf{Favourable} \\
-\midrule
-New reports per month, months 4--12        & 200       & 500      & 1\,000 \\
-Reports in the year                        & 1\,800    & 4\,500   & 9\,000 \\
-Purchases                                  & 14        & 113      & 576 \\
-Unlocks sold                               & 38        & 305      & 1\,555 \\
-\midrule
-\textbf{Revenue}                           & \textbf{5\,880} & \textbf{47\,460} & \textbf{241\,920} \\
-\midrule
-Payment fees (first 300 purchases free)    & 0         & 0        & 4\,223 \\
-Servers and off-site copies, 12 months     & 153\,754  & 153\,754 & 153\,754 \\
-Domain name                                & 1\,500    & 1\,500   & 1\,500 \\
-IFU (minimum; 0.5\,\% would be lower)      & 10\,000   & 10\,000  & 10\,000 \\
-CASNOS                                     & 24\,000   & 24\,000  & 24\,000 \\
-\textbf{Total costs}                       & \textbf{189\,254} & \textbf{189\,254} & \textbf{193\,477} \\
-\midrule
-\textbf{Result for the year}               & \textbf{$-$183\,374} & \textbf{$-$141\,794} & \textbf{48\,443} \\
-Result per month                           & $-$15\,281 & $-$11\,816 & 4\,037 \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Only the favourable year covers its costs, leaving about 48\,000~DZD for the
-year. The base year loses about 142\,000~DZD and the cautious year about
-183\,000~DZD. In none of the three can the pilot pay its founders.
-
-\section{Financing}
-
-The demonstration costs nothing. The pilot year costs at most about
-190\,000~DZD, of which revenue recovers 3\,\% in the cautious case, a quarter in
-the base case and all of it in the favourable case. That sum is small enough for
-the founders to carry, and no outside
-investor is sought before it, because it buys exactly the two measurements an
-investor would ask for: the opportunity $o$ and the buying rate $b$.
-
-Financing becomes a question at Phase~2. Its one-time needs are the company's
-formation (283\,610~DZD) and capital (100\,000~DZD), and equipment for the two
-developers: two laptops with 16\,GB of memory, estimated at 130\,000~DZD each
-from the prices of Algerian shops in 2026 and to be replaced by a quotation, and
-two entry-level test telephones at 23\,000~DZD each~\cite{mobolist2026}, about
-306\,000~DZD in all. With six months of Phase~2 costs as runway
-(1\,141\,944~DZD), the total is about 1.83 million~DZD. That is the scale of the
-schemes run by ANADE, which reach 10 million~DZD~\cite{anade2025}, and of the
-public startup financing to which the Startup Label gives priority
-access~\cite{startupdz,startuplabel2026}. The pilot's measured conversion rates
-are what such an application would need to show.
+Hotel adoption and return rates drive revenue: each company courier return
+contributes about 254~DZD. A public report contributes about 3~DZD in the
+pessimistic case or 26~DZD in the optimistic case before VAT. The pilot must
+measure usage and confirm tax treatment and Startup Label approval.
 
 \section{Conclusion}
 
-Three conclusions follow from these numbers.
-
-\paragraph{A real service costs more than a prototype, but it scales well.} The
-pilot costs about 15\,800~DZD a month, 82\,\% of it the servers that keep the
-service available and its data safe, and a regional service about
-62\,800~DZD. All of it is paid in dinars, there is no fee per request to any AI
-provider, and per report the cost of the servers falls as the platform grows
-(Chapter~\ref{ch:organization}).
-
-\paragraph{Hotels carry the revenue; unlocks add to it.} Each courier return
-leaves about 333~DZD during the pilot, as much as 33 reports on the public
-platform, so ten partner hotels returning five items a month by courier would
-cover the pilot, and about 150 would pay the company's two salaries
-(Section~\ref{sec:hotel-revenue}). Unlocks alone bring about ten dinars per
-report in the base scenario: a company paying two developers would then need
-about 8\,800 reports a month in the favourable scenario, about 30\,100 in the
-base scenario, and could not break even in the cautious one. Growth therefore
-starts with partner hotels, and the public platform grows alongside them.
-
-\paragraph{The risk is commercial, not technical.} Every uncertain figure in
-this chapter is a volume or a conversion rate. The pilot's purpose is to measure
-them, and the platform already records everything needed to do so.
+The pessimistic case reaches 40 hotels and 1\,000 public reports/month by N+5,
+ending with a 375\,614~DZD cumulative deficit. The optimistic case reaches 300
+hotels and 15\,000 reports/month, forms a company in N+3 and ends with
+19.90~million~DZD cumulative cash. These are projections; the pilot must
+validate demand and tax assumptions before the forecast guides spending.
