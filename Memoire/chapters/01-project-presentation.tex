@@ -2,276 +2,227 @@
 \label{ch:presentation}
 
 This chapter presents the project: the problem it addresses and the idea behind
-\projectname{}, the values it offers its users, the team that carries it, its
-short- and long-term objectives, and the phases of its implementation.
+\projectname{}, the values it offers, the team that carries it, its objectives,
+and the phases of its implementation.
 
 \section{The project idea}
 
-Losing an everyday item can cause a problem far greater than its price:
-identity papers take time to replace, a phone may hold years of photographs,
-and lost keys can leave a household locked out. When someone finds a lost item,
-they may be willing to return it, yet the owner and finder can be in the same
-city without learning about one another's report.
-
-In Algeria, people looking for lost property generally rely on three channels:
+Losing an everyday item can cost far more than its price: identity papers take
+time to replace, a phone may hold years of photographs, and lost keys can leave
+a household locked out. Many lost objects are found by people willing to return
+them, yet the owner and the finder can live in the same city without ever
+learning of each other. In Algeria, people looking for lost property rely on
+three separate channels:
 
 \begin{itemize}
-  \item \textbf{Physical lost-property desks} at transport hubs, universities
-        and municipalities. Their records are separate, so owners must search
-        in person, one office at a time.
-  \item \textbf{Social-media groups}, where unstructured posts can quickly get
-        buried in the feed and become hard to find later.
-  \item \textbf{Word of mouth}, which rarely reaches beyond a person's
-        immediate community.
+  \item \textbf{lost-property desks} at transport hubs, universities and
+        municipalities, each with its own register, searched in person, one
+        office at a time;
+  \item \textbf{social-media groups}, where posts are quickly buried in the
+        feed and hard to find later;
+  \item \textbf{word of mouth}, which rarely reaches beyond a person's
+        immediate circle.
 \end{itemize}
 
-These channels leave owners and finders to make the comparison themselves.
-\projectname{} addresses this gap by automatically comparing lost-item reports
-with found-item reports. Users submit a guided report with a description,
-category, colour, brand, wilaya, place and date, with optional photographs.
-The platform compares the meaning of the descriptions and the visual
-appearance of the photographs, then ranks potential matches and explains the
-reasons behind each suggestion.
-When a match is strong, both users are notified.
-
-Matching works across Arabic, French and English, so reports can be compared
-even when they use different languages or wording. A match does not reveal
-contact details: the person who reported the item reviews the claimant's
-answer to a verification question and approves any exchange of identities.
+None of these channels compares a loss with a find: people must do it
+themselves. \projectname{} does it automatically. A user fills in a guided
+report --- description, category, colour, brand, wilaya, place, date and
+optional photographs --- and the platform compares lost reports with found
+reports by the meaning of their descriptions, in Arabic, French or English, and
+by the appearance of their photographs. It ranks the possible matches, explains
+each one, and notifies both users when a match is strong. Contact details stay
+hidden until the person who reported the item has checked the claimant's answer
+to a verification question.
 
 The same engine runs a second product, \projectname{} Hotels. A hotel keeps a
-private register of the objects its guests leave behind; a guest who lost
-something sends a request from the hotel's page without creating an account;
-the AI ranks the hotel's own items using the stay dates and the room; and once
-the staff approve, the guest collects the object at reception or has it
-delivered by courier, paid online in advance.
-
-The service is designed for smartphone browsers and requires no installation.
-Algeria had 36.2~million internet users at the start of 2025, with internet
-penetration of 76.9\,\%~\cite{datareportal2025}; mobile subscriptions accounted
-for 88.71\,\% of internet subscriptions in the second quarter of
-2025~\cite{arpce2025}.
+private register of the objects its guests leave behind; a guest sends a
+request from the hotel's page without creating an account; the engine ranks the
+hotel's own items using the stay dates and the room; and once the staff
+approve, the guest collects the object at reception or has it delivered by
+courier, paid online in advance. Both products work in any smartphone browser,
+with nothing to install.
 
 \section{Proposed values}
 
 \begin{itemize}
-  \item \textbf{Automatic matching.} Each lost report is compared with found
-        reports, and each found report with lost reports. New reports enter the
-        matching process automatically, so users do not have to search every
-        desk or group themselves.
-
-  \item \textbf{Matching across languages.} The system compares meaning across
-        Arabic, French and English, allowing users to describe an item in the
-        language they know best.
-
-  \item \textbf{Images as evidence.} Photographs provide another way to find
-        potential matches. A useful image can surface a report even when its
-        written description is brief.
-
-  \item \textbf{Suggestions users can assess.} Each suggestion includes a
-        confidence score, shown as a percentage, and reasons supporting the
-        match. Users can weigh this evidence alongside details the system cannot
-        verify.
-
-  \item \textbf{Privacy and owner control.} A suggested match does not reveal
-        contact details. The claimant answers a verification question chosen
-        by the person who reported the item, who reviews the answer and decides
-        whether to share contact information.
-
-  \item \textbf{Coverage across Algeria.} The prototype supports the 58 wilayas
-        in its current location list. Wilaya and place agreement contribute to
-        match ranking; support for the newer wilayas remains future work.
-
-  \item \textbf{Access from a phone.} The service works in a smartphone browser
-        without requiring an app installation. Its interface is available in
-        English, French and Arabic, including a right-to-left Arabic layout.
-
-  \item \textbf{Free core service with credit-based unlocks.} Reporting,
-        browsing, searching and claiming are free. Unlocking a match
-        suggestion uses credits, sold in packs starting at 200~DZD. The models run on Sabtou's own infrastructure, avoiding
-        per-request AI-provider fees. The prototype's checkout uses simulated
-        payments; live payment processing is planned for the public pilot.
+  \item \textbf{Automatic matching.} Every new report is compared with the
+        reports of the opposite kind, and stays in the pool for the reports
+        that follow, so nobody has to search desk by desk or group by group.
+  \item \textbf{Three languages and photographs.} Reports are compared by
+        meaning across Arabic, French and English, so people can write in the
+        language they know best, and photographs give a second, independent
+        way to find a match.
+  \item \textbf{Suggestions people can judge.} Each suggestion shows a
+        confidence, as a percentage, and the reasons behind it.
+  \item \textbf{Privacy and a fair handover.} A suggestion never reveals
+        contact details: the reporter approves a claim first. An owner may
+        offer a reward, but its amount is fixed for each category, so nobody
+        can outbid the real owner.
+  \item \textbf{A free service for hotels.} \projectname{} Hotels gives a hotel
+        a private register searched by the AI at no cost, and returns its
+        guests' objects by courier.
+  \item \textbf{Free reporting, two paid services.} Reporting, searching and
+        claiming are free. Revenue comes mainly from the service fee on hotel
+        courier returns, and also from unlocking match suggestions on the
+        public platform, sold in credit packs from 200~DZD. The AI models run
+        on \projectname{}'s own servers, with no fee per request to an AI
+        provider. Payments are simulated in the prototype.
 \end{itemize}
 
-\section{The team}
+\section{The Team}
+
+The project was carried out by two Master's students in Computer Science,
+specialty \thesisspecialty{}, at Akli Mohand Oulhadj University of Bouira.
+Both students share an academic background in Artificial Intelligence,
+with skills in full-stack web development and applied machine learning.
+They collaborated on the design, development, and implementation of
+\projectname{}, contributing complementary skills and responsibilities
+throughout the project.
 
 \subsection{Student 1: \thesisstudentone}
 
-Master~2 student in Computer Science, specialty \thesisspecialty{}, at Akli
-Mohand Oulhadj University of Bouira, with a focus on full-stack web development
-and applied machine learning.
-
 Main roles and competencies:
 
 \begin{itemize}
-  \item Designed the overall system architecture --- the modular-monolith
-        backend, the separation of model inference onto a background worker, and
-        the choice to hold vectors in the primary database alongside relational
-        data.
-  \item Implemented the backend: a versioned REST API over FastAPI, the
-        asynchronous data layer, eleven database migrations, authentication with
-        rotating refresh tokens, and the image ingestion pipeline.
-  \item Designed and implemented the multimodal matching engine: embedding
-        generation, two-route candidate retrieval, score fusion, similarity
-        calibration and the confidence model.
-  \item Built the front-end application in Next.js and TypeScript, including the
-        trilingual interface and its right-to-left layout.
-  \item Built the paid matching tier (credit ledger and payment gateway
-        integration), the finder's reward and the administration console.
-  \item Built \projectname{} Hotels: the hotels' private registers, guests'
-        requests without accounts, matching within one hotel, and returns at
-        reception or by courier with online payment.
-  \item Packaged the system with Docker Compose and wrote the production
-        deployment kit, with automatic HTTPS, rehearsed end to end on the
-        development machine.
+  \item Designed the overall system architecture, including the
+        modular-monolith backend, the separation of model inference into
+        a background worker, and the integration of vector storage
+        alongside relational data in the primary database.
+
+  \item Implemented the backend: a versioned REST API using FastAPI,
+        the asynchronous data layer, twelve database migrations,
+        authentication with rotating refresh tokens, and the image
+        ingestion pipeline.
+
+  \item Designed and implemented the multimodal matching engine,
+        including embedding generation, two-route candidate retrieval,
+        score fusion, similarity calibration, and the confidence model.
+
+  \item Developed the front-end application using Next.js and
+        TypeScript, including the trilingual interface and its
+        right-to-left layout.
+
+  \item Implemented the paid matching tier, including the credit ledger
+        and payment gateway integration, as well as the finder's reward
+        system and administration console.
+
+  \item Developed \projectname{} Hotels, including private hotel
+        registers, guest requests without accounts, matching within
+        individual hotels, and item returns through reception or
+        courier with online payment.
+
+  \item Packaged the system using Docker Compose and prepared the
+        production deployment kit, including automatic HTTPS,
+        tested end to end on the development machine.
 \end{itemize}
 
 \subsection{Student 2: \thesisstudenttwo}
+
 Main roles and competencies:
+
 \begin{itemize}
-  \item Extended the interface to three languages: translated and wired the
-        Arabic, French and English texts of the application.
-  \item Designed the switch between the light and dark themes.
-  \item Revised the matching score in October 2026 --- how photographs that
-        disagree lower a score, and how the details close the remaining
-        distance --- and made a report be matched again when its date or
-        wilaya changes.
-  \item Added the presentation film of the home page, narrated in Arabic,
-        French and English, with its video player.
-  \item Checked the written thesis against the implementation (October 2026).
+  \item Extended the application interface to support three languages:
+        Arabic, French, and English, including the translation and
+        integration of the corresponding interface texts.
+
+  \item Designed and implemented the switching mechanism between
+        light and dark themes.
+
+  \item Fixed the matching score calculation, ensuring that
+        discrepancies between photographs reduce the similarity score
+        while matching details contribute to improving it. Also
+        implemented automatic re-matching when a report's date or
+        wilaya is updated.
+
+  \item Created, edited, and produced the homepage presentation videos
+        through video montage, explaining how the platform works and
+        demonstrating its main features. Prepared three versions in
+        Arabic, French, and English, and integrated them into the
+        homepage with a dedicated video player.
+
+  \item Reviewed the written thesis to ensure consistency between
+        the documented work and the actual system implementation.
 \end{itemize}
 
 \section{Project objectives}
 
-The core prototype is implemented. The objectives below focus on validating it
-with real users, preparing a reliable public pilot, and expanding the service
-in response to user needs.
+The prototype is built. The objectives now are to validate it with real users,
+run a dependable public pilot, and grow the service from measured results.
 
-\subsection{Short-term objectives (first 12 months of the public pilot)}
+\subsection{Short-term objectives (first 12 months of the pilot)}
 
 \begin{itemize}
-  \item \textbf{Move from demonstration to a public pilot in Bouira.} Establish
-        a dependable deployment for residents and visitors, and validate the
-        public service through direct user reports. No university or government
-        data-sharing agreement is required to launch.
-
-  \item \textbf{Start \projectname{} Hotels with the first partner hotels.}
-        Put the private register, the posters and the QR codes in a first
-        group of hotels, sign a contract with a courier company, and measure
-        requests per hotel, courier returns and the time taken to return an
-        item. Hotels are the first businesses served: a booking makes a claim
-        easy to check, and guests often live far away.
-
-  \item \textbf{Grow the public report pool through B2C use.} Encourage
-        residents and visitors to submit both lost and found reports through
-        local outreach. Hotel registers remain private to each hotel and are
-        matched only within that hotel's guest-request workflow.
-
-  \item \textbf{Build local report density.} Concentrate outreach in the pilot
-        community and set targets for active lost and found reports. Track how
-        often these reports receive useful suggestions alongside registrations.
-
-  \item \textbf{Measure matching and recovery outcomes.} Record owner
-        confirmations and rejections, precision among notified suggestions,
-        approved claims and items marked as recovered. Break down the results by
-        language and category as the pilot produces enough reports.
-
-  \item \textbf{Improve scoring with pilot feedback.} Use owner verdicts to
-        assess confidence calibration and refine the matching weights. Evaluate
-        learned scoring when enough labelled examples are available for a
-        meaningful comparison with the current model.
-
-  \item \textbf{Enable live payments.} Complete the planned auto-entrepreneur
-        registration and Chargily merchant onboarding to move the credit
-        checkout from simulated transactions to live payments. Keep costs and
-        operating assumptions consistent with Chapter~\ref{ch:finance}.
-
-  \item \textbf{Make the service easy to find when it is needed.} Improve
-        search-engine visibility, use social media and referrals, and place QR
-        codes in partner hotels so residents, visitors and hotel guests can
-        find Sabtou when they need it.
+  \item \textbf{Start with the first partner hotels.} Install the private
+        register, the posters and the QR codes in a first group of hotels,
+        sign a contract with a courier company, and measure requests per
+        hotel, courier returns and the time taken to return an item. Hotels
+        come first because a booking makes a claim easy to check and their
+        guests often live far away.
+  \item \textbf{Open the public platform across Algeria.} Invite residents and
+        visitors to report both lost and found items, and concentrate
+        promotion on Bouira, Algiers and its surroundings, and Adrar, so that
+        reports are more likely to meet. No
+        university or government data agreement is needed to launch.
+  \item \textbf{Measure matching and recovery.} Record owners' confirmations
+        and rejections, approved claims and recovered objects, by language and
+        category, and use them to calibrate the scoring.
+  \item \textbf{Move to live payments.} Complete the auto-entrepreneur
+        registration and the Chargily merchant account, so that the simulated
+        checkout becomes a real one (Chapter~\ref{ch:finance}).
+  \item \textbf{Be found at the moment of loss.} Work on search-engine
+        visibility, social media, referrals and the QR codes in partner hotels.
 \end{itemize}
 
-\subsection{Long-term objectives (two to five years after pilot launch)}
+\subsection{Long-term objectives (two to five years after launch)}
 
 \begin{itemize}
-  \item \textbf{Keep geographic coverage current.} Add newly established
-        wilayas to the location list and focus outreach on high-population urban
-        areas where local report density can support matching.
-
-  \item \textbf{Integrate institutional registers.} Move partner lost-property
-        desks --- universities, transport operators, airports, municipalities
-        --- into the shared pool through agreed data-sharing arrangements, so
-        that a citizen's report can be compared with institutional holdings.
-
-  \item \textbf{Open the business product beyond hotels.} Once the hotel
-        pilot has shown that guests ask, that staff keep the register and that
-        courier returns pay, offer the same private register, request without
-        an account and courier return to other businesses that keep what
-        their customers leave behind --- airports, train and bus stations,
-        transport operators, shopping centres, stadiums and event halls ---
-        one sector at a time, each using what it knows about its customers,
-        such as a flight, a ticket or a booking.
-
-  \item \textbf{Assess the case for a native mobile application.} Use pilot
-        feedback to determine whether camera-first reporting, offline support or
-        push notifications justify a separate app beyond the existing
-        smartphone-friendly website.
-
-  \item \textbf{Improve matching for different item categories.} Use pilot
-        feedback to test whether the balance between text and image evidence
-        should vary across the existing categories, such as phones, bags, keys
-        and documents. Add categories when user needs and available examples
-        support them.
-
-  \item \textbf{Build a trusted national service.} Grow first through active
-        public users and commercial partners, then consider institutional
-        partnerships where they add value. Measure progress by verified items
-        returned to their owners as well as by active users.
-
-  \item \textbf{Achieve financial sustainability.} Keep reporting, browsing,
-        searching and claims free, with revenue from partner-business courier
-        returns and optional public match unlocks, as described in
-        Chapter~\ref{ch:finance}. Formalize the business and seek
-        the national Startup Label when the service's scale and financing needs
-        justify incorporation~\cite{startupdz}.
+  \item \textbf{Open the business product beyond hotels.} Once the hotel pilot
+        shows that guests ask, that staff keep the register and that courier
+        returns pay, offer the same service to airports, train and bus
+        stations, transport operators, shopping centres, stadiums and event
+        halls, one sector at a time.
+  \item \textbf{Integrate institutional registers.} Where an agreement allows
+        it, bring the found items of universities, transport operators and
+        municipalities into the public pool.
+  \item \textbf{Improve the engine.} Learn the scoring weights from owners'
+        verdicts, adapt them by category, and add the wilayas created in 2025.
+  \item \textbf{Reach financial sustainability.} Keep reporting, searching and
+        claiming free; form a company and seek the national Startup Label when
+        scale and financing needs justify it~\cite{startupdz}.
 \end{itemize}
 
 \section{Project implementation phases}
 
-The project took approximately one year, from December to the following
-December. Table~\ref{tab:implementation-phases} summarizes the main phases of
-work. Design, implementation and testing overlapped, so the phases describe the
-sequence and outcomes of the work rather than fixed weekly durations.
+The project ran for about one year, from December 2025 to December 2026.
+Table~\ref{tab:implementation-phases} summarizes its phases. Design,
+implementation and testing overlapped, so the phases describe a sequence of
+outcomes rather than fixed durations.
 
 \begin{table}[htbp]
 \centering
 \caption{Main phases of project implementation}
 \label{tab:implementation-phases}
-\small
-\begin{tabularx}{\textwidth}{@{}lX@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{4.0cm} X}
 \toprule
-\textbf{Phase} & \textbf{Work completed} \\
+\headrow \textbf{Phase} & \textbf{Work completed} \\
 \midrule
-Planning and architecture
-  & Defined the project scope, data model and system architecture. \\
-Core platform
-  & Implemented authentication, the multilingual interface, item reports,
-    image uploads, browsing and search. \\
-Matching engine
-  & Added multilingual text and image embeddings, background processing,
-    candidate retrieval, scoring, explanations and notifications. \\
-Claims and operations
-  & Added the verification-based claim process, the finder's reward,
-    credit-based match unlocks, simulated checkout and administration
-    tools. \\
-\projectname{} Hotels
-  & Added hotels' private registers, guests' requests, matching within one
-    hotel, and returns at reception or by courier, with simulated payment and
-    courier. \\
-Evaluation and delivery
-  & Evaluated the prototype, measured its resource use and prepared the
-    deployment configuration and thesis documentation. \\
+1.~Planning and architecture
+  & Project scope, data model and system architecture \\
+2.~Core platform
+  & Accounts, the trilingual interface, reports, photographs, browsing and
+    search \\
+3.~Matching engine
+  & Text and photo vectors, background processing, candidate search, scoring,
+    explanations and notifications \\
+4.~Claims and payments
+  & Verified claims, the finder's reward, paid suggestions with a simulated
+    checkout, administration console \\
+5.~\projectname{} Hotels
+  & Private registers, guests' requests, matching within one hotel, returns at
+    reception or by a simulated courier \\
+6.~Evaluation and delivery
+  & Measurements, deployment kit and thesis \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -281,8 +232,8 @@ Evaluation and delivery
 \projectname{} answers a simple problem --- owners and finders who never learn
 of each other's reports --- with a service that compares reports automatically,
 across three languages and with photographs, and that protects contact details
-behind a verification step. The prototype is built; the objectives that remain
-are to validate it with public users and the first partner hotels in Bouira,
-without relying on institutional data feeds, and then to grow it into a
-national service. The
-next chapter sets out what is new in this approach.
+behind a verification step. A second product brings the same engine to hotels.
+The prototype is built; what remains is to validate it with the first partner
+hotels and with public users across Algeria, without relying on institutional
+data feeds, and then to grow it into a national service. The next chapter sets
+out what is new in this approach.

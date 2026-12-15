@@ -9,10 +9,10 @@
   Lost-and-Found Platform}
 \newcommand{\thesisspecialty}{IA}
 \newcommand{\thesissupervisor}{DJOUABRI Abderazzak}
-\newcommand{\thesispresident}{GHARBI AHCENE Houcine}  % president of the jury
+\newcommand{\thesispresident}{GHARBI AHCENE Hocine}  % president of the jury
 \newcommand{\thesisexaminer}{}          % examiner: leave empty until known
 \newcommand{\thesisstudentone}{GACEM Abdelmounaim}
-\newcommand{\thesisstudenttwo}{AITRAHMANE Houcine}  % leave empty if working alone
+\newcommand{\thesisstudenttwo}{AIT RAHMANE Hocine}  % leave empty if working alone
 \newcommand{\thesisstudentthree}{}        % leave empty if working alone
 \newcommand{\thesisyear}{2025/2026}
 \newcommand{\projectname}{Sabtou}
@@ -56,6 +56,14 @@
   \endgroup
 }
 
+%  \shot[width]{file.png}: a screenshot in a thin grey frame, so that the white
+%  page of the interface stands apart from the paper. The frame is drawn
+%  inside the given width.
+\newcommand{\shot}[2][\linewidth]{%
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+   \fcolorbox{black!28}{white}{%
+     \includegraphics[width=\dimexpr#1-0.8pt\relax]{figures/#2}}}}
+
 %  \screenshot[width][short caption]{file.png}{Caption}{label}  ->  \ref{fig:label}
 %  The short caption, when given, is the entry in the List of Figures; use it
 %  whenever the caption itself runs past one line there.
@@ -63,7 +71,7 @@
   \begin{figure}[htbp]
     \centering
     \IfFileExists{figures/#3}%
-      {\includegraphics[width=#1]{figures/#3}}%
+      {\shot[#1]{#3}}%
       {\figplaceholder[#1]{#3}}%
     \IfValueTF{#2}{\caption[#2]{#4}}{\caption{#4}}
     \label{fig:#5}

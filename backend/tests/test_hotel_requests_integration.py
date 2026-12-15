@@ -90,6 +90,7 @@ REQUEST = {
     "title": "Écouteurs blancs",
     "description": "Écouteurs sans fil dans leur boîtier blanc, oubliés sur la table de nuit.",
     "secret_detail": "Un autocollant bleu à l'intérieur du boîtier",
+    "id_number": "109876543",
     "guest_email": "nadia@example.com",
     "guest_phone": "+213 555 00 00 00",
     "guest_locale": "fr",
@@ -131,6 +132,7 @@ async def test_request_to_pickup_at_reception(client, world, session_factory) ->
     body = mine.json()
     assert body["status"] == "open"
     assert "secret_detail" not in body and "candidates" not in body
+    assert "id_number" not in body and "guest_id_number" not in body
     assert (
         await client.get("/api/v1/guest/request", headers={"X-Guest-Token": "x" * 40})
     ).status_code == 404
@@ -143,6 +145,9 @@ async def test_request_to_pickup_at_reception(client, world, session_factory) ->
         f"/api/v1/staff/hotels/{world['other'].id}/requests/{rid}", headers=_auth(world["rival"])
     )
     assert other.status_code == 404
+    #  The staff see the ID number while they decide.
+    detail = await client.get(f"/api/v1/staff/hotels/{hid}/requests/{rid}", headers=owner)
+    assert detail.json()["guest_id_number"] == "109876543"
 
     unchecked = await client.post(
         f"/api/v1/staff/hotels/{hid}/requests/{rid}/approve",
@@ -157,6 +162,10 @@ async def test_request_to_pickup_at_reception(client, world, session_factory) ->
     )
     assert approved.status_code == 200, approved.text
     assert approved.json()["hotel_return"]["status"] == "awaiting_choice"
+    #  Once compared and approved, the number is erased.
+    assert approved.json()["guest_id_number"] is None
+    async with session_factory() as session:
+        assert (await session.execute(select(HotelRequest))).scalar_one().guest_id_number is None
     reserved = await client.get(f"/api/v1/staff/hotels/{hid}/items/{item['id']}", headers=owner)
     assert reserved.json()["status"] == "reserved"
 

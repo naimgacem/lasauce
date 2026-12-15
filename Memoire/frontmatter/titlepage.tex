@@ -1,5 +1,5 @@
 %  Reproduces the department title page from the reference thesis: the
-%  university logo on both sides of the two state lines, names in capitals.
+%  university logo on both sides of the two state lines, family names in capitals, first names as written.
 %  Names/title/supervisor come from preamble/macros.tex — edit them there.
 %  The logo is figures/logo-uamob.png; a figures/logo-faculty.png, if added,
 %  replaces it on the right.
@@ -48,27 +48,27 @@
 
 \begin{minipage}[t]{0.46\textwidth}\raggedright
   {\large\bfseries Supervised by:}\\[6pt]
-  {\large $\bullet$~\MakeUppercase{\thesissupervisor}}
+  {\large $\bullet$~\thesissupervisor}
 \end{minipage}
 \hfill
 \begin{minipage}[t]{0.46\textwidth}\raggedright
   {\large\bfseries Prepared by:}\\[6pt]
-  {\large $\bullet$~\MakeUppercase{\thesisstudentone}}\\
+  {\large $\bullet$~\thesisstudentone}\\
   \ifdefempty{\thesisstudenttwo}{}%
-    {{\large $\bullet$~\MakeUppercase{\thesisstudenttwo}}\\}%
+    {{\large $\bullet$~\thesisstudenttwo}\\}%
   \ifdefempty{\thesisstudentthree}{}%
-    {{\large $\bullet$~\MakeUppercase{\thesisstudentthree}}\\}%
+    {{\large $\bullet$~\thesisstudentthree}\\}%
 \end{minipage}
 
 % The jury, once known: the president always, the examiner when set.
 \vspace{22pt}
 \ifdefempty{\thesisexaminer}{%
-  {\large\bfseries President of the jury:}~{\large\MakeUppercase{\thesispresident}}%
+  {\large\bfseries President of the jury:}~{\large\thesispresident}%
 }{%
   {\large\bfseries Jury members}\\[6pt]
   \begin{tabular}{@{}r@{~}l@{}}
-    \large President: & \large\MakeUppercase{\thesispresident} \\
-    \large Examiner: & \large\MakeUppercase{\thesisexaminer}
+    \large President: & \large\thesispresident \\
+    \large Examiner: & \large\thesisexaminer
   \end{tabular}%
 }
 

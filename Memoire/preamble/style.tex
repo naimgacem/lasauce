@@ -41,6 +41,8 @@
 %  gaps between words and hyphenates short labels. L{width} is the fixed-width
 %  version; every tabularx X column gets the same treatment.
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+%  R{width}: a right-aligned column for figures whose heading may wrap.
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
 %  For cells that open with a list: treat the cell like the top of a minipage,
 %  so the first item sits on the same line as the row's label instead of one
 %  line below it.
@@ -48,6 +50,56 @@
 \newcommand{\cellstartslist}{\@minipagetrue}
 \makeatother
 \renewcommand{\tabularxcolumn}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% --- Table style ---------------------------------------------------------
+%  One look for every table: booktabs rules in the house blue, a tinted
+%  header row, tinted group rows (scenarios, sub-headings) and a little more
+%  height per row than LaTeX's default, so that figures are easy to follow
+%  across a line. The rule separations are zero so that a tinted row meets
+%  the rule above and below it without a white strip; \arraystretch gives
+%  the space back to every row instead.
+%
+%  Usage, inside a table float, after \caption and \label:
+%    \tablestyle
+%    \begin{tabularx}{\textwidth}{L{3cm} X r}
+%    \toprule
+%    \headrow \textbf{Column} & \textbf{Column} & \textbf{Column} \\
+%    \midrule
+%    \grouprow{3}{Group heading}
+%    ... rows ...
+%    \bottomrule
+%    \end{tabularx}
+%  Column specifications keep the default side padding (no @{}), so that the
+%  text of a tinted row does not touch the edge of its band.
+\colorlet{tableheadbg}{uamobblue!11}
+\colorlet{tablegroupbg}{uamobblue!4}
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\heavyrulewidth}{0.9pt}
+\setlength{\lightrulewidth}{0.45pt}
+\setlength{\cmidrulewidth}{0.45pt}
+\arrayrulecolor{uamobblue!85}
+\newcommand{\tablestyle}{\small\renewcommand{\arraystretch}{1.32}}
+\newcommand{\headrow}{\rowcolor{tableheadbg}}
+\newcommand{\grouprow}[2]{%
+  \rowcolor{tablegroupbg}\multicolumn{#1}{l}{\textbf{#2}}\\}
+%  A total line: the tint of a group row, the text set bold by the caller.
+\newcommand{\totalrow}{\rowcolor{tablegroupbg}}
+
+%  Captions sit above tables and below figures; the label ("Table 4.2") takes
+%  the house blue.
+%  A caption that runs over several lines is set ragged-right, which keeps the
+%  narrow captions of side-by-side screenshots free of wide word gaps; a
+%  one-line caption stays centred.
+\captionsetup{labelfont={bf,color=uamobblue},justification=raggedright,
+  singlelinecheck=true}
+\captionsetup[table]{position=top,skip=5pt}
+
+%  setspace sets ordinary floats single-spaced, but a [H] float bypasses it
+%  and inherits the body's one-and-a-half spacing. The hook makes every table
+%  and figure single-spaced, whatever its placement.
+\AtBeginEnvironment{table}{\singlespacing}
+\AtBeginEnvironment{figure}{\singlespacing}
 
 % --- Lists ---------------------------------------------------------------
 %  One indentation and spacing for every list in the body. Lists inside table
@@ -60,6 +112,9 @@
 %  a page.
 \widowpenalty=10000
 \clubpenalty=10000
+%  Let a page end short rather than stretch the space between paragraphs and
+%  around floats to reach the bottom margin.
+\raggedbottom
 
 % --- Line breaking -------------------------------------------------------
 %  Long identifiers set in typewriter (model names, column names) cannot be

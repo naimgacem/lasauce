@@ -21,62 +21,66 @@ for online. The engine compares the meaning of descriptions in Arabic, French
 and English and the content of photographs, and it runs on an ordinary server,
 without a graphics card or a paid AI service.
 
-The prototype was built and measured. It is covered by 278 automated tests. In
+The prototype was built and measured. It is covered by 285 automated tests. In
 a controlled test, the multilingual model found the right object first in all
 72 searches across the three languages, against 23 for an English-only model.
-On the team's test reports, seven of the eight suggestions judged by their
-owners were correct. The tests also showed what remains to fix: Arabic
-descriptions of different objects still look too alike to the model.
+On the demonstration set of December 2026, the current engine suggested the
+owner's report first for 11 of 16 pairs. On a test register of 30 items, the
+hotel engine ranked the right item first for 22 of 24 guest requests and never
+alerted the staff to a wrong one. The tests also showed what remains to fix:
+Arabic descriptions of different objects still look too alike to the model.
 
 The AI only suggests; people decide. On the public platform, the reporter
 checks the claimant's answer to a verification question before any contact
 details are shared, and the reward an owner may offer is fixed for each
 category, so a claim is judged on evidence, never on money. In hotels, the
-staff approve a request only after checking the booking and a detail only the
-owner knows, and hand the object over only against a six-digit code.
+staff approve a request only after checking the stay, the guest's ID number
+and a detail only the owner knows, and hand the object over only against a
+six-digit code.
 
-The first-stage business model combines partner hotels with the public
-platform. Reporting, searching and claiming are free, finders never pay, and
-hotels pay nothing. The guest pays the courier's
-price plus a 500-dinar service fee, of which 150 go to the hotel. A courier
-return leaves about 334 dinars during the pilot and about 254 dinars once the
-company charges VAT. With base marketing included, the pilot costs about
-18\,300 dinars a month: 55 returns cover it, requiring 28 hotels at the
-pessimistic rate of two returns per month or six at the optimistic rate of ten.
-The company baseline is about 202\,800 dinars a month, or 800 returns: at the
-same respective rates, 400 or 80 hotels. Public unlocks contribute about 3 dinars
-per report in the pessimistic case and 26 in the optimistic case; pilot
-break-even is about 6\,020 or 706 reports a month, respectively. By N+5, the
-pessimistic case reaches 40 hotels and 1\,000 reports a month, with a
-375\,614-dinar cumulative deficit. The optimistic case reaches 300 hotels and
-15\,000 reports a month, forms a company in N+3 and ends at 19.90 million
-dinars cumulative cash. These are projections, not measured demand. The pilot
-must establish how many guests ask, choose delivery and buy unlocks.
+The business model combines partner hotels with the public platform.
+Reporting, searching and claiming are free, finders never pay, and hotels pay
+nothing. The main revenue comes from hotel deliveries: the guest pays the
+courier's price plus a 500-dinar service fee, of which 150 go to the hotel, and
+each return leaves \projectname{} about 333 dinars during the pilot. The pilot
+costs about 18\,300 dinars a month; after paying each hotel its share, it is
+covered by 36 hotels at the pessimistic rate of two returns a month, or six at
+the optimistic rate of ten. A company, with its salaries, needs at least three
+returns per hotel each month. Public unlocks are a second, smaller line: alone,
+they would need about 6\,020 reports a month in the pessimistic case, or 706 in
+the optimistic case, to cover the same pilot. By the fifth year, the
+pessimistic case reaches 40 hotels and 1\,000 public reports a month and ends
+with a cumulative deficit of about 558\,000 dinars; the optimistic case reaches
+300 hotels and 15\,000 reports a month, forms a company in the third year and
+ends with about 14 million dinars of cumulative cash. These are projections,
+not measured demand: the pilot must establish how many guests ask, choose
+delivery and buy unlocks.
 
 \section*{Future work}
 \addcontentsline{toc}{section}{Future work}
 
-The next step is a twelve-month B2B and B2C pilot in Bouira: onboard the first
-partner hotels and open the public platform to residents and visitors. Public
-reports will come directly from users, while each hotel's register stays
-private. University and government data partnerships are not needed for launch
-and can be considered after the commercial pilot. The pilot needs a registered
-activity, a Chargily merchant account so that payments become
-real, and a contract with a courier company. Before it opens, the Arabic bias
-of the text model must be corrected (Section~\ref{sec:eval-limits}), and the
-hotel side needs limits on how often requests can be sent and a refund screen
-for a return that cannot take place. The decisions of owners and hotel staff
-will then be used to calibrate the confidence scores.
-
-Hotels are only the beginning of the business side. The private register, the
-request without an account and the paid courier return fit any business that
-keeps what its customers leave behind: airports, train and bus stations,
-transport operators, shopping centres, stadiums and event halls. Once the hotel
-pilot has proven the model, the same product will open to these businesses one
-sector at a time, each adding courier returns to the main revenue line. If the
-pilot's figures justify it, the project will then become a company, seek the
-Startup Label and prepare a financing envelope of about 1.91 million dinars
-for company formation, equipment, share capital and six months of baseline
-costs if retained earnings are unavailable, with the aim
-of a trusted national service measured by the number of objects returned to
-their owners. The broader roadmap is set out in Chapter~\ref{ch:innovation}.
+\begin{itemize}
+  \item \textbf{Launch, with a focus.} Run a twelve-month B2B and B2C launch:
+        onboard the first partner hotels and open the public platform
+        nationwide, with promotion concentrated in Bouira, Algiers and its
+        surroundings, and Adrar. Public reports will come directly from users,
+        while each hotel's register stays private.
+  \item \textbf{Prepare operations.} Register the activity (and confirm with
+        the CNRC the registration Law 18-05 requires for selling online),
+        obtain a Chargily merchant account, and contract a courier company.
+        Before launch, address the Arabic bias of the text model
+        (Section~\ref{sec:eval-limits}), add request limits and a refund
+        screen for hotel returns that cannot be completed, and test cash on
+        delivery as an alternative to paying by card.
+  \item \textbf{Use pilot results.} Use decisions from owners and hotel staff
+        to calibrate confidence scores; consider university and government
+        data partnerships only after the commercial pilot.
+  \item \textbf{Expand after the hotel pilot.} Offer the business service one
+        sector at a time to airports, train and bus stations, transport
+        operators, shopping centres, stadiums and event halls. Add courier
+        returns to the main revenue line as each sector joins.
+  \item \textbf{Scale when justified.} If the pilot's results support it,
+        form a company, seek the Startup Label and prepare about 2.24 million
+        dinars for company formation, equipment, share capital and six months
+        of baseline costs if retained earnings are unavailable.
+\end{itemize}

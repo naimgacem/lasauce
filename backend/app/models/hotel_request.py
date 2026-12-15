@@ -84,6 +84,10 @@ class HotelRequest(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     color: Mapped[str | None] = mapped_column(String(80), nullable=True)
     brand: Mapped[str | None] = mapped_column(String(120), nullable=True)
     secret_detail: Mapped[str] = mapped_column(Text, nullable=False)
+    #: ID card or passport number, compared by the staff with the identity the
+    #: hotel recorded at check-in. Erased once the request is approved, declined
+    #: or expires: Sabtou keeps no identity document (Law 18-07).
+    guest_id_number: Mapped[str | None] = mapped_column(String(32), nullable=True)
 
     # --- The guest ---
     guest_email: Mapped[str] = mapped_column(CITEXT, nullable=False)

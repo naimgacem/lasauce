@@ -2,45 +2,29 @@
 \addcontentsline{toc}{chapter}{Abstract}
 \markboth{Abstract}{Abstract}
 
-In Algeria, people who lose personal belongings often rely on separate
-lost-property offices or social-media posts to find them. Because these
-channels do not share reports or compare them automatically, a lost item and
-its matching found item can go unnoticed. Businesses face the same gap: hotels
-keep what their guests leave behind, while the guests have gone home with no
-simple way to ask for it. This thesis presents \projectname, an AI platform
-that offers two products built on one matching engine. On the public platform,
-users report a lost or found item with a description, place, date and
-photographs; the platform compares reports by the meaning of their
-descriptions and the visual similarity of their photographs, then notifies
-users of a possible match. The reporter checks a claimant's answer before
-contact details are shared, and owners can thank finders with a reward fixed
-for each category, so that claimants cannot outbid one another.
-\projectname{} Hotels gives each hotel a private register of the items its
-staff find: a guest sends a request from the hotel's page without creating an
-account, the engine searches only that hotel's items using the stay dates and
-the room, and the staff approve before the item is collected at reception or
-sent by courier. Hotels are the first businesses served; airports, stations
-and shopping centres are to follow.
+In Algeria, lost-property offices, hotels and social-media groups keep their
+reports apart, so a lost item and the matching found item often never meet.
+This thesis presents \projectname, an AI-powered lost-and-found platform built
+as a start-up project. It offers two products on one matching engine: a public
+platform where anyone can report a lost or found item, and \projectname{}
+Hotels, which gives each hotel a private register of the objects its guests
+leave behind. The engine compares reports by the meaning of their descriptions,
+in Arabic, French and English, and by the similarity of their photographs,
+using two pre-trained models; contact details or objects are released only
+after a person has verified the claimant.
 
-The prototype runs both products in Arabic, French and English. In a controlled
-evaluation, the multilingual model ranked the matching item first in all 72
-searches between the three languages, against 23 for an English-only model. On
-test reports written by the team, seven of the eight suggestions judged by
-their owners were correct.
+A working prototype was built and evaluated. The multilingual model found the
+matching item in all cross-language test searches, where an English-only model
+failed for Arabic, and the hotel engine ranked the right item first for most
+test requests. The main limit observed is the weaker handling of Arabic
+descriptions.
 
-The business model, summarized in a Business Model Canvas, has two paid
-lines; reporting, searching and claiming stay free. The main line is Sabtou
-Hotels, free for the hotel: a guest who has the item delivered pays the courier
-plus 500~DZD, of which 150~DZD goes to the hotel. The second is unlocking a
-suggested match on the public platform, in credit packs from 200~DZD. The
-five-year forecast combines both products in two cases: pessimistic, with 40
-partner hotels and 1\,000 public reports per month by N+5, and optimistic, with
-300 hotels and 15\,000 reports. A pilot hosted in Algeria costs about
-18\,300~DZD a month including basic marketing; 55 courier returns cover its
-baseline, while public unlocks alone need about 6\,020 reports in the
-pessimistic case or 706 in the optimistic case.
+The thesis also analyses the market, plans the organization of a pilot hosted
+in Algeria, and sets out a five-year financial forecast and a Business Model
+Canvas in which reporting stays free and revenue comes from hotel deliveries and
+optional paid suggestions.
 
-\vspace{0.8cm}
+\vspace{0.6cm}
 \noindent\textbf{Keywords:} lost and found, item recovery, hotels, multilingual
 search, image matching, information retrieval, web platform, business model
 canvas.

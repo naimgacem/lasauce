@@ -4,117 +4,69 @@
 The previous chapters described what \projectname{} is meant to do and why the
 market needs it. This chapter shows what was actually built: a working web
 platform, in Arabic, French and English, that covers the whole cycle from a
-report to the return of an object. It presents the tools used, the way the
-platform is built, the matching engine that carries the innovation of
+report to the return of an object, and its version for hotels. It presents the
+tools, the architecture, the matching engine that carries the innovation of
 Chapter~\ref{ch:innovation}, the main screens, and the tests and measurements
 made on the running prototype. Table~\ref{tab:glance} summarizes the result.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{The prototype at a glance}
 \label{tab:glance}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.2cm} X@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{3.4cm} X}
 \toprule
-\textbf{Aspect} & \textbf{State of the prototype} \\
+\headrow \textbf{Aspect} & \textbf{State of the prototype} \\
 \midrule
-Functions    & Reporting, automatic suggestions, claims and handover with
-               the Sabtou reward, paid suggestions, administration console;
-               \projectname{} Hotels: hotel registers, guest requests, and
-               returns at reception or by courier \\
-Languages    & Arabic (right to left), French and English, with 1\,645 interface
-               texts in each \\
+Functions
+  & Reporting, automatic suggestions, claims and handover with the Sabtou
+    reward, paid suggestions, administration console; \projectname{} Hotels:
+    hotel registers, guest requests, returns at reception or by courier \\
+Languages
+  & Arabic (right to left), French and English, with 1\,645 interface texts in
+    each \\
 Artificial intelligence
-             & Two free pre-trained models, one for text and one for
-               photographs, running on the platform's own processor: no
-               graphics card and no fee per request \\
-Speed        & About 0.6~seconds of processing per report; server responses in
-               under 40~milliseconds \\
-Memory       & About 1.2\,GB for the whole platform \\
-Size         & About 43\,000 lines of code, 113 API routes, 278 automated tests \\
-Not yet live & Real payments (a simulated payment provider is used), the
-               courier (simulated), and e-mail delivery (messages are written
-               to the server log) \\
+  & Two free pre-trained models, one for text and one for photographs, running
+    on the platform's own processor: no graphics card, no fee per request \\
+Speed
+  & About 0.6~seconds of processing per report; server responses in under
+    40~milliseconds \\
+Memory
+  & About 1.2\,GB for the whole platform \\
+Size
+  & About 43\,000 lines of code, 113 API routes, 285 automated tests \\
+Not yet live
+  & Real payments (a simulated payment provider is used), the courier
+    (simulated) and e-mail delivery (messages are written to the server log) \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 Unless stated otherwise, the measurements were taken on the running prototype
-in September 2026; Section~\ref{sec:evaluation} describes the data they were
-taken on and their limits.
+in September 2026; Section~\ref{sec:evaluation} describes the data and its
+limits.
 
 \section{Tools and technologies}
 
-The prototype was developed on one laptop (Intel Core i7-8850H, 16\,GB of
-memory) with Visual Studio Code, and the code is kept in a single Git
-repository hosted on GitHub. Every part of the platform runs in Docker
-containers~\cite{docker}, so that the same configuration runs on the laptop and
-on a server. Table~\ref{tab:stack} lists the technologies and the reason for
-each choice. All of them are free software.
-
-\begin{table}[H]
-%  [H]: as a float it sat alone on a half-empty page, and pushed the
-%  architecture figure above its own section heading.
-\singlespacing
-\centering
-\caption{Technologies used, and why}
-\label{tab:stack}
-\small
-\begin{tabularx}{\textwidth}{@{}L{2.6cm} L{4.2cm} X@{}}
-\toprule
-\textbf{Layer} & \textbf{Technology} & \textbf{Why it was chosen} \\
-\midrule
-Web interface
-  & Next.js 15, React 19, TypeScript, Tailwind CSS~\cite{nextjs,tailwind}
-  & Fast pages on telephones; one codebase for the three languages; Arabic
-    laid out right to left without a separate design \\
-\addlinespace
-Translations
-  & next-intl
-  & English, French and Arabic texts, with the language in every address \\
-\addlinespace
-Application server
-  & FastAPI (Python), SQLAlchemy~\cite{fastapi,sqlalchemy}
-  & Python is the language of the AI libraries; the API documentation is
-    generated from the code \\
-\addlinespace
-Database
-  & PostgreSQL~16 with \code{pgvector}~\cite{postgresql,pgvector}
-  & Accounts, reports, payments and the AI vectors in one database, searchable
-    together \\
-\addlinespace
-Background jobs
-  & Redis and \code{arq}~\cite{redis,arq}
-  & The AI work runs in the background, so a user never waits for it \\
-\addlinespace
-AI models
-  & Multilingual MiniLM for text, CLIP for photographs, both through
-    sentence-transformers~\cite{sentencetransformers}
-  & Free, pre-trained, small enough to run without a graphics card \\
-\addlinespace
-Payments
-  & Chargily Pay~\cite{chargily2026}
-  & Payment in dinars by EDAHABIA or CIB card \\
-\addlinespace
-Deployment
-  & Docker Compose, Caddy
-  & The whole platform starts with one command; Caddy provides HTTPS
-    automatically~\cite{caddy2026} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The prototype was developed on one laptop and kept in a Git repository. The
+interface uses Next.js and React with Arabic, French and English support; the
+API and database use FastAPI and PostgreSQL with \code{pgvector}. Redis and
+\code{arq} run AI work in the background, while multilingual MiniLM and CLIP
+process text and photographs~\cite{nextjs,fastapi,postgresql,pgvector,redis,arq,sentencetransformers}.
+Docker Compose and Caddy run the same setup locally and on a server, with HTTPS
+provided automatically~\cite{docker,caddy2026}; the server deployment kit was
+rehearsed end to end, restoring the demonstration data with identical counts.
+All the selected tools are free software.
 
 \section{How the platform is built}
 
-\subsection{Overall architecture}
-
 The platform has three parts (Figure~\ref{fig:architecture}): the web interface
-that people use; an application server that receives every request and keeps
+that people use; an application server that answers every request and keeps
 the data; and an \emph{AI worker}, a separate program that reads each new report
 and looks for matches. The server and the worker share the same code and the
 same database, but never do each other's job.
 
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
     every node/.append style={execute at begin node={%
@@ -130,7 +82,7 @@ same database, but never do each other's job.
   \node[boxnode, text width=11.6cm] (api) at (0,3.7)
     {\textbf{Application server} (FastAPI)\\
      accounts $\cdot$ reports $\cdot$ photographs $\cdot$ suggestions $\cdot$
-     claims $\cdot$ credits $\cdot$ administration};
+     claims $\cdot$ credits $\cdot$ hotels $\cdot$ administration};
 
   \node[storenode, text width=2.5cm] (redis) at (-4.65,1.3)
     {\textbf{Job queue}\\ Redis};
@@ -164,74 +116,40 @@ payment gateway confirms each payment with a signed message.}
 \label{fig:architecture}
 \end{figure}
 
-Two design decisions follow from this structure.
+Two design choices follow from this structure. First, \textbf{the AI runs in
+the background}. Reading a photograph with the image model takes about a tenth
+of a second, and the two models need 0.9\,GB of memory; doing that while the
+user waits would make reporting slow and every server heavy. The server
+therefore saves the report, answers immediately and places a job in the queue:
+the report is visible at once, its suggestions appear a moment later, and a job
+that fails is retried every 30 minutes.
 
-\paragraph{The AI runs in the background.} Reading a photograph with the image
-model takes about a tenth of a second, and the two models need 0.9\,GB of
-memory. Doing that while the user waits would make reporting slow and every
-server heavy. The application server therefore saves the report, answers
-immediately, and places a job in the queue; the report is visible at once, and
-its suggestions appear a moment later. A report whose processing fails is
-retried automatically every 30 minutes.
-
-\paragraph{The AI vectors stay in the main database.} The central question of
-the platform --- \dq{which reports of the opposite type, still open and from a
+Second, \textbf{the AI vectors stay in the main database}. The central question
+of the platform --- \dq{which open reports of the opposite kind, from a
 plausible date, resemble this one?} --- mixes ordinary conditions with a
-similarity search. Kept in PostgreSQL through the \code{pgvector} extension,
-with an HNSW index for fast nearest-neighbour search~\cite{malkov2020hnsw}, the
-vectors are searched in the same query as the conditions. A separate vector
-store such as FAISS~\cite{johnson2021faiss} would be faster on its own, but the
-conditions would then have to be applied afterwards, in a second system to keep
-consistent. At the scale of the first years, one database is the simpler and
-safer choice.
+similarity search. With the \code{pgvector} extension and an HNSW index for
+fast nearest-neighbour search~\cite{malkov2020hnsw}, PostgreSQL answers both in
+one query. A separate vector store such as FAISS~\cite{johnson2021faiss} would
+be faster on its own, but the conditions would then be applied in a second
+system that must be kept consistent with the first. At the scale of the first
+years, one database is the simpler and safer choice.
 
-\subsection{The data the platform keeps}
-
-Table~\ref{tab:entities} lists the main records, in plain terms. The database
-has twenty-five tables in all, created by eleven versioned migrations; the
-twelve that serve hotels are described in Section~\ref{sec:hotels}. Lost and found
-reports share one table, because they have the same fields and differ only in
-the direction of the search.
-
-\begin{table}[htbp]
-\centering
-\caption{The main records kept by the platform}
-\label{tab:entities}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.4cm} X@{}}
-\toprule
-\textbf{Record} & \textbf{What it holds} \\
-\midrule
-Accounts & Name, e-mail, telephone, role (user or administrator) and status;
-           the password is stored only as an Argon2 fingerprint \\
-Reports  & Lost and found reports: title, description, category, colour, brand,
-           wilaya, place, date, verification question, the reward offered,
-           state, and the description's AI vector \\
-Photographs & Up to five per report, each with its AI vector and a tiny blurred
-           preview used on locked suggestions \\
-Suggestions & One per pair of lost and found reports: scores, confidence,
-           reasons, and state (suggested, confirmed, rejected or withdrawn) \\
-Owners' verdicts & Each confirmation or rejection of a suggestion, kept to
-           calibrate the engine later \\
-Claims   & The claimant's answer and message, the reporter's decision, the
-           reward promised, and the confirmations of the return and of the
-           reward \\
-Credits and payments & Every purchase, unlock and grant as a separate entry; the
-           balance is their sum \\
-Notifications and audit log & In-app messages; every administrator action,
-           with its author and reason \\
-\bottomrule
-\end{tabularx}
-\end{table}
+The database has twenty-five tables, created by twelve versioned migrations. It
+stores accounts; lost and found reports and their photographs; match
+suggestions and owners' verdicts; claims, rewards, credits and payments; and
+notifications with an administrator audit log. Lost and found reports share one
+table, because they have the same fields and differ only in the direction of
+the search. The twelve tables of the hotel product are described in
+Section~\ref{sec:hotels}.
 
 \section{The matching engine}
 
 The matching engine answers one question: \emph{for a new report, which
-reports of the opposite type most probably describe the same object?} It works
-in four steps (Figure~\ref{fig:pipeline}), run by the AI worker each time a
-report is published or changed.
+reports of the opposite kind most probably describe the same object?} The AI
+worker answers it in four steps (Figure~\ref{fig:pipeline}) each time a report
+is published or changed.
 
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,
     every node/.append style={execute at begin node={%
@@ -263,87 +181,82 @@ report is published or changed.
 \label{fig:pipeline}
 \end{figure}
 
-\subsection{Reading reports in three languages}
-
-Each report is turned into numbers that capture its meaning. The description,
-together with its category, colour and brand, is read by
-\code{paraphrase-multilingual-MiniLM-L12-v2}, a compact
-transformer model~\cite{vaswani2017attention,devlin2019bert} trained so that
-sentences with the same meaning receive close vectors~\cite{reimers2019sbert},
-including across more than fifty
-languages~\cite{reimers2020multilingual}. This is what allows a loss reported in
-Arabic to meet a find reported in French. Section~\ref{sec:eval-crosslingual}
-measures it against the English-only model usually used for this task.
-
-Each photograph is read by CLIP ViT-B/32~\cite{radford2021clip,dosovitskiy2021vit},
-an image model trained on hundreds of millions of images and captions, which
-recognizes objects without a fixed list of categories --- an essential property
-for lost property, which can be anything. Photographs are compared only with
-photographs, and every photograph keeps its own vector, so that two reports are
-compared on their best pair of pictures.
-
-\subsection{Finding candidates}
+\subsection{Reading reports and finding candidates}
 \label{sec:retrieval}
 
-The engine never compares a report with the whole database. It first keeps
-only the reports that could be the same object: of the opposite type, still
-open, and dated within six months of the report, a deliberately wide window
-because people often report a loss late or give an approximate date. Category is
-\emph{not} used to exclude anyone: a telephone can reasonably be filed under
-\dq{Phones} or under \dq{Electronics}, and that choice must not hide a match.
+The description, together with its category, colour and brand, is read by
+\code{paraphrase-\allowbreak multilingual-\allowbreak MiniLM-L12-v2}, a
+compact transformer
+model~\cite{vaswani2017attention,devlin2019bert} trained so that sentences with
+the same meaning receive close vectors~\cite{reimers2019sbert}, in more than
+fifty languages~\cite{reimers2020multilingual}. This is what allows a loss
+reported in Arabic to meet a find reported in French
+(Section~\ref{sec:eval-crosslingual}). Each photograph is read by CLIP
+ViT-B/32~\cite{radford2021clip,dosovitskiy2021vit}, an image model trained on
+hundreds of millions of images and captions, which recognizes objects without a
+fixed list of categories --- essential when the object can be anything.
+Photographs are compared only with photographs, and two reports are compared on
+their best pair of pictures.
 
-Among these reports, the candidates are found by two independent routes. The
-first takes the 50 reports whose description is closest in meaning. The second
-looks for reports whose \emph{photographs} resemble this report's photographs,
-so that a clear photograph with a two-word description can still be found ---
-the case a text-only search always misses. Every candidate, whatever its route,
-is then scored on everything available.
+The engine never compares a report with the whole database. It keeps only the
+reports that could be the same object: of the opposite kind, still open, and
+dated within six months, a wide window because people often report a loss late
+or give an approximate date. Category excludes nobody, since a telephone can
+reasonably be filed under \dq{Phones} or \dq{Electronics}. The candidates then
+come by two independent routes: the 50 reports whose description is closest in
+meaning, and the reports whose photographs resemble this report's photographs,
+so that a clear photograph with a two-word description is still found. Every
+candidate is then scored on all the evidence available.
 
 \subsection{Scoring a pair}
 
 Table~\ref{tab:scoring} shows how the confidence of a pair is built. Two
-principles guide it. Evidence that agrees should count, but no accumulation of
-small agreements should ever claim certainty. And a false \dq{we found your
-wallet} costs more trust than a missed suggestion, so the details can only
+principles guide it: evidence that agrees should count, but no accumulation of
+small agreements should ever claim certainty; and because a false \dq{we found
+your wallet} costs more trust than a missed suggestion, the details can only
 strengthen a pair that already resembles, never create one.
 
-\begin{table}[htbp]
+For example, a pair whose wording and photographs give 60\,\%, and which shares
+its category, colour and wilaya (14\,\% in all), reaches
+$60 + 0.14 \times 40 = 65.6\,\%$: still below the notification threshold. The
+same details add only 1.4 points to a pair at 90\,\%, which needed little
+confirmation. Every suggestion also carries the \emph{reasons} that produced
+it --- same category, same wilaya, very similar photographs, found two days
+after the loss, clearly ahead of the others --- stored as codes and shown in the
+reader's language. A bare percentage invites blind trust or blind dismissal;
+the reasons let the owner judge.
+
+\begin{table}[H]
 \centering
 \caption{How the confidence of a suggestion is computed, as implemented}
 \label{tab:scoring}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.3cm} X@{}}
+\tablestyle\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{L{3.5cm} X}
 \toprule
-\textbf{Evidence} & \textbf{How it counts} \\
+\headrow \textbf{Evidence} & \textbf{How it counts} \\
 \midrule
 Wording of the descriptions
   & Similarity of meaning between the two texts, from 0 to 100\,\%. Shared
     exact words, such as a model number or a brand, raise it by up to a
     quarter of the remaining distance to 100\,\%; their absence never lowers
     it \\
-\addlinespace
 Photographs
   & The most similar pair of photographs, rescaled so that two unrelated
     photographs count as zero (Section~\ref{sec:calibration}) \\
-\addlinespace
 Wording and photographs together
-  & Their average. Photographs that disagree can lower the description's score
+  & Their average; photographs that disagree can lower the description's score
     by 10 points at most, because the same object, photographed from another
     angle, can look different. Without photographs, the description counts
     alone \\
-\addlinespace
 Matching details
   & Same category 5\,\%, same colour 4\,\%, same brand 4\,\%, same wilaya
-    5\,\%, same place named up to 5\,\%, close dates up to 4\,\%. Each closes
+    5\,\%, same place named up to 5\,\%, close dates up to 4\,\%; each closes
     that share of the remaining distance to 100\,\% \\
-\addlinespace
 Different categories
   & Minus 5 points \\
-\addlinespace
 A clear leader
   & When the best candidate stands clearly above the second, it closes up to a
     further 5\,\% of the remaining distance \\
-\addlinespace
 Decision
   & Below 55\,\%, the pair is discarded; from 55\,\%, it is shown on the
     report's page; from 70\,\%, both owners are notified \\
@@ -351,34 +264,23 @@ Decision
 \end{tabularx}
 \end{table}
 
-For example, a pair whose wording and photographs give 60\,\%, and which shares
-its category, colour and wilaya (14\,\% in all), reaches
-$60 + 0.14 \times 40 = 65.6\,\%$: still below the notification threshold. The
-same details on a pair at 90\,\% add only 1.4 points, because that pair needed
-little confirmation.
-
-Every suggestion carries the \emph{reasons} that produced it --- same category,
-same wilaya, photographs very similar, found two days after the loss, clearly
-ahead of the others. The worker stores them as codes, and the interface
-translates them into the reader's language. A bare percentage invites blind
-trust or blind dismissal; the reasons let the owner judge.
-
-\subsection{Calibrating the photographs: a lesson from the data}
+\subsection{Calibrating the photographs}
 \label{sec:calibration}
 
 The image model scores almost any two photographs as fairly similar, because
-its vectors occupy a narrow region of their space~\cite{ethayarajh2019anisotropy,liang2022modalitygap}.
+its vectors occupy a narrow region of their
+space~\cite{ethayarajh2019anisotropy,liang2022modalitygap}.
 Figure~\ref{fig:clip-hist} shows it on the prototype's own photographs: the 712
 pairs of photographs from different reports that were not confirmed as the same
 object have a median raw similarity of 0.578, and a third of them (31.9\,\%)
 score 0.65 or more. The five pairs confirmed by their owners score between
 0.861 and 0.949.
 
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
 \begin{tikzpicture}
 \begin{axis}[
-    width=\textwidth, height=6.0cm,
+    width=\textwidth, height=4.8cm,
     xmin=0.25, xmax=1.0, ymin=0, ymax=135,
     xlabel={Raw similarity between two photographs},
     ylabel={Number of pairs},
@@ -411,225 +313,176 @@ same object (triangles). Measured on the evaluation corpus.}
 \label{fig:clip-hist}
 \end{figure}
 
-Used as it is, the raw score would have let every unrelated photograph add more
-than half a point of false evidence to every comparison, and pushed weak
-matches in front of users. The engine therefore treats 0.65 as \dq{no evidence}
-and stretches the range from 0.65 to 1 over 0 to 100\,\%. The typical unrelated
-pair now counts as zero, and the confirmed pairs as 60 to 85\,\%. No automated
-test could have caught this problem, because the code did exactly what it was
-written to do: it was found by looking at real scores.
+Used as it is, the raw score would have let every unrelated photograph add
+false evidence to every comparison and pushed weak matches in front of users.
+The engine therefore treats 0.65 as \dq{no evidence} and stretches the range
+from 0.65 to 1 over 0 to 100\,\%: the typical unrelated pair now counts as
+zero, and the confirmed pairs as 60 to 85\,\%. No automated test could have
+caught this problem, because the code did exactly what it was written to do; it
+was found by looking at real scores.
 
 \subsection{Keeping suggestions up to date}
 
-Matching runs again whenever a report changes in a way that matters: a new
-title or description, category, colour, brand, date, wilaya or photograph. Each run
-updates the existing suggestions instead of duplicating them, and withdraws
-those the new data no longer supports. An owner is notified only when a pair
-\emph{crosses} the 70\,\% threshold, not each time it is re-scored. Finally, every
-confirmation, and every rejection of a suggestion its owner has unlocked, is
-stored as a verdict on the suggestion and its scores; dismissing a locked
-suggestion records no verdict, because its owner has not seen it. The weights of Table~\ref{tab:scoring} are set by hand today;
-these labelled examples are exactly the data needed to fit and calibrate them
-once the pilot has produced enough~\cite{zadrozny2002calibration,guo2017calibration}.
+Matching runs again whenever a report changes; each run updates the existing
+suggestions, withdraws those the new data no longer supports, and notifies an
+owner only when a pair \emph{crosses} 70\,\%. Every owner's verdict is stored
+with its scores: the labelled data needed to calibrate the hand-set weights of
+Table~\ref{tab:scoring} once the pilot has produced
+enough~\cite{zadrozny2002calibration,guo2017calibration}.
+
+\paragraph{Pre-trained models, integrated.} \projectname{} does not train its
+own models: it uses two published, pre-trained models --- multilingual MiniLM
+for text~\cite{reimers2020multilingual} and CLIP for
+photographs~\cite{radford2021clip} --- trained by their authors on very large
+collections of sentences and images. How well the platform understands a
+description or a photograph is therefore the ability of these models, and so
+are their limits, such as the weaker separation of Arabic descriptions
+(Section~\ref{sec:eval-limits}). The project's work was to integrate them into
+a matching system: searching descriptions and photographs as two independent
+routes, calibrating the photo similarity, combining text, photographs and
+details into one confidence, suggesting a category from a photograph
+(Section~\ref{sec:hotels}), and using the context of a stay to rank a hotel's
+items. Training was deliberately left aside, because it needs labelled
+examples that a lost-and-found service only gathers once it runs; a better
+model can later replace either one without changing the rest of the platform.
 
 \section{The user interface}
 
-Figure~\ref{fig:usecase} shows what each kind of user can do in the prototype.
-The same reporting workflow could support institutional partners in a later
-stage, but institutional accounts or data feeds are not needed for launch.
+Visitors can browse reports and submit lost or found items. Registered users
+manage their reports, review suggestions and make claims. Administrators
+moderate content and manage accounts and payments.
 
-\begin{figure}[tb]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-
-  \node[systemframe, minimum width=9.7cm, minimum height=12.6cm] (sys) at (0.65,4.75) {};
-  \node[font=\scriptsize\bfseries\color{uamobblue}, anchor=north] at (0.65,10.95)
-    {\projectname{} platform};
-
-  \begin{scope}[every node/.append style={usecase, minimum width=40mm}]
-    \node (browse)   at (-1.6,10.1) {Browse and search reports};
-    \node (register) at (-1.6, 9.3) {Register and sign in};
-
-    \node (report)   at (-1.6, 8.3) {Report a lost or found item};
-    \node (manage)   at (-1.6, 7.5) {Manage own reports\\ (edit, resolve, delete)};
-    \node (view)     at (-1.6, 6.5) {View ranked match suggestions};
-    \node (verdict)  at (-1.6, 5.7) {Confirm or reject a suggestion};
-    \node (claim)    at (-1.6, 4.9) {Submit a claim with an answer};
-    \node (decide)   at (-1.6, 4.1) {Approve or reject a claim};
-    \node (notified) at (-1.6, 3.3) {Receive notifications};
-
-    \node (stats)    at (-1.6, 2.3) {View platform statistics};
-    \node (accounts) at (-1.6, 1.5) {Manage accounts and credits};
-    \node (moderate) at (-1.6, 0.7) {Moderate reports and photographs};
-    \node (retract)  at (-1.6,-0.1) {Review and retract suggestions};
-    \node (audit)    at (-1.6,-0.9) {Consult payments and the audit log};
-  \end{scope}
-  \begin{scope}[every node/.append style={usecase, minimum width=30mm}]
-    \node (photos)   at (3.4, 8.3) {Upload photographs};
-    \node (unlock)   at (3.4, 6.5) {Unlock a suggestion};
-    \node (buy)      at (3.4, 5.1) {Buy a credit pack};
-    \node (generate) at (3.4, 3.3) {Generate suggestions\\ and notify owners};
-  \end{scope}
-
-  \begin{scope}[-{Stealth[length=4pt]}, draw=rulegray, dashed]
-    \draw (photos.west) -- node[font=\tiny, above] {\guillemotleft extend\guillemotright} (report.east);
-    \draw (unlock.west) -- node[font=\tiny, above] {\guillemotleft extend\guillemotright} (view.east);
-    \draw (buy.north)   -- node[font=\tiny, right] {\guillemotleft extend\guillemotright} (unlock.south);
-  \end{scope}
-
-  \pic at (-6.0,10.3) {actor};
-  \node[font=\tiny, align=center] (lvisitor) at (-6.0,8.75) {Visitor};
-  \pic at (-6.0,6.6) {actor};
-  \node[font=\tiny, align=center] (luser) at (-6.0,4.95) {Registered\\user};
-  \pic at (-6.0,1.6) {actor};
-  \node[font=\tiny, align=center] at (-6.0,-0.05) {Administrator};
-
-  \begin{scope}[-{Triangle[open, length=2.2mm, width=2.2mm]}, draw=rulegray, thick]
-    \draw (-6.0,6.85) -- (lvisitor.south);
-    \draw (-6.0,1.85) -- (luser.south);
-  \end{scope}
-
-  \pic at (6.9,7.0) {actor};
-  \node[font=\tiny, align=center] at (6.9,5.35) {Payment\\gateway};
-  \pic at (6.9,4.0) {actor};
-  \node[font=\tiny, align=center] at (6.9,2.35) {Matching\\worker};
-
-  \foreach \u in {browse,register}
-    \draw[relline] (-5.65,9.84) -- (\u.west);
-  \foreach \u in {report,manage,view,verdict,claim,decide,notified}
-    \draw[relline] (-5.65,6.14) -- (\u.west);
-  \foreach \u in {stats,accounts,moderate,retract,audit}
-    \draw[relline] (-5.65,1.14) -- (\u.west);
-
-  \draw[relline] (6.55,6.54) -- (buy.east);
-  \draw[relline] (6.55,3.54) -- (generate.east);
-
-\end{tikzpicture}
-\caption[Use cases implemented in the prototype]{Use cases implemented in the prototype. A registered user can do
-everything a visitor can, and an administrator everything a registered user
-can (hollow arrows). The matching worker produces suggestions without anyone
-asking for them; the payment gateway confirms purchases.}
-\label{fig:usecase}
-\end{figure}
-
-\subsection{Home page and reporting}
+\subsection{Reporting and suggestions}
 
 The home page states the service in one line and offers the two entry points
 that matter: report something lost, or something found
-(Figure~\ref{fig:home}). Below them, a short film narrated in the visitor's
-language presents the service, and the latest reports follow. The language and
-the light or dark theme can be chosen before signing in.
+(Figure~\ref{fig:home}). A short film narrated in the visitor's language and the
+latest reports follow. A report is filled in through one guided form of five
+steps, the same in both directions (Figure~\ref{fig:report}): a title and a
+description; the category, colour and brand; the wilaya, the place and the
+date; an optional verification question; and up to five photographs.
+Photographs are checked by their content rather than by what the browser
+declares, re-encoded as WebP at most 1\,600 pixels wide, and stripped of the
+location data that phone cameras record, so a finder's picture never reveals
+where they live.
 
-%  Written out rather than through \screenshot: the full page is tall, and the
-%  macro's [htbp] would give it a page of its own.
-\begin{figure}[tb]
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.34\linewidth}
   \centering
-  \includegraphics[width=0.55\linewidth]{figures/home.png}
-  \caption[Home page]{Home page: the two report entry points, the presentation film and the latest reports}
+  \shot{home.png}
+  \caption[Home page]{Home page: the two entry points, the film and the
+  latest reports}
   \label{fig:home}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.50\linewidth}
+  \centering
+  \shot{report-form.png}
+  \caption[Reporting an item]{Reporting an item: step two of five, choosing
+  the category}
+  \label{fig:report}
+\end{minipage}
 \end{figure}
 
-A report is filled in through one guided form of five steps, the same for both
-directions (Figure~\ref{fig:report}): a title and a description, the category,
-colour and brand, the wilaya, the place and the date, an optional verification
-question, and up to five photographs. Photographs are checked by their content
-rather than by what the browser declares, then re-encoded as WebP at most
-1\,600 pixels wide. The location data that phone cameras record inside a photo
-is removed in the same step, so a finder's picture can never reveal where they
-live.
-
-\screenshot[0.55\linewidth]{report-form.png}{Reporting an item: step two of five, choosing the category}{report}
-
-\subsection{Suggestions}
-
 On their report's page, the owner sees the ranked suggestions, each with its
-confidence and the reasons that produced it (Figure~\ref{fig:matches}). The
-owner confirms a suggestion (\dq{this is mine}) or rejects it (\dq{not mine}).
-Keyword search remains available alongside, for a user who knows a brand or a
-model number and wants exactly that word.
+confidence and its reasons (Figure~\ref{fig:matches}), and confirms one
+(\dq{this is mine}) or rejects it (\dq{not mine}). Keyword search remains
+available for a user who knows a brand or a model number.
 
-\screenshot[0.8\linewidth][A confirmed suggestion and its reasons]{item-matches.png}{A confirmed suggestion at 84\,\%: a phone reported lost in French and found in Arabic, with the reasons that produced it}{matches}
+\begin{figure}[H]
+\centering
+\shot[0.64\linewidth]{item-matches.png}
+\caption[A confirmed suggestion and its reasons]{A confirmed suggestion at
+84\,\%: a phone reported lost in French and found in Arabic, with the reasons
+that produced it}
+\label{fig:matches}
+\end{figure}
 
 \subsection{Paid suggestions}
 \label{sec:paid-matching}
 
 Reporting, browsing, searching and claiming are free. What is paid is the
-\emph{suggestion}: the identity of the report that the engine believes describes
-the same object. Each unlock costs one
-credit, and credits are sold in three packs (Table~\ref{tab:packs}).
-Figures~\ref{fig:locked} and~\ref{fig:billing} show a locked suggestion and the
-credit page.
-
-\begin{table}[htbp]
-\centering
-\caption{Credit packs, as set in the code (\code{app/core/pricing.py})}
-\label{tab:packs}
-\small
-\begin{tabular}{@{}l r r r r@{}}
-\toprule
-\textbf{Pack} & \textbf{Credits} & \textbf{Price (DZD)} & \textbf{Per unlock (DZD)} & \textbf{Saving} \\
-\midrule
-Single unlock           & 1  & 200    & 200 & --- \\
-Pack of 3 (highlighted) & 3  & 500    & 167 & 16\,\% \\
-Pack of 10              & 10 & 1\,200 & 120 & 40\,\% \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Four rules make the paid tier trustworthy:
+\emph{suggestion}: the identity of the report that the engine believes
+describes the same object. Each unlock costs one credit, and credits are sold
+singly for 200~DZD, in a pack of three for 500~DZD (167~DZD each) or in a pack
+of ten for 1\,200~DZD (120~DZD each), as set in \code{app/core/pricing.py}
+(Figures~\ref{fig:locked} and~\ref{fig:billing}). Three rules make the paid
+tier trustworthy:
 
 \begin{itemize}
   \item \textbf{What is hidden is removed on the server.} A locked suggestion
         keeps only its confidence, a tiny blurred thumbnail and the number of
-        hidden reasons. The other report's title, photographs, place and date,
-        and the reasons that would describe it, are removed before the answer
-        leaves the server, so they cannot be found in the browser.
-  \item \textbf{Credits are a ledger.} Every purchase, unlock and grant is a
-        separate entry, and the balance is their sum. Two quick clicks cannot
-        spend the same credit twice.
-  \item \textbf{Only the payment gateway adds credits.} Credits are granted when
-        Chargily's signed confirmation arrives, never when the buyer returns to
-        the site. Until the merchant account exists, a simulated provider plays
-        the same role.
+        hidden reasons; the other report's title, photographs, place and date
+        never leave the server, so they cannot be found in the browser.
+  \item \textbf{Credits are a ledger, fed only by the payment gateway.} Every
+        purchase, unlock and grant is a separate entry, and two quick clicks
+        cannot spend the same credit twice. Credits are added only when
+        Chargily's signed confirmation arrives; until the merchant account
+        exists, a simulated provider plays that role.
   \item \textbf{A confirmed match is free for the other owner.} When one owner
         confirms a suggestion, the other sees it unlocked at no cost.
 \end{itemize}
 
-The economics of these prices are analysed in Chapter~\ref{ch:finance}.
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.50\linewidth}
+  \centering
+  \shot{locked-matches.png}
+  \caption[A locked suggestion]{A locked suggestion: the confidence is
+  visible, the other report is withheld}
+  \label{fig:locked}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.46\linewidth}
+  \centering
+  \shot{billing.png}
+  \caption[The credit page]{The credit page: balance and the three packs}
+  \label{fig:billing}
+\end{minipage}
+\end{figure}
 
-\screenshot[0.66\linewidth][A locked suggestion]{locked-matches.png}{A locked suggestion: the confidence is visible, the other report is withheld until it is unlocked}{locked}
-\screenshot[0.8\linewidth]{billing.png}{Credit page: balance and the three packs}{billing}
-
-\subsection{Claims and handover}
+\subsection{Claims, handover and the Sabtou reward}
 \label{sec:claims}
 
 A suggestion is a hypothesis, not a permission, so no contact detail is ever
 shown with it. To recover an object, a user submits a \emph{claim} that answers
-the reporter's verification question (Figure~\ref{fig:claim}). The reporter
-approves or rejects it, and contact details --- name, e-mail and, if given,
-telephone --- are exchanged only after approval, and only between those two
-people. A person can hold only one pending claim on a report, and approving one
-claim declines the others and informs their authors.
+the reporter's verification question (Figure~\ref{fig:claim}). Contact details
+--- name, e-mail and, if given, telephone --- are exchanged only after the
+reporter approves, and only between those two people. A person can hold only
+one pending claim on a report, and approving one claim declines the others.
 
-\screenshot[0.8\linewidth][Submitting a claim]{claim.png}{Submitting a claim: the answer to the finder's question, and the offer of the Sabtou reward}{claim}
+The owner can also thank the finder. When posting a lost report, or in a claim
+on a found report, the owner can only switch on \dq{Offer the Sabtou reward}:
+the amount comes from a fixed scale per category (Table~\ref{tab:reward-scale})
+and is paid in hand at the handover; \projectname{} never holds or transfers
+this money. The scale is fixed because a free amount would turn two claims on
+the same found phone into an auction, which an impostor could win by a few
+dinars. Four rules, all enforced by the server, prevent this:
 
-\paragraph{The Sabtou reward.} A finder gains nothing from reporting except the
-satisfaction of returning the object, so the platform lets the owner thank
-them. The owner does not choose the amount. When posting a lost report, they
-can only switch on \dq{Offer the Sabtou reward}, and the amount comes from a
-fixed scale per category (Table~\ref{tab:reward-scale}); an owner who claims a
-found report can make the same offer in the claim. The reward appears as a
-badge on the lost report and is paid in hand at the handover: \projectname{}
-never holds or transfers this money.
+\begin{enumerate}
+  \item \textbf{One amount per category:} every claim on an object carries the
+        same reward, or none.
+  \item \textbf{Locked once it can be seen:} the reward can be switched on or
+        off only until the report has a suggested match or a claim.
+  \item \textbf{No money in free text:} a report or a claim that offers to pay
+        is refused, in French, English and Arabic, including common Algerian
+        expressions and amounts counted in \emph{alf}; an amount on its own,
+        such as the cash a wallet contained, is accepted.
+  \item \textbf{The finder decides on evidence:} while choosing, the finder
+        does not see who offered the reward, but sees what the platform can
+        check (Figure~\ref{fig:reward-claims}) --- whether the claimant
+        reported the loss, how well that report matches and whether it came
+        first, how alike the photographs are, how old the account is, and any
+        earlier rejected claims or unpaid rewards.
+\end{enumerate}
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{The Sabtou reward, by category}
 \label{tab:reward-scale}
-\small
-\begin{tabular}{@{}lr@{}}
+\tablestyle
+\begin{tabular}{l r}
 \toprule
-\textbf{Category} & \textbf{Reward (DZD)} \\
+\headrow \textbf{Category} & \textbf{Reward (DZD)} \\
 \midrule
 Laptops and tablets; pets                        & 2\,000 \\
 Phones; other electronics; jewellery and watches & 1\,000 \\
@@ -639,277 +492,208 @@ Clothing                                         & 300 \\
 \end{tabular}
 \end{table}
 
-The scale is fixed for a reason that appeared while the feature was designed.
-If each owner set their own amount, two people claiming the same found phone
-would be bidding against each other: the finder would be tempted to approve
-whoever offers more, and an impostor could outbid the real owner by a few
-dinars to obtain an object worth fifty times the reward. Four rules, all
-enforced by the server, prevent this:
-
-\begin{enumerate}
-  \item \textbf{One amount per category.} Every claim on an object carries the
-        same reward, or none.
-  \item \textbf{Locked once it can be seen.} The owner can switch the reward on
-        or off only until the report has a suggested match or a claim; after
-        that, it can be neither added nor withdrawn.
-  \item \textbf{No money in free text.} A claim or a lost report that mentions
-        a reward, or offers to pay an amount, is refused with an explanation.
-        The check reads French, English and Arabic, including common Algerian
-        expressions and amounts counted in \emph{alf}. An amount on its own,
-        such as the cash a wallet contained, is accepted: it describes the
-        object rather than bidding for it.
-  \item \textbf{The finder decides on evidence.} While a finder reviews the
-        claims on their found report, the server withholds which claimants
-        offered the reward. Each claim shows instead what the platform can
-        check (Figure~\ref{fig:reward-claims}): whether the claimant had
-        reported the loss, how well that report matches, whether it was
-        published before the found report, how similar the photographs are,
-        how old the account is, and any earlier claims turned down or rewards
-        left unpaid. The claims arrive sorted by this evidence.
-\end{enumerate}
-
-%  Written out rather than through \screenshot: the macro's [htbp] gives a
-%  figure this tall a page of its own; [tb] keeps it on a page with text.
-\begin{figure}[tb]
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.50\linewidth}
   \centering
-  \includegraphics[width=0.7\linewidth]{figures/reward-claims.png}
-  \caption[The finder's claim queue]{The finder's claim queue: the rewards are hidden and the claims are ranked on what the platform can check}
+  \shot{claim.png}
+  \caption[Submitting a claim]{Submitting a claim: the answer to the finder's
+  question, and the offer of the reward}
+  \label{fig:claim}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}
+  \centering
+  \shot{reward-claims.png}
+  \caption[The finder's claim queue]{The finder's claim queue, ranked on
+  evidence; the rewards are hidden}
   \label{fig:reward-claims}
+\end{minipage}
 \end{figure}
 
-Figure~\ref{fig:reward-claims} comes from the demonstration data. Two people
-claim the same found iPhone and give the same answer to the finder's question,
-because the second copied it from the owner's public lost report. The answers
-cannot separate them; the evidence can. The first claimant reported the loss
-before the phone was found, in a report the engine matched at 94\,\%; the
-second has no matching report and an account opened the day of the claim.
+In the demonstration data of Figure~\ref{fig:reward-claims}, two people claim
+the same found iPhone with the same answer, the second having copied it from
+the owner's public lost report. The answers cannot separate them; the evidence
+can. The first claimant reported the loss before the phone was found, in a
+report the engine matched at 94\,\%; the second has no matching report and an
+account opened on the day of the claim. After approval, the application lists
+the checks to make in person. Only the owner can confirm that the object is
+back, which closes the report as recovered, and only the finder can confirm
+that the reward was received; an unpaid reward is shown on the owner's future
+claims.
 
-After approval, the handover follows the order of the rules: proof first, then
-the object, then the reward. The application lists the checks to make in
-person: the phone unlocks, the name on an identity card matches, the contents
-are described correctly. Only the owner can confirm that the object is back,
-which closes the report as recovered; only the finder can confirm that the
-reward was received, or report that it was not. An unpaid reward is notified to
-the owner and appears in the evidence shown on their future claims.
+\subsection{Notifications, administration and security}
 
-Notifications are shown inside the application: when a suggestion reaches
-70\,\%, when an owner confirms it, when a claim is submitted or decided, when
-an owner confirms a return, when a reward is reported unpaid, when a moderator
-removes a report, and when credits arrive. A personal dashboard lists the
-user's reports and their state.
-
-\subsection{Administration console}
-
-The administration console, open only to administrator accounts, shows the
-state of the platform --- accounts, open reports, recoveries, confirmation rate,
-revenue and the AI queue --- and lets the team suspend accounts, grant free
-unlocks, remove or restore reports and photographs, withdraw suggestions, and
-check payments (Figure~\ref{fig:admin}). Every action is written to an audit log
-in the same database transaction as the change itself, so the log can never
+Notifications inside the application announce a suggestion that reaches
+70\,\%, a confirmation, a claim and its decision, a return, an unpaid reward, a
+moderator's removal and the arrival of credits; a personal dashboard lists the
+user's reports and their state. The administration console, open only to
+administrators, shows the state of the platform and lets the team suspend
+accounts, grant free unlocks, remove or restore reports and photographs,
+withdraw suggestions and check payments. Every action is written to an audit
+log in the same database transaction as the change, so the log can never
 disagree with the data, and actions that affect another person require a
-reason. The first administrator can only be created from the server's command
-line.
-
-\screenshot[0.8\linewidth]{admin-overview.png}{Administration console, overview page}{admin}
-
-\subsection{Three languages and security}
+reason.
 
 Every page exists in Arabic, French and English, with 1\,645 interface texts in
-each; Arabic is laid out right to left (Figure~\ref{fig:rtl}). Wilayas are
-stored as numeric codes and displayed in the reader's language. One limitation
-is known: the list holds the 58 wilayas in force since 2019, whereas eleven new
-wilayas were created in November 2025~\cite{wilayas2025}; adding them is a small
-change to one list. Notifications are still written in English.
-
-\screenshot[0.8\linewidth]{arabic-rtl.png}{The same interface in Arabic, laid out right to left}{rtl}
-
-Security follows the OWASP guidance~\cite{owasp2021}. Passwords are hashed with
-Argon2~\cite{argon2rfc}. Sessions use access tokens valid for 15 minutes and
-refresh tokens valid for 30 days, renewed at each use, and a stolen refresh
-token is detected when it is reused. Password-reset links expire after 30
-minutes and work only once. The prototype does not yet limit the rate of
-requests.
+each, and Arabic is laid out right to left. Two limits are known: notifications
+are still written in English, and the location list holds the 58 wilayas in
+force since 2019, whereas eleven new wilayas were created in November
+2025~\cite{wilayas2025}. Security follows the OWASP
+guidance~\cite{owasp2021}: passwords are hashed with Argon2~\cite{argon2rfc};
+access tokens are valid for 15 minutes and refresh tokens for 30 days, renewed
+at each use, and the reuse of a stolen refresh token is detected;
+password-reset links expire after 30 minutes and work only once. The prototype
+does not yet limit the rate of requests.
 
 \section{Sabtou Hotels: the version for hotels}
 \label{sec:hotels}
 
-Hotels keep what their guests leave behind, and their guests usually live far
-away. \projectname{} Hotels is a second product built on the same engine for
-them. A hotel keeps a private register of the items its staff find; a guest
-who lost something sends a request from the hotel's page without creating an
-account; the AI ranks the hotel's items against the request; the staff approve
-the right one; and the guest gets it back at reception, through a person they
-name, or by courier, paid online in advance. Everything described here runs in
-the prototype; only the payment gateway and the courier are simulated, as
-Table~\ref{tab:glance} says.
+\projectname{} Hotels is the second product built on the same engine. A hotel
+keeps a private register of the items its staff find; a guest who lost
+something sends a request from the hotel's page without creating an account;
+the AI ranks the hotel's items against the request; the staff approve the right
+one; and the guest gets it back at reception, through a person they name, or
+by courier, paid online in advance. Everything described here runs in the
+prototype; only the payment gateway and the courier are simulated.
 
-\subsection{Separate data, same engine}
+\subsection{A private register}
 
 Hotel data never mixes with the public reports. It lives in twelve tables of
-its own, added by the eleventh migration, and no public page, search or match
-can reach it. Four kinds of visitor use it, each through its own door: anyone
-sees the directory of verified hotels and a hotel's page; a guest reaches their
-own request through a private link; a hotel's staff see their own hotel only,
-and a stranger who guesses a hotel's address is told it does not exist; the
-administrators verify new hotels and follow the money. A hotel joins by filling
-in a form; it is listed only after an administrator has checked its trade
-register details. Table~\ref{tab:hotel-records} lists the new records.
-
-\begin{table}[htbp]
-\centering
-\caption{The records kept for hotels}
-\label{tab:hotel-records}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.4cm} X@{}}
-\toprule
-\textbf{Record} & \textbf{What it holds} \\
-\midrule
-Hotels and teams & Name, address, verification state, how long items are kept,
-           where the hotel's share is paid; one owner and any number of staff,
-           each with their own \projectname{} account \\
-Register  & Each item found: reference (\code{F-}\ldots), description, where and
-           when it was found, where it is stored, photographs, deadline, and
-           what became of it \\
-Requests  & The guest's stay, the item, a detail only the owner knows, contact
-           details and a timeline; the private link is stored only as a
-           fingerprint \\
-Candidates & The AI's opinion that a register item answers a request, with its
-           confidence and reasons \\
-Returns, parcels and payouts & How the item goes back, the pickup code's
-           fingerprint, the price, the parcel's tracking, and the transfers that
-           pay the hotel's share \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{The register}
+its own, added by the eleventh migration --- teams, found items, guest
+requests, match candidates, returns, parcels and payouts --- and no public
+page, search or match can reach it. A hotel's staff see only their own hotel,
+and a hotel joins by filling in a form; it is listed only after an
+administrator has checked its trade-register details.
 
 Staff log an item in under a minute: a photograph, a short title, where it was
-found (with the room number for a room or a bathroom) and where it is stored
-(Figure~\ref{fig:hotel-item}). The photographs are private: they are never
-served at a public address, only through links that expire after about fifteen
-minutes and are given to the hotel's staff alone. Each item gets a deadline,
-sixty days by default (the owner can choose between 14 and 365), and the
-register shows how many days remain. When the deadline has passed, the item can
-be donated, destroyed or handed to the police; identity documents always go to
-the police, and only the owner may dispose of an item early, with a reason.
+found (with the room number for a room) and where it is stored
+(Figure~\ref{fig:hotel-item}). The photographs are private: they are served
+only through links that expire after fifteen minutes, given to the hotel's
+staff alone. Each item gets a deadline, sixty days by default (between 14 and
+365); after it, the item can be donated, destroyed or handed to the police, and
+identity documents always go to the police. The AI proposes the item's
+category: from the photograph, by comparing it with short descriptions of each
+category without any training (\dq{zero-shot}); without a photograph, from a
+short list of the nouns staff actually type, in the three languages. The list
+is needed because the text model alone named only thirteen of twenty-five
+typical titles correctly, failing mostly on single French and Arabic words such
+as \dq{Passeport}.
 
-The AI proposes the item's category. With a photograph, the image model compares
-it with short descriptions of each category, as it compares two photographs,
-without any training (``zero-shot''). Without one, a small list of the nouns
-staff actually type, in the three languages, names the category, and the text
-model ranks the rest. Measured on twenty-five typical titles, the text model
-alone was right for only thirteen, mostly failing on single French and Arabic
-words such as ``Passeport''; the word list is what makes this path dependable.
-The suggestion is a chip that staff tap to accept.
+\subsection{The guest's request and matching}
 
-\screenshot[0.8\linewidth][A register item and its AI category]{hotel-register-item.png}{A register item: the photograph, where it was found and stored, its deadline, and the AI's category suggestion (88\,\% electronics, from the photograph)}{hotel-item}
+The guest scans the QR code on the hotel's poster (Figure~\ref{fig:hotel-poster}),
+printed by the platform in Arabic, French and English, and fills in one form in
+five parts (Figure~\ref{fig:hotel-request}): the stay (dates, the name on the
+booking and the number of the identity document used for it), where and when
+the item was lost, the item itself with up to three photographs, a detail only
+the owner knows, and how to reach them.
+Impossible answers, such as a departure before the arrival, are refused at
+once. The guest then receives a private link to follow the request; its secret
+part travels after the \code{\#} sign, so it never reaches the server's logs,
+and the server keeps only its fingerprint.
 
-\subsection{A request without an account}
-
-The guest scans the QR code on the hotel's poster, or opens the hotel's page,
-and fills in one form in five parts: the stay (dates and the name on the
-booking), where and when the item was lost, the item itself with up to three
-photographs, a detail only the owner knows, and how to reach them
-(Figure~\ref{fig:hotel-request}). The form checks what it can at once: a stay
-that starts in the future, a departure before the arrival, or a room left empty
-for an item lost in a room are refused with a clear message. The guest then
-receives a private link to follow the request; the secret part of the link
-travels after the \code{\#} sign, so it is never sent to the server's logs, and
-the server keeps only its fingerprint. A field hidden from people catches form
-robots, which receive a polite answer and create nothing.
-
-The poster is generated by the platform in Arabic, French and English, ready to
-print on A4 and display at reception or in the rooms
-(Figure~\ref{fig:hotel-poster}).
-
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
-\begin{minipage}[b]{0.52\linewidth}
+\begin{minipage}[b]{0.44\linewidth}
   \centering
-  \includegraphics[width=\linewidth]{figures/hotel-request-form.png}
-  \caption[The guest's request form]{The guest's request form, first two parts}
+  \shot{hotel-request-form.png}
+  \caption[The guest's request form]{The guest's request form: the stay,
+  with the number of the ID used for the booking, and the place}
   \label{fig:hotel-request}
 \end{minipage}\hfill
-\begin{minipage}[b]{0.42\linewidth}
+\begin{minipage}[b]{0.36\linewidth}
   \centering
-  \includegraphics[width=\linewidth]{figures/hotel-poster.png}
+  \shot{hotel-poster.png}
   \caption[The hotel's QR poster]{The printable poster in three languages}
   \label{fig:hotel-poster}
 \end{minipage}
 \end{figure}
 
-\subsection{Matching inside one hotel}
-
 A request is compared only with the items of the hotel it was sent to: an
 identical item in another hotel is never proposed. The engine reuses the two
-models of Section~\ref{sec:retrieval}, comparing the descriptions and, when both
-sides have one, the photographs. It then uses what a hotel knows and a public
-platform does not: an item found during the guest's stay counts in favour, one
-found before the guest arrived counts against; the same room counts in favour,
-another room against; the area, the category, the colour and the brand refine
+models of Section~\ref{sec:retrieval}, then uses what a hotel knows and a
+public platform does not: an item found during the guest's stay counts in
+favour, one found before the guest arrived counts against; the same room counts
+in favour, another room against; the area, category, colour and brand refine
 the score. The eight best items above 35\,\% are shown to the staff, each with
-its confidence and the reasons behind it, in green when they support the match
-and in red when they weigh against it (Figure~\ref{fig:hotel-candidates}). A
-candidate above 70\,\% alerts the staff. Before approving, the staff confirm
-that they compared the name on the booking and the secret detail; the item is
-then reserved for this guest. The staff can also answer ``not found yet'',
-which keeps the request open thirty more days and compares it with every new
-item, or decline it with a reason the guest sees.
+its confidence and its reasons, in green when they support the match and in red
+when they weigh against it (Figure~\ref{fig:hotel-candidates}); a candidate
+above 70\,\% alerts the staff. Before approving, the staff confirm that they
+compared the stay, the room, the name and the ID number with the identity the
+hotel recorded at check-in, and the secret detail with the item. The ID number
+is erased as soon as the request is approved, declined or expires: the platform
+keeps no identity document~\cite{law1807}. They can also answer
+\dq{not found yet}, which keeps the request open thirty more days against every
+new item, or decline it with a reason the guest sees.
 
-\screenshot[0.88\linewidth][A request and its ranked candidates]{hotel-candidates.png}{A guest's request in the staff inbox, with the register item the AI ranks first (99\,\%) and its reasons: similar photograph and description, found during the stay, same room}{hotel-candidates}
+\begin{figure}[H]
+\centering
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \shot{hotel-register-item.png}
+  \caption[A register item and its AI category]{A register item, with the
+  AI's category suggestion (88\,\% electronics, from the photograph)}
+  \label{fig:hotel-item}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\linewidth}
+  \centering
+  \shot{hotel-candidates.png}
+  \caption[A request and its ranked candidates]{A request in the staff inbox,
+  with the guest's ID number to compare: the item ranked first (99\,\%), found
+  during the stay, in the same room}
+  \label{fig:hotel-candidates}
+\end{minipage}
+\end{figure}
 
 \subsection{Getting the item back}
 
-Once the item is approved, the guest chooses how to get it back. At reception,
-or through a person they name, the return is free: the guest receives a
-six-digit code, shown once, and the staff check it before handing the item
-over; after five wrong codes the return is locked. By courier, the guest gives
-the destination and sees the price before paying
+At reception, or through a person the guest names, the return is free: the
+guest receives a six-digit code, shown once, and the staff check it before
+handing the item over; five wrong codes lock the return. By courier, the guest
+gives the destination and sees the price before paying
 (Figure~\ref{fig:hotel-payment}): the courier's price, which depends on the
 distance and on delivery to a courier office or to the door
-(Table~\ref{tab:courier-prices}), plus \projectname{}'s fee of 500\,DZD, of
-which 150\,DZD goes to the hotel. Cash is never sent by courier. Payment is
-online and in advance, by Edahabia or CIB card; in the prototype it is
-simulated, and no money moves. The hotel then receives a task: pack the item,
-write the request's reference on the parcel, and give it to the courier at
-reception. The guest follows the parcel step by step
-(Figure~\ref{fig:hotel-tracking}); when it is delivered, the item is marked
-returned and the hotel's share is counted on its earnings page, until an
-administrator records the transfer that pays it.
+(Table~\ref{tab:courier-prices}), plus \projectname{}'s fee of 500~DZD, of
+which 150~DZD goes to the hotel. A home delivery from Oran to Algiers therefore
+costs the guest $600 + 500 = 1\,100$~DZD. Payment is online and in advance, by
+EDAHABIA or CIB card; in the prototype it is simulated, and no money moves. The
+hotel packs the item, writes the request's reference on the parcel and gives it
+to the courier at reception. The guest follows the parcel step by step
+(Figure~\ref{fig:hotel-tracking}); on delivery the item is marked returned, and
+the hotel's share is counted on its earnings page until an administrator
+records the transfer that pays it.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption{Courier prices used by the simulated courier, in DZD}
+\caption[Courier prices used by the simulated courier]{Courier prices used by
+the simulated courier, in DZD. They are the ranges couriers advertise publicly,
+to be replaced by the contracted courier's own rates.}
 \label{tab:courier-prices}
-\small
-\begin{tabular}{@{}lcc@{}}
+\tablestyle
+\begin{tabular}{l c c}
 \toprule
-\textbf{Distance from the hotel} & \textbf{Courier office} & \textbf{Door} \\
+\headrow \textbf{Distance from the hotel} & \textbf{Courier office} & \textbf{Door} \\
 \midrule
-Same wilaya                         & 300 & 400 \\
-Same region of the north            & 350 & 500 \\
-Another region of the north         & 400 & 600 \\
-To or from the south                & 450 & 750 \\
+Same wilaya                 & 300 & 400 \\
+Same region of the north    & 350 & 500 \\
+Another region of the north & 400 & 600 \\
+To or from the south        & 450 & 750 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\noindent The prices are the ranges couriers advertise publicly; they will be
-replaced by the contracted courier's own rates. A home delivery from Oran to
-Algiers therefore costs the guest $600 + 500 = 1\,100$\,DZD.
-
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
-\begin{minipage}[b]{0.49\linewidth}
+\begin{minipage}[b]{0.48\linewidth}
   \centering
-  \includegraphics[width=\linewidth]{figures/hotel-guest-payment.png}
-  \caption[The guest's price before paying]{The guest sees the price before paying}
+  \shot{hotel-guest-payment.png}
+  \caption[The guest's price before paying]{The guest sees the price before
+  paying}
   \label{fig:hotel-payment}
 \end{minipage}\hfill
-\begin{minipage}[b]{0.49\linewidth}
+\begin{minipage}[b]{0.48\linewidth}
   \centering
-  \includegraphics[width=\linewidth]{figures/hotel-tracking-ar.png}
+  \shot{hotel-tracking-ar.png}
   \caption[Following the parcel, in Arabic]{Following the parcel, in Arabic}
   \label{fig:hotel-tracking}
 \end{minipage}
@@ -920,17 +704,16 @@ Algiers therefore costs the guest $600 + 500 = 1\,100$\,DZD.
 
 \subsection{Automated tests}
 
-The server has 278 automated tests. The 211 that need no database run in
-seconds; the other 67 use a real PostgreSQL database with \code{pgvector}.
-They cover the scoring rules, which are written as plain functions so that they
-can be tested without loading any model; the main API functions --- accounts,
-reports, claims, credits and administration; security, including token renewal
-and the check of payment signatures; the reward rules, from the refusal of
-money offers in three languages to the hiding of the reward from a finder who
-is still choosing; a complete matching pass on the real database; and, for hotels, the separation
-between hotels (another hotel's staff and items are never reachable), the
-disposal and deadline rules, the private photo links, and a request followed
-from submission to a paid courier return, delivered and paid out to the hotel.
+The server has 285 automated tests. The 218 that need no database run in
+seconds; the other 67 use a real PostgreSQL database with \code{pgvector}. They
+cover the scoring rules, written as plain functions so that they can be tested
+without loading a model; the main API functions; security, including token
+renewal and the check of payment signatures; the reward rules, from the refusal
+of money offers in three languages to the hiding of the reward from a finder
+who is still choosing; a complete matching pass on the real database; and, for
+hotels, the separation between hotels, the deadline and disposal rules, the
+private photo links, and a request followed from submission to a paid courier
+return, delivered and paid out to the hotel.
 
 \subsection{Evaluation data}
 
@@ -938,12 +721,12 @@ The measurements below were made on the reports entered while the system was
 built and demonstrated, from 28~July to 28~September 2026: 56 reports (24 lost
 and 32 found) in 12 wilayas, with 39 photographs, from 24 accounts. They were
 written by the team to exercise the whole cycle; they are a demonstration
-corpus, not a sample of the public's behaviour, and the results below must be
-read that way. In December 2026 this corpus was archived, and the platform was
-filled with a second demonstration set, written for the defence, from which
-the screenshots of this chapter are taken: 72 reports in French, Arabic and
-English from 25 accounts, 43 of them with a photograph under a Creative Commons
-licence, including sixteen pairs that describe the same object.
+corpus, not a sample of the public's behaviour, and the results must be read
+that way. In December 2026 this corpus was archived and the platform was filled
+with a second demonstration set, from which the screenshots of this chapter are
+taken: 72 reports in French, Arabic and English from 25 accounts, 43 of them
+with a photograph under a Creative Commons licence, including sixteen pairs
+that describe the same object.
 
 \subsection{Matching across languages}
 \label{sec:eval-crosslingual}
@@ -953,21 +736,18 @@ be: in English as a loss, and in French and in Arabic as finds, in different
 words --- for example \dq{Lost my black Samsung Galaxy A54 at the bus station,
 the screen protector is cracked} against \dq{Trouvé un téléphone Samsung noir à
 la gare routière, protection d'écran fissurée}. Each description was then used
-to search the descriptions written in each of the other two languages: 72
-searches per model. A search succeeds when the first answer is the same object.
+to search the descriptions written in the two other languages: 72 searches per
+model. A search succeeds when the first answer is the same object.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Searches across languages: correct first answers}
 \label{tab:crosslingual}
-\small
-\begin{tabularx}{\textwidth}{@{}X
-    >{\raggedleft\arraybackslash}p{2.3cm}
-    >{\raggedleft\arraybackslash}p{2.7cm}
-    >{\raggedleft\arraybackslash}p{3.5cm}@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{X R{2.3cm} R{2.6cm} R{3.0cm}}
 \toprule
-\textbf{Text model} & \textbf{Correct, of 72} & \textbf{With Arabic, of 48}
-  & \textbf{Similarity, same / other} \\
+\headrow \textbf{Text model} & \textbf{Correct, of 72} & \textbf{With Arabic,
+  of 48} & \textbf{Similarity, same / other object} \\
 \midrule
 Multilingual MiniLM (used)  & 72 & 48 & 0.74 / 0.23 \\
 English-only MiniLM         & 23 & 4  & 0.11 / 0.04 \\
@@ -976,40 +756,84 @@ English-only MiniLM         & 23 & 4  & 0.11 / 0.04 \\
 \end{table}
 
 The multilingual model found the right object first in all 72 searches
-(Table~\ref{tab:crosslingual}). The English-only model, usually quoted for this
+(Table~\ref{tab:crosslingual}). The English-only model, often quoted for this
 task, works only between English and French: in the 48 searches involving
-Arabic it found 4, no better than chance. With it, an Arabic report would be
-invisible to the engine. The set is small and written by hand, so it shows the
-difference between the two models rather than an accuracy for the field. Each
-search also compared one description with descriptions in another language
-only, so two reports written in the same language never competed;
-Section~\ref{sec:eval-limits} reports what happens when they do.
+Arabic it found 4, no better than chance, so an Arabic report would be
+invisible to it. The set is small and written by hand: it shows the difference
+between the two models, not an accuracy for the field. Each search also
+compared one description only with descriptions in another language, so two
+reports in the same language never competed; Section~\ref{sec:eval-limits}
+reports what happens when they do.
 
-\subsection{Matching on the corpus}
+\subsection{Matching on the demonstration data}
 \label{sec:eval-matching}
 
-By 28 September 2026, the engine had created 43 suggestions on the corpus.
+\paragraph{The current engine, December 2026.} The December set contains
+sixteen pairs of reports that describe the same object. With the scoring of
+Table~\ref{tab:scoring}, eleven are suggested first to their owner, at 73 to
+94\,\%. The five others all mix Arabic and French: two are suggested second and
+third, and the three where the loss was written in Arabic and the find in
+French are not suggested at all (Section~\ref{sec:eval-limits}).
+
+\paragraph{The first corpus, September 2026.} By 28 September 2026 the engine,
+with the scoring rules in force at the time, had created 43 suggestions on the
+corpus.
 Owners judged 8 of them: 7 correct and 1 wrong. The wrong one scored 100\,\%
 because both reports used the same photograph file and similar wording, yet its
 owner knew they were different objects --- a case no similarity can settle, and
 the reason recovery always goes through a claim decided by a person. Of the
 others, 23 were waiting for a verdict and 12 had been withdrawn by a later
-pass. 31 of the 56 reports (55\,\%) had at least one live suggestion, and 18
-(32\,\%) had two or more. Nine claims had been submitted: 4 approved, 2
-rejected and 3 pending.
+pass; 31 of the 56 reports (55\,\%) had at least one live suggestion. Nine
+claims had been submitted: 4 approved, 2 rejected and 3 pending. Three of the
+confirmed suggestions scored below 70\,\%, so their owners found them on their
+report's page without a notification; all three were carried by their
+photographs, which is why the photograph route exists and why suggestions
+between 55 and 70\,\% are kept. The rules were revised in October 2026, so
+these individual values would differ today; measuring the revised engine on
+real reports is one purpose of the pilot.
 
-Three of the confirmed suggestions scored below 70\,\%, so nobody was notified:
-their owners found them on their report's page. All three were carried by their
-photographs, with little agreement in the wording --- the case the photograph
-route of Section~\ref{sec:retrieval} exists for, and the reason suggestions
-between 55 and 70\,\% are kept rather than discarded.
+\subsection{Matching inside a hotel}
+\label{sec:eval-hotels}
 
-These counts were made with the scoring rules in force in September. The rules
-of Table~\ref{tab:scoring} were revised in October 2026 --- photographs that
-disagree now lower a score by 10 points at most, and the details close a share
-of the remaining distance instead of being added --- so individual confidence
-values would differ today. Measuring the revised engine on real reports is one
-of the purposes of the pilot.
+The hotel engine was measured on a test register written by the team before
+the first run: 30 found items, as a busy hotel would hold them --- three black
+wallets, two pairs of glasses, two gold rings, two chargers --- found before,
+during and after the guests' stays, and 30 guest requests in French, Arabic and
+English, six of them for objects the hotel does not have. Each request was
+scored against the whole register by the production code
+(\code{scripts/eval\_hotel\_matching.py}), and kept only the candidates the
+staff would see: the eight best above 35\,\%.
+
+\begin{table}[H]
+\centering
+\caption[Hotel matching on a test register]{Hotel matching on a test register
+of 30 items: requests whose object is in the register}
+\label{tab:hotel-eval}
+\tablestyle
+\begin{tabularx}{\textwidth}{X R{2.1cm} R{2.1cm} R{2.1cm} R{2.6cm}}
+\toprule
+\headrow \textbf{Language of the request} & \textbf{Requests} & \textbf{Ranked
+  first} & \textbf{In the top three} & \textbf{Staff alerted ($\geq$\,70\,\%)} \\
+\midrule
+French  & 9  & 9  & 9  & 6 \\
+Arabic  & 8  & 7  & 7  & 6 \\
+English & 7  & 6  & 7  & 2 \\
+\midrule
+\totalrow \textbf{All} & \textbf{24} & \textbf{22} & \textbf{23} & \textbf{14} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The right item came first for 22 of the 24 requests (Table~\ref{tab:hotel-eval}).
+The two misses are an Arabic request for black sunglasses, whose item was not
+shown at all --- the Arabic weakness of the text model again --- and an English
+request for a USB stick, ranked second behind a laptop charger from the same
+meeting room. No alert ever pointed the staff to a wrong item, and none of the
+six requests for absent objects raised an alert, although five of them showed
+weak candidates below 70\,\% that the staff would dismiss. The hotel engine does
+better than the public one because a hotel knows the stay and the room, and
+because a register holds tens of items, not thousands of reports; but this is
+a test written by the team, and the pilot must confirm it on real requests.
 
 \subsection{Speed and memory}
 \label{sec:eval-performance}
@@ -1017,38 +841,31 @@ of the purposes of the pilot.
 Table~\ref{tab:performance} gives the timings and the memory of the running
 platform on the development laptop.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
-\caption[Measured speed and memory]{Measured speed and memory (Intel Core i7-8850H, no graphics card,
-September 2026)}
+\caption[Measured speed and memory]{Measured speed and memory (Intel Core
+i7-8850H laptop, no graphics card, September 2026)}
 \label{tab:performance}
-\small
-\begin{tabularx}{\textwidth}{@{}X r r@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{X r r}
 \toprule
-\textbf{Measurement} & \textbf{Median} & \textbf{95th pct.} \\
+\headrow \textbf{Measurement} & \textbf{Median} & \textbf{95th percentile} \\
 \midrule
-\multicolumn{3}{@{}l}{\textit{AI models, per call}} \\
-Read one description                         & 24\,ms  & 28\,ms \\
-Read one photograph (1\,200\,$\times$\,900)  & 98\,ms  & 147\,ms \\
-\addlinespace
-\multicolumn{3}{@{}l}{\textit{Background work, per report (mean and maximum)}} \\
-Read the report and all its photographs      & 0.50\,s & max 1.33\,s \\
-Find and score the candidates                & 0.09\,s & --- \\
-\addlinespace
-\multicolumn{3}{@{}l}{\textit{Server response time}} \\
-Browse a page of reports                     & 17\,ms & 39\,ms \\
-Open a report                                & 9\,ms  & 14\,ms \\
-Keyword search                               & 16\,ms & 38\,ms \\
-\midrule
-\multicolumn{3}{@{}l}{\textit{Memory in use}} \\
-AI worker (both models loaded)               & \multicolumn{2}{r}{872\,MB} \\
-Application server                           & \multicolumn{2}{r}{142\,MB} \\
-Web interface                                & \multicolumn{2}{r}{105\,MB} \\
-Database / job queue                         & \multicolumn{2}{r}{56\,MB / 7\,MB} \\
-\textbf{Total}                               & \multicolumn{2}{r}{\textbf{1\,182\,MB}} \\
-\addlinespace
-\multicolumn{3}{@{}l}{\textit{Software images on disk}} \\
-AI worker / server / web interface           & \multicolumn{2}{r}{1.94\,GB / 416\,MB / 313\,MB} \\
+\grouprow{3}{AI models, per call}
+Read one description                              & 24\,ms & 28\,ms \\
+Read one photograph (1\,200\,$\times$\,900 pixels) & 98\,ms & 147\,ms \\
+\grouprow{3}{Background work, per report (mean; maximum)}
+Read the report and all its photographs           & 0.50\,s & max.\ 1.33\,s \\
+Find and score the candidates                     & 0.09\,s & --- \\
+\grouprow{3}{Server response time}
+Browse a page of reports                          & 17\,ms & 39\,ms \\
+Open a report                                     & 9\,ms  & 14\,ms \\
+Keyword search                                    & 16\,ms & 38\,ms \\
+\grouprow{3}{Memory in use}
+AI worker, with both models loaded                & \multicolumn{2}{r}{872\,MB} \\
+Application server / web interface                & \multicolumn{2}{r}{142\,MB / 105\,MB} \\
+Database / job queue                              & \multicolumn{2}{r}{56\,MB / 7\,MB} \\
+\totalrow \textbf{Total memory}                   & \multicolumn{2}{r}{\textbf{1\,182\,MB}} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1064,29 +881,26 @@ Chapter~\ref{ch:organization}.
 
 \begin{itemize}
   \item \textbf{The data is small and written by the team.} Fifty-six reports
-        cannot measure precision in the field, and no report in the corpus is
-        written in Arabic: the cross-language ability rests on the experiment
-        of Section~\ref{sec:eval-crosslingual}.
-  \item \textbf{Arabic descriptions look too alike to the text model.} The
-        December demonstration set revealed what that experiment could not:
-        the model finds Arabic reports of different objects close to one
-        another. A black wallet reported found in Arabic received seven
+        cannot measure precision in the field, and none of them is written in
+        Arabic: the cross-language ability rests on the experiment of
+        Section~\ref{sec:eval-crosslingual}.
+  \item \textbf{Arabic descriptions look too alike to the pre-trained text
+        model.} In the
+        December set, a black wallet reported found in Arabic received seven
         suggestions, at 75 to 91\,\%, all Arabic reports of other objects ---
-        among them a gold necklace, a car key and a pair of glasses --- while
-        its owner's French report came eighth, at 61\,\%. Of the set's
-        sixteen pairs, eleven are suggested first to the owner, at 73 to
-        94\,\%. The five others all mix Arabic and French: two are suggested
-        second and third, and the three where the loss was written in Arabic
-        and the find in French are not suggested at all. Correcting this bias,
-        for example by removing the average Arabic vector before comparing, or
-        with a model trained on Arabic sentence pairs, is the first change
-        planned to the engine.
-  \item \textbf{The scoring was revised after the measurements}, as explained
-        above.
-  \item \textbf{No real payment has been processed}, and the web interface has
+        among them a gold necklace, a car key and a pair of glasses --- while its
+        owner's French report came eighth, at 61\,\%; the five pairs not
+        suggested first all mix Arabic and French. Algerian Arabic (Darja),
+        typed in Arabic or Latin letters, has not been tested. Correcting this
+        bias, for example by removing the average Arabic vector before
+        comparing or with a model trained on Arabic sentence pairs, is the
+        first change planned to the engine.
+  \item \textbf{All the test data was written by the team}, including the hotel
+        register; no real payment has been processed; and the interface has
         not been tested with many simultaneous visitors.
-  \item \textbf{The measurement scripts are not yet in the repository}, so the
-        figures cannot yet be reproduced by a reader.
+  \item \textbf{Only the hotel test is reproducible today}
+        (\code{scripts/eval\_hotel\_matching.py}); the scripts of the September
+        and December measurements are not yet in the repository.
 \end{itemize}
 
 The figure that matters most --- how many objects return to their owners ---
@@ -1094,40 +908,10 @@ can only come from a pilot with real users, and the platform already records
 everything needed to measure it: suggestions, owners' verdicts, claims and
 recoveries.
 
-\section{Deployment}
-
-On the development laptop, the whole platform starts with one command
-(\code{docker compose up}): five services, namely the database, the job queue,
-the application server, the AI worker and the web interface. A separate
-deployment kit installs the same services on any Linux server, behind Caddy,
-which obtains and renews HTTPS certificates automatically. It keeps the database
-and the queue off the public network, restarts every service after a failure,
-and limits the size of the logs. Until a merchant account exists, it runs
-payments in simulated mode. The kit was rehearsed end to end on the development
-machine: the demonstration data was exported and restored with identical
-counts, and a test report sent over HTTPS was processed and matched to its
-counterpart.
-
 \section{Conclusion}
 
-The prototype is a complete, working service: a trilingual web platform that
-takes a report, finds the reports that probably describe the same object,
-explains its suggestions, sells access to them in dinars, and hands the object
-back through a claim decided by a person. Its engine combines what two people
-wrote, what their photographs show and the details they gave, and two measured
-findings support it: the multilingual model matched every one of 72
-cross-language searches where an English-only model failed almost every search
-involving Arabic, and the calibration of the photographs stops an ordinary,
-unrelated picture from counting as evidence. The demonstration data of December
-2026 also exposed its main weakness: Arabic descriptions of different objects
-look alike to the text model, so a loss written in Arabic can miss the French
-report of its find. The same engine also serves hotels: \projectname{} Hotels
-keeps each hotel's register private, lets a guest send a request without an
-account, ranks the hotel's own items with what a hotel knows about the stay,
-and returns the item at reception or by a courier the guest pays online.
+The prototype is a complete, working service for the public and for hotels.
+Built on two pre-trained models, it matched all 72 cross-language test
+searches and ranked the right hotel item first for 22 of 24 test requests; its
+main limit, inherited from the text model, is Arabic.
 
-The prototype also shows what remains: a fairer comparison of Arabic
-descriptions, real payments, a contracted courier, e-mail delivery, and measurements on reports
-written by the public. Running the service costs little
-processing time per report; its needs are memory and storage, which
-Chapter~\ref{ch:organization} sized and Chapter~\ref{ch:finance} prices.

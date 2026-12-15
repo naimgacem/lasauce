@@ -38,6 +38,8 @@ import { api } from "@/services";
 import { HOTEL_AREAS, type HotelArea, type RequestCreated } from "@/types/hotel";
 
 const PHONE = /^\+?[0-9 ()-]{6,32}$/;
+//  ID card or passport number, as the API accepts it.
+const ID_NUMBER = /^[A-Za-z0-9 -]{5,32}$/;
 const NONE = "none";
 const MAX_NIGHTS = 90;
 
@@ -138,6 +140,7 @@ export function RequestForm({ slug, hotelName }: { slug: string; hotelName: stri
       color: z.string().trim().max(80).optional(),
       brand: z.string().trim().max(120).optional(),
       secret_detail: z.string().trim().min(3, t("secretError")).max(1000),
+      id_number: z.string().trim().regex(ID_NUMBER, t("idError")),
       guest_email: z.string().trim().email(t("emailError")),
       guest_phone: z.string().trim().regex(PHONE, t("phoneError")),
       website: z.string().optional(),
@@ -178,6 +181,7 @@ export function RequestForm({ slug, hotelName }: { slug: string; hotelName: stri
       color: "",
       brand: "",
       secret_detail: "",
+      id_number: "",
       guest_email: "",
       guest_phone: "",
       website: "",
@@ -204,6 +208,7 @@ export function RequestForm({ slug, hotelName }: { slug: string; hotelName: stri
         color: blank(v.color),
         brand: blank(v.brand),
         secret_detail: v.secret_detail.trim(),
+        id_number: v.id_number.trim(),
         guest_email: v.guest_email.trim(),
         guest_phone: v.guest_phone.trim(),
         guest_locale: locale,
@@ -267,6 +272,25 @@ export function RequestForm({ slug, hotelName }: { slug: string; hotelName: stri
           {text("check_out", { type: "date" })}
           {text("booking_name", { hint: t("bookingNameHint") })}
           {text("booking_reference", { optional: true })}
+          {/* The number of the document shown at check-in: the staff compare it
+              with the hotel's own record of the stay. */}
+          <FormField
+            control={form.control}
+            name="id_number"
+            render={({ field }) => (
+              <FormItem className="sm:col-span-2">
+                <FormLabel>{t("field.id_number")}</FormLabel>
+                <FormControl>
+                  <Input dir="ltr" autoComplete="off" placeholder={t("idPlaceholder")} {...field} />
+                </FormControl>
+                <FormDescription className="flex items-start gap-1.5">
+                  <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+                  {t("idHint")}
+                </FormDescription>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
         </Section>
 
         <Section step={2} title={t("whereTitle")}>

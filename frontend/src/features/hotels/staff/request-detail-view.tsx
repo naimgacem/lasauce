@@ -192,6 +192,12 @@ function ApproveDialog({
             <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
             <span>{request.secret_detail}</span>
           </p>
+          {request.guest_id_number ? (
+            <p>
+              <span className="text-muted-foreground">{t("idNumber")}:</span>{" "}
+              <bdi dir="ltr" className="font-medium">{request.guest_id_number}</bdi>
+            </p>
+          ) : null}
         </div>
         <label className="flex items-start gap-2 text-body-sm">
           <input
@@ -514,6 +520,13 @@ function Detail({ request }: { request: StaffRequest }) {
                 </p>
                 <p className="text-body-sm">{request.secret_detail}</p>
               </div>
+              {request.guest_id_number ? (
+                <div className="rounded-lg border p-3">
+                  <p className="text-caption font-medium">{t("idNumber")}</p>
+                  <bdi dir="ltr" className="text-body-sm font-medium">{request.guest_id_number}</bdi>
+                  <p className="text-caption text-muted-foreground">{t("idNumberHint")}</p>
+                </div>
+              ) : null}
               <div className="space-y-1 text-body-sm">
                 <p className="flex items-center gap-2">
                   <Mail className="h-3.5 w-3.5 text-muted-foreground" aria-hidden />

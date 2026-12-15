@@ -260,6 +260,8 @@ export interface RequestPayload {
   color?: string | null;
   brand?: string | null;
   secret_detail: string;
+  /** ID card or passport number, compared by the staff with the check-in. */
+  id_number: string;
   guest_email: string;
   guest_phone: string;
   guest_locale: "fr" | "ar" | "en";
@@ -416,6 +418,8 @@ export interface StaffRequest {
   color: string | null;
   brand: string | null;
   secret_detail: string;
+  /** Shown until the staff decide, then erased (null). */
+  guest_id_number: string | null;
   guest_email: string;
   guest_phone: string;
   guest_locale: string;

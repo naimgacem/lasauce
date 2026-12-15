@@ -12,38 +12,39 @@ public pilot will be organized.
 Both products use the same matching engine, but their handovers differ.
 Table~\ref{tab:production-flow} gives the essential workflow.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{How the two products deliver the service}
 \label{tab:production-flow}
-\small
-\begin{tabularx}{\textwidth}{@{}L{2.8cm} X L{4.1cm}@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{2.6cm} X L{4.3cm}}
 \toprule
-\textbf{Product} & \textbf{Process} & \textbf{Human decision} \\
+\headrow \textbf{Product} & \textbf{Process} & \textbf{Human decision} \\
 \midrule
 Public platform
   & People publish lost and found reports. The platform compares them and
     notifies users of strong suggestions. A claimant answers the finder's
-    verification question; after approval, the owners arrange the handover.
+    verification question; after approval, the two owners arrange the
+    handover.
   & Owners decide whether a suggestion is correct. The reporter approves a
     claim before contact details are shared. \\
-\addlinespace
 \projectname{} Hotels
   & Hotel staff add found objects to a private register. A guest sends a
-    request with stay details; the platform ranks possible items for staff.
-    The item is collected at reception or sent by a courier.
-  & Hotel staff verify the booking and a detail known to the guest, then hand
-    over the item against a code. The hotel packs parcels for delivery. \\
+    request with the details of the stay; the platform ranks possible items
+    for the staff. The item is collected at reception or sent by courier.
+  & Staff check the stay, the guest's ID number against the check-in record
+    and a detail known to the guest, then hand the item over against a code,
+    or pack it for the courier. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-In both products, the software performs the repetitive search and the people
-who know the object make the identity and handover decisions. The founders
-handle user support, abuse reports, payment questions and technical incidents.
-Hotels keep their own objects; \projectname{} keeps only the records needed to
-match and return them. Details of the matching and claim tools are in
-Chapter~\ref{ch:prototype}.
+In both products, the software does the repetitive search and the people who
+know the object make the identity and handover decisions. The founders handle
+user support, abuse reports, payment questions and technical incidents. Hotels
+keep their own objects; \projectname{} keeps only the records needed to match
+and return them. Chapter~\ref{ch:prototype} describes the matching and claim
+tools.
 
 \subsection{Partner hotels}
 \label{sec:org-hotels}
@@ -52,40 +53,41 @@ Hotel staff use an ordinary browser and need no installation or technical
 integration. Each hotel signs an agreement defining staff access, item
 retention, guest-data responsibilities and the handover process. The hotel
 receives 150~DZD for each parcel it gives to the courier; the guest pays the
-delivery and service fee described in Chapter~\ref{ch:finance}.
+delivery and the service fee described in Chapter~\ref{ch:finance}.
 
 \section{Procurement}
 \label{sec:procurement}
 
 The software uses open-source tools, and the text and image models run on the
-platform's own servers. There is no per-request fee to an AI provider. The
-project procures server capacity, off-site copies, a domain name and payment
-and e-mail services.
+platform's own servers, with no fee per request to an AI provider. The project
+procures server capacity, off-site copies, a domain name, and payment and
+e-mail services.
 
 \subsection{Hosting and infrastructure}
 \label{sec:data-hosting}
 
 The prototype runs on a development computer; the public service runs on rented
 servers. The pilot has separate production and staging servers with off-site
-copies. As activity grows, additional application, AI and database servers are
-added. Table~\ref{tab:infrastructure} gives the three planned levels and the
-monthly prices used in Chapter~\ref{ch:finance}.
+copies, and application, AI and database servers are added as activity grows.
+Table~\ref{tab:infrastructure} gives the three planned levels and the monthly
+prices used in Chapter~\ref{ch:finance}.
 
-\begin{table}[tb]
+\begin{table}[H]
 \centering
 \caption[Infrastructure at three scales]{Planned server capacity and
 published monthly prices from Hostarts and ICOSNET, December 2026. Totals
 include off-site copies and the domain name, excluding VAT
 \cite{hostartsvps2026,icosnetibox2026}.}
 \label{tab:infrastructure}
-\small
-\begin{tabularx}{\textwidth}{@{}L{2.2cm} X L{3.1cm} r@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{2.4cm} X r r r}
 \toprule
-\textbf{Level} & \textbf{New reports per month} & \textbf{Servers / memory} & \textbf{DZD/month} \\
+\headrow \textbf{Level} & \textbf{New reports per month} & \textbf{Servers}
+  & \textbf{Memory} & \textbf{DZD/month} \\
 \midrule
-Pilot & Up to 1\,000 & 2 / 12~GB & 12\,824 \\
-Regional & Up to 15\,000 & 7 / 70~GB & 62\,824 \\
-National & About 50\,000 & 11 / 180~GB & 126\,924 \\
+Pilot    & Up to 1\,000  & 2  & 12~GB  & 12\,824 \\
+Regional & Up to 15\,000 & 7  & 70~GB  & 62\,824 \\
+National & About 50\,000 & 11 & 180~GB & 126\,924 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -93,136 +95,121 @@ National & About 50\,000 & 11 / 180~GB & 126\,924 \\
 Hostarts provides servers in Algiers; ICOSNET provides off-site copies and
 server capacity for one-off jobs such as load tests~\cite{icosnetcloud2026}.
 Keeping the database and backups in Algeria avoids routine transfers of
-personal data abroad. Any transfer abroad requires the applicable
-authorization from the ANPDP~\cite{law1807,law2511}. Moving beyond the pilot
-also requires shared photo storage and a repeatable multi-server deployment.
+personal data abroad, which require the authorization of the
+ANPDP~\cite{law1807,law2511}. Moving beyond the pilot also requires shared
+photo storage and a repeatable multi-server deployment.
 
 \subsection{Other services and equipment}
 
 The project uses a .dz domain, automatic HTTPS through Caddy, Brevo for
-transactional e-mail, and Chargily Pay for card payments. The founders use
+transactional e-mail, and Chargily Pay for card
+payments~\cite{hostarts2026,caddy2026,brevo2026,chargily2026}. The founders use
 their own computers during the pilot; two developer laptops and two test
-telephones are purchased when the company team is formed. Their costs and the
-payment fees are given in Chapter~\ref{ch:finance}~\cite{hostarts2026,caddy2026,brevo2026,chargily2026}.
+telephones are bought when the company team is formed. Their costs and the
+payment fees are given in Chapter~\ref{ch:finance}.
 
 \section{Workforce and organization}
 
-The two founders divide development and operations, product and user support,
-and partner outreach. Both remain unpaid during the demonstration and public
-pilot. Table~\ref{tab:headcount} shows how staffing changes when the company is
-formed.
-
-\begin{table}[tb]
-\centering
-\caption{Staffing by phase}
-\label{tab:headcount}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.4cm} X X X@{}}
-\toprule
-\textbf{Role} & \textbf{Demonstration} & \textbf{Pilot} & \textbf{Company} \\
-\midrule
-Development and operations & Founders & Founders & Two developers \\
-Support and moderation & Founders & Founders & Developers; moderator if needed \\
-Partner relations & Founders & Founders & Founders \\
-Accounting & --- & Founders, under auto-entrepreneur status & External accountant \\
-\midrule
-\textbf{Salaried staff} & \textbf{0} & \textbf{0} & \textbf{2} \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-Hiring follows measured revenue. The first salary is considered only when the
-pilot covers its costs and one minimum wage (level~B in
-Table~\ref{tab:breakeven}); the two developers are hired when the company is
-formed, at the cost in Table~\ref{tab:phase2-costs}. A moderator is added only
-if support and moderation begin to take time away from development.
+The two founders handle development, operations, support and partner outreach,
+and remain unpaid during the demonstration and the public pilot. Hiring follows
+measured revenue. The first salary is considered only when the pilot covers its
+costs and one minimum wage (level~B in Table~\ref{tab:breakeven}). When the
+company is formed, it hires two developers and one support and sales employee
+who signs and trains the hotels and answers guests, and takes an external
+accountant, at the cost in Table~\ref{tab:phase2-costs}; one more support
+employee is added for every hundred partner hotels. A moderator is added only if
+moderation begins to take time away from development.
 
 \section{Key partners}
 \label{sec:partners}
 
-The initial pilot is a B2C launch for residents and visitors alongside B2B
-onboarding of partner hotels. It depends on hotel and service-provider
-relationships, not on university or government agreements. Universities,
-transport operators, stations, airports and municipalities are possible later
-extension sites; none is assumed to supply data at launch.
+The pilot depends on hotels and service providers, not on university or
+government agreements (Table~\ref{tab:partners}). Universities, transport
+operators, stations, airports and municipalities are possible later extension
+sites; none is assumed to supply data at launch.
 
-\begin{table}[tb]
+\begin{table}[H]
 \centering
 \caption{Partners and their role}
 \label{tab:partners}
-\small
-\begin{tabularx}{\textwidth}{@{}L{4.0cm} X L{2.0cm}@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{4.2cm} X L{2.2cm}}
 \toprule
-\textbf{Partner} & \textbf{Contribution} & \textbf{Stage} \\
+\headrow \textbf{Partner} & \textbf{Contribution} & \textbf{Stage} \\
 \midrule
 Partner hotels and a courier company
-  & Hotels maintain private registers and hand parcels to the courier; the
-    courier collects and delivers them. The courier contract is not yet signed.
+  & Hotels keep private registers and hand parcels to the courier, who
+    delivers them; the courier contract is not yet signed
   & Pilot \\
 Hostarts, ICOSNET, Chargily Pay and Brevo
-  & Hosting and backups in Algeria, online payments and transactional e-mail
+  & Hosting and backups in Algeria, online payments, transactional e-mail
   & Pilot \\
 University incubator and Algeria Venture
-  & Optional mentoring toward the Startup Label~\cite{startupdz}
+  & Optional mentoring towards the Startup Label~\cite{startupdz}
   & Later support \\
 ANADE
-  & Potential public financing only if the pilot supports a later application~\cite{anade2025}
+  & Possible public financing, if pilot results support an
+    application~\cite{anade2025}
   & Company phase \\
 Universities, transport and public venues
-  & Potential sites for later expansion, using the same lost-property workflow
+  & Possible sites for later expansion, with the same workflow
   & Extension \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-If a later institutional integration is pursued, an agreement must cover who
-may publish items, what information is shared, how claims and handovers are
-handled, and each party's responsibilities for personal data. This agreement
-is not a prerequisite for the initial launch.
+A later institutional integration would need an agreement on who may publish
+items, what information is shared, how claims and handovers are handled, and
+each party's responsibilities for personal data. It is not a prerequisite for
+the launch.
 
 \section{Public pilot}
 
-The pilot combines the B2C public platform with the B2B hotel product in
-Bouira. Public reports come directly from residents and visitors; each hotel's
-register remains private and is matched only with its guests' requests. No
-institutional feed is required. The stages below align with
-Chapter~\ref{ch:finance}; months are counted from the start of the pilot.
+The launch combines the B2B hotel product with the B2C public platform across
+Algeria, with promotion and hotel visits concentrated on Bouira, Algiers and its
+surroundings, and Adrar (Section~\ref{sec:marketing}). Public reports come
+directly from residents and visitors; each hotel's register remains private and
+is matched only with its guests' requests.
+Table~\ref{tab:pilot-stages} gives the stages, which Chapter~\ref{ch:finance}
+follows; months are counted from the start of the pilot.
 
-\begin{table}[htbp]
+\begin{table}[H]
 \centering
 \caption{Stages of the public pilot}
 \label{tab:pilot-stages}
-\small
-\begin{tabularx}{\textwidth}{@{}L{2.5cm} L{1.4cm} X@{}}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{2.8cm} c X}
 \toprule
-\textbf{Stage} & \textbf{Months} & \textbf{Main actions and outcome} \\
+\headrow \textbf{Stage} & \textbf{Months} & \textbf{Main actions and outcome} \\
 \midrule
 Preparation & 1--2
-  & Register the activity and payment account; complete the ANPDP filing,
-    privacy pages, e-mail and server setup; approach first hotel partners and
-    prepare local public outreach. \\
+  & Register the activity and confirm with the CNRC the registration that Law
+    18-05 requires for selling online~\cite{law1805}; open the payment account;
+    complete the ANPDP filing, privacy pages, e-mail and servers; approach the
+    first hotels in Bouira, Algiers and Adrar \\
 Hotel onboarding & 3
-  & Configure each hotel's private register and guest-request workflow; prepare
-    hotel QR materials. These records are not added to the public pool. \\
+  & Configure each hotel's private register and request page; print the
+    hotel's QR posters \\
 Public launch & 4--6
-  & Open B2C reporting to Bouira residents and visitors; promote through search,
-    social media and local referrals; review suggestions and claims weekly. \\
+  & Open reporting nationwide; promote in the three focus areas through
+    search, social media and referrals; review suggestions and claims weekly \\
 Hotel operations & 7--12
-  & Activate courier returns, measure hotel requests and purchases, and expand
-    partner coverage; use results to decide whether to form the company. \\
+  & Activate courier returns, measure hotel requests and purchases, sign more
+    hotels; decide from the results whether to form the company \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The pilot measures the figures used in the financial plan: reports and the
+The pilot measures the figures the financial plan assumes: reports and the
 balance between lost and found items; reports receiving suggestions and the
 share of owners who buy; confirmed suggestions and recovered objects; and, for
-hotels, guest requests and the share returned by courier. The hotel return rate
-replaces the assumption in Table~\ref{tab:hotel-breakeven}.
+hotels, guest requests and the share returned by courier, which replaces the
+assumed return rate of Table~\ref{tab:hotel-breakeven}.
 
 \section{Conclusion}
 
-The service relies on automatic matching and decisions by the people who know
-the objects. The pilot starts with direct B2C reporting in Bouira and the B2B
-hotel product; hotel registers stay private and institutional data feeds are
-not required. Measured usage determines when the team and infrastructure grow.
+The service relies on automatic matching and on decisions by the people who
+know the objects. The launch combines the B2B hotel product with direct B2C
+reporting across Algeria; hotel registers stay private and institutional data
+feeds are not required. Measured usage decides when the team and the
+infrastructure grow.

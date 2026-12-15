@@ -72,6 +72,11 @@
 %  points at the bibliography's last page instead of its first.
 \clearpage\phantomsection
 \addcontentsline{toc}{chapter}{Bibliography}
+%  Single-spaced and one size smaller, as is usual for a list of references.
+\begingroup
+\small
+\singlespacing
 \bibliography{bibliography/references}
+\endgroup
 
 \end{document}

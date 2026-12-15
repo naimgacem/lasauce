@@ -437,6 +437,7 @@ async def expire_hotel_requests(ctx: dict[str, Any]) -> int:
         for req in rows:
             req.status = "expired"
             req.closed_at = now
+            req.guest_id_number = None
             session.add(
                 HotelRequestEvent(
                     request_id=req.id, hotel_id=req.hotel_id, type="expired", actor_kind="system"

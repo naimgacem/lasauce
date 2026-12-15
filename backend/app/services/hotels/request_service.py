@@ -276,6 +276,7 @@ class RequestService:
             color=data.color,
             brand=data.brand,
             secret_detail=data.secret_detail.strip(),
+            guest_id_number=data.id_number.strip(),
             guest_email=str(data.guest_email),
             guest_phone=data.guest_phone.strip(),
             guest_locale=data.guest_locale,
@@ -349,6 +350,7 @@ class RequestService:
             raise ConflictError("This request can no longer be canceled")
         req.status = "canceled"
         req.closed_at = _now()
+        req.guest_id_number = None
         await self._expire_candidates(req.id)
         add_event(self.session, req, "canceled", actor="guest")
         await self.session.commit()
@@ -507,6 +509,7 @@ class RequestService:
             color=req.color,
             brand=req.brand,
             secret_detail=req.secret_detail,
+            guest_id_number=req.guest_id_number,
             guest_email=req.guest_email,
             guest_phone=req.guest_phone,
             guest_locale=req.guest_locale,
@@ -556,6 +559,8 @@ class RequestService:
         req.matched_item_id = item.id
         req.decided_at = now
         req.decided_by = user.id
+        #  The staff have compared it with the check-in record; keep no copy.
+        req.guest_id_number = None
         await self.session.execute(
             update(HotelMatchCandidate)
             .where(
@@ -606,6 +611,7 @@ class RequestService:
         if req.status not in OPEN_STATUSES:
             raise ConflictError("Only an open request can be declined")
         req.status = "declined"
+        req.guest_id_number = None
         req.decline_reason = data.reason.value
         req.staff_note = (data.note or "").strip() or None
         req.decided_at = req.closed_at = _now()

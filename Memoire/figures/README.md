@@ -48,10 +48,12 @@ phone number or full name.
 These are drawn in LaTeX directly in the `.tex` sources — vector, editable,
 and consistent with the document's colours:
 
+Market reach is explained in Chapter 3 with cited prose; it has no separate
+diagram.
+
 | Diagram | Where | Drawn with |
 |---------|-------|-----------|
 | Gantt project schedule | Ch. 1 | `pgfgantt` |
-| Market funnel (TAM / SAM / SOM) | Ch. 3 | TikZ |
 | Competitive positioning matrix | Ch. 3 | TikZ |
 | Service delivery process | Ch. 4 | TikZ |
 | Deployed architecture | Ch. 5 | TikZ |

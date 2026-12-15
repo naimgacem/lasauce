@@ -1,230 +1,114 @@
 \chapter{Strategic Market Analysis}
 \label{ch:market}
 
-This chapter analyses the market for \projectname{}: the population it can
-serve and the segment it targets first, the competing solutions, a SWOT
-analysis of the prototype, and the marketing strategy that follows from them.
+This chapter describes who \projectname{} can serve, the alternatives people
+use today, the strengths and weaknesses of the prototype, and the marketing
+strategy that follows from them.
 
-\section{The market segment}
+\section{Market context and users}
 
-\subsection{The potential market}
+\subsection{Internet access in Algeria}
 
-The service addresses anyone who can lose a personal object and reach a web
-platform to say so. In Algeria that population is large and, more importantly,
-almost entirely connected (Table~\ref{tab:market-size}).
+DataReportal estimated 36.2~million internet users in Algeria in January 2025,
+equal to 76.9\,\% of the population~\cite{datareportal2025}. These figures show
+the potential reach of a web service; they do not predict how many people will
+use \projectname{}. Three features of this market shape the product directly.
 
-\begin{table}[H]
-\centering
-\singlespacing
-\caption{Addressable population in Algeria}
-\label{tab:market-size}
-\small
-\begin{tabularx}{\textwidth}{@{}X r l@{}}
-\toprule
-\textbf{Indicator} & \textbf{Value} & \textbf{Source} \\
-\midrule
-Population (Q2 2025 estimate)            & 47.40 M  & ARPCE~\cite{arpce2025} \\
-Internet users (January 2025)            & 36.20 M  & DataReportal~\cite{datareportal2025} \\
-Internet penetration                     & 76.9\,\% & DataReportal~\cite{datareportal2025} \\
-Internet subscriptions (Q2 2025)         & 59.10 M  & ARPCE~\cite{arpce2025} \\
-\quad of which mobile                    & 88.71\,\% & ARPCE~\cite{arpce2025} \\
-\quad of which fixed-line                & 11.29\,\% & ARPCE~\cite{arpce2025} \\
-Mobile lines                             & 54.80 M  & ARPCE~\cite{arpce2025} \\
-Mobile penetration rate                  & 115.77\,\% & ARPCE~\cite{arpce2025} \\
-Urban population                         & $\approx$ 66.8\,\% & Macrotrends~\cite{macrotrends2025} \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\paragraph{It is mobile-first.} Nearly nine internet subscriptions in ten are
+mobile~\cite{arpce2025}. Someone who has just lost a wallet is standing in the
+street with a telephone, so \projectname{} is a website that works on a phone
+without installation: at the moment of loss, a download is one obstacle too
+many.
 
-Three features of this market shape the product directly.
-
-\paragraph{It is mobile-first, decisively.} Nearly nine internet subscriptions
-in ten are mobile~\cite{arpce2025}. A citizen who has just lost a wallet is
-standing in the street with a telephone, not sitting at a desk. This is why the
-platform is a responsive web application requiring no installation rather than a
-store-distributed app: at the moment of loss, the friction of downloading
-anything is the friction that loses the report.
-
-\paragraph{It is urban.} Roughly two thirds of Algerians live in urban
-areas~\cite{macrotrends2025}, and loss events concentrate further still --- in
-transport, markets, hotels and commercial centres. Density matters more than
-national totals for this product, because matching only works where both a loss
-and a discovery occur within the same place and period.
+\paragraph{It is urban.} About three quarters of Algerians live in urban
+areas~\cite{worldbankurban}, and losses concentrate further still --- in
+transport, markets, hotels and shopping centres. Density matters more than
+national totals, because a match needs a loss and a find in the same place and
+period.
 
 \paragraph{It is multilingual.} Arabic, French and English circulate together,
-frequently inside a single sentence. Any system that compares reports by
-keyword fragments this market into non-communicating sub-pools. The multilingual
-encoder described in Chapter~\ref{ch:prototype} is a response to this market
-structure, not a technical preference.
+often in the same sentence. A system that compares reports by keyword would
+split this market into pools that never meet; the multilingual model of
+Chapter~\ref{ch:prototype} is a response to this structure, not a technical
+preference.
 
-\subsection{The target market}
+\subsection{Who uses the service?}
 
-The potential market is not the market to launch into. Matching produces value
-only at density: one thousand reports concentrated in a single wilaya are worth
-far more than ten thousand spread across the country. The go-to-market therefore
-narrows deliberately, as shown in Figure~\ref{fig:market-funnel}.
-
-\begin{figure}[htbp]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm]
-
-  \node[draw=uamobblue, fill=uamobblue!8, rounded corners=2pt, align=center,
-        font=\footnotesize, text width=12.4cm, inner sep=6pt] (tam) at (0,4)
-    {\textbf{TAM --- Total addressable market}\\
-     36.2 million internet users in Algeria~\cite{datareportal2025}};
-
-  \node[draw=uamobblue, fill=uamobblue!16, rounded corners=2pt, align=center,
-        font=\footnotesize, text width=9.4cm, inner sep=6pt] (sam) at (0,2.2)
-    {\textbf{SAM --- Serviceable available market}\\
-     urban connected population, $\approx$ 24 million\\
-     {\scriptsize(internet users $\times$ 66.8\,\% urban share)}};
-
-  \node[draw=uamobblue, fill=uamobblue!30, rounded corners=2pt, align=center,
-        font=\footnotesize, text width=6.4cm, inner sep=6pt] (som) at (0,0.4)
-    {\textbf{SOM --- Serviceable obtainable market}\\
-     B2C: Bouira residents and visitors\\
-     {\scriptsize(B2B hotel market assessed separately)}};
-
-  \draw[flowarrow] (tam.south) -- (sam.north);
-  \draw[flowarrow] (sam.south) -- (som.north);
-
-\end{tikzpicture}
-\caption[Market funnel]{Market funnel. The serviceable available market is an approximation
-obtained by applying the national urban share to the connected population; it is
-indicative rather than surveyed.}
-\label{fig:market-funnel}
-\end{figure}
-
-The launch has two complementary segments: \textbf{B2C residents and visitors}
-who submit public lost and found reports, and \textbf{B2B partner hotels} using
-private registers for their guests. Both start in Bouira to build local usage
-density. The public report pool grows through direct user participation; hotel
-records are not fed into that shared pool. No university or government data
-partnership is needed at launch. The first users and customers are:
+The public platform is open across Algeria from launch, and partner hotels are
+the first business customers; their registers stay private and separate from
+the public pool. No university or government data partnership is needed at
+launch. The main user groups are:
 
 \begin{itemize}
-  \item \textbf{Connected residents and visitors in Bouira.} They can report
-        losses and discoveries directly, use the shared public pool, and
-        validate whether local report density produces useful matches.
-  \item \textbf{People who already report losses online}, in social-media
-        groups. They have demonstrated the behaviour the platform needs; what
-        they lack is a system that does the comparing.
+  \item \textbf{Connected residents and visitors across Algeria}, who report
+        losses and finds directly in the public pool. Because matches need
+        reports to meet, promotion starts in three areas rather than
+        everywhere: Bouira, where the founders live and study and can reach
+        hotels and users in person; Algiers and its surroundings, the densest
+        market; and Adrar, in the south, where guests come from far away and a
+        delivered return matters most.
+  \item \textbf{People who already post losses online}, in social-media
+        groups. They already show the behaviour the platform needs; what they
+        lack is a system that does the comparing.
   \item \textbf{Hotels and their guests.} A hotel keeps what its guests leave
-        behind, and the guest has usually gone home, often to another wilaya,
-        so coming back for the object is rarely possible. The booking records
-        make it easy to check who stayed where and when. \projectname{} Hotels
-        (Section~\ref{sec:hotels}) serves this segment with a private register
-        for the hotel and a delivery the guest pays for online.
+        behind, while the guest has usually gone home, often to another wilaya,
+        and the booking makes it easy to check who stayed where and when.
+        \projectname{} Hotels (Section~\ref{sec:hotels}) serves this segment
+        with a private register and a delivery the guest pays for online.
 \end{itemize}
 
 \section{Competitor analysis}
 
 \subsection{Direct competitors}
 
-\paragraph{Social-media groups.} Dedicated Facebook groups for lost and found
-objects exist in most Algerian cities and are, in practice, the incumbent. Their
-strength is real: they are free, already populated, and require nothing new from
-the user. Their limitation is structural rather than incidental. A post is
-unstructured text in a reverse-chronological feed; it is not indexed, cannot be
-filtered by category, place or date, and --- decisively --- nobody rereads last
-month's posts against today's. The comparison work is left entirely to human
-attention, which does not scale and does not persist.
+\paragraph{Social-media groups.} Lost-and-found Facebook groups exist in most
+Algerian cities and are, in practice, the incumbent: free, already populated,
+and requiring nothing new from the user. Their limit is structural. A post is
+unstructured text in a feed; it cannot be filtered by category, place or date,
+and nobody rereads last month's posts against today's. The comparison is left
+to human attention, which neither scales nor lasts.
 
 \paragraph{Classified-ads platforms.} General marketplaces such as Ouedkniss
-carry occasional lost-and-found listings. They provide structure and search, but
-they are built for a seller who wants to be found by a buyer who knows what they
-are looking for. Lost property inverts that: neither party knows the other
-exists, and neither can formulate the query that would surface the other.
+carry occasional lost-and-found listings. They offer structure and search, but
+they are built for a buyer who knows what to look for; in lost property neither
+party knows the other exists.
 
 \paragraph{Institutional lost-property desks.} Universities, transport
-operators and municipalities each hold objects and keep their own registers.
-They are part of the current landscape and could become integration partners in
-a later stage, but they are not launch dependencies. As things stand, their
-registers are private, local, paper-based, and searchable only by physically
-visiting during opening hours.
+operators and municipalities hold objects in their own registers: private,
+local, often on paper, and searchable only in person during opening hours. They
+could become partners later, but the launch does not depend on them.
 
 \paragraph{Lost-and-found software for venues.} Abroad, services such as
 Chargerback~\cite{chargerback2026} give hotels, airports and stadiums a register
 of found items in which the owner pays for the return shipment and the venue
-pays nothing --- the model that \projectname{} Hotels follows. They are built for
-other markets: they are paid in foreign currency and keep their data abroad,
-which Law 18-07 makes difficult for an Algerian hotel~\cite{law1807}.
-\projectname{} Hotels works in Arabic, French and English, is paid in dinars by
-EDAHABIA or CIB card, and is hosted in Algeria.
+pays nothing --- the model that \projectname{} Hotels follows. They are paid in
+foreign currency and keep their data abroad, which Law 18-07 makes difficult
+for an Algerian hotel~\cite{law1807}. \projectname{} Hotels works in Arabic,
+French and English, is paid in dinars by EDAHABIA or CIB card, and is hosted in
+Algeria.
 
 \subsection{Indirect competitors}
 
-\paragraph{Bluetooth trackers.} Devices such as Apple AirTag or Samsung
-SmartTag locate an object that has been prepared in advance. They work well for
-what they cover and cannot cover most of the problem: the tracker must be bought
-and attached \emph{before} the loss, one per object, and it does nothing for a
-wallet, a set of identity papers, a document folder or a piece of jewellery.
-They also locate an object without connecting the finder to the owner.
-
-\paragraph{Device-level recovery features.} \dq{Find My Device} functionality is
-built into modern phones and is the correct tool for a lost phone. It applies to
-exactly one category of object, and only while the device retains power and
-connectivity.
-
-\paragraph{Insurance and replacement.} Replacing what was lost is the substitute
-of last resort. It is slow for administrative documents, expensive for
-electronics, and impossible for anything of sentimental value.
-
-\paragraph{Doing nothing.} The realistic default, and the true incumbent. Most
-losses are never reported anywhere, because the perceived probability of
-recovery does not justify the effort. This is the behaviour the product must
-change, and it sets the standard the interface has to meet: reporting must take
-less effort than giving up. Table~\ref{tab:competitors} summarizes the strengths
-and weaknesses of each alternative.
-
-\begin{table}[H]
-\centering
-\singlespacing
-\caption{Strengths and weaknesses of the competition}
-\label{tab:competitors}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.1cm} X X@{}}
-\toprule
-\textbf{Competitor} & \textbf{Strengths} & \textbf{Weaknesses} \\
-\midrule
-Social-media groups
-  & Free; already populated; no new habit to learn; strong local reach
-  & No structure, no index, no filtering; posts scroll out of sight in hours;
-    no comparison of old reports against new; contact details exposed publicly \\
-\addlinespace
-Institutional desks
-  & Physically hold the objects; trusted; already exist
-  & One private register per desk; local only; in-person and office hours;
-    no cross-institution search \\
-\addlinespace
-Classified-ads platforms
-  & Structured listings; search; national audience
-  & Built for a known-item query; neither party can formulate the search;
-    lost property is a marginal use case with no dedicated workflow \\
-\addlinespace
-Bluetooth trackers
-  & Reliable for a prepared object; precise location
-  & Must be purchased and attached before the loss; one device per object;
-    useless for papers, wallets, keyrings without a tag; does not connect
-    finder to owner \\
-\addlinespace
-Doing nothing
-  & Costs no effort
-  & Recovers nothing \\
-\bottomrule
-\end{tabularx}
-\end{table}
+\textbf{Bluetooth trackers} such as Apple AirTag locate an object prepared in
+advance: one tracker per object, bought before the loss, and nothing for a
+wallet, papers or jewellery; they also locate an object without connecting the
+finder to the owner. The \textbf{\dq{Find My Device}} function of phones covers
+one category of object, and only while it has power. \textbf{Replacement} is
+the last resort: slow for documents, expensive for electronics, impossible for
+objects of sentimental value. Finally, \textbf{doing nothing} is the true
+incumbent: most losses are never reported, because recovery seems unlikely.
+Reporting on \projectname{} must therefore take less effort than giving up.
 
 \subsection{Positioning}
 
-Two axes separate these options, and together they leave a quadrant empty.
-The first is \textbf{who performs the search} --- the user, or the system. The
-second is whether the solution \textbf{works on any object without preparation
-before the loss}. Figure~\ref{fig:positioning} places the alternatives.
+Two questions separate these options: \textbf{who performs the search} --- the
+user or the system --- and whether the solution \textbf{works on any object
+without preparation before the loss}. Figure~\ref{fig:positioning} places the
+alternatives; only \projectname{} answers both questions in the user's favour.
 
-\begin{figure}[tb]
+\begin{figure}[H]
 \centering
-\includegraphics[width=0.96\linewidth]{figures/competitive-positioning.jpg}
+\includegraphics[width=0.82\linewidth]{figures/competitive-positioning.jpg}
 \caption[Competitive positioning of lost-and-found
 alternatives]{Competitive positioning of lost-and-found alternatives. \projectname{}
 occupies the upper-right position by matching submitted reports automatically
@@ -234,183 +118,168 @@ without requiring an item to be prepared before the loss.}
 
 \section{SWOT analysis}
 
-\subsection{Purpose of the SWOT analysis}
+The SWOT analysis in Table~\ref{tab:swot} separates the internal strengths and
+weaknesses of the prototype from the opportunities and threats of its
+environment. The main launch challenge is to gather enough lost and found
+reports in each area for matching to be useful; the marketing strategy of
+Section~\ref{sec:marketing} answers it.
 
-SWOT separates internal factors from external conditions. Strengths and
-weaknesses describe the implemented prototype and its current limits;
-opportunities and threats describe the market and operating environment. The
-main launch challenge is to gather enough lost and found reports in each area
-for matching to be useful. The marketing strategy in
-Section~\ref{sec:marketing} addresses this with direct public-user outreach
-and a separate hotel product, without relying on institutional data feeds.
-Table~\ref{tab:swot} summarizes the analysis.
-
-\subsection{SWOT matrix}
-
-\begin{table}[p]
+\begin{table}[H]
 \centering
-\singlespacing
 \caption{SWOT analysis of the current Sabtou prototype}
 \label{tab:swot}
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{@{}>{\cellstartslist}X >{\cellstartslist}X@{}}
+\tablestyle
+\renewcommand{\arraystretch}{1.25}
+\setlist[itemize]{leftmargin=1em,nosep,topsep=1pt,after=\vspace{3pt}}
+\begin{tabularx}{\textwidth}{>{\cellstartslist}X >{\cellstartslist}X}
 \toprule
-\textbf{Strengths (internal)}\par\smallskip
-\begin{itemize}[leftmargin=1em,nosep,topsep=2pt]
-  \item The prototype compares report descriptions across Arabic, French and
-        English, and can also find visually similar photographs.
-  \item A cross-language experiment found that the multilingual model matched
-        descriptions more effectively than an English-only baseline.
-  \item Owners review a claimant's answer to their verification question
-        before sharing contact details. Administrative actions are recorded in
-        an audit log.
-  \item The models run locally on a CPU. In the measured setup, the platform
-        used about 1.2\,GB of memory and required no per-request fee to an
-        external AI provider.
-  \item A second product, \projectname{} Hotels, runs on the same engine and
-        brings a revenue line that does not depend on unlocks: about 333\,DZD
-        per courier return during the pilot.
+\headrow \textbf{Strengths (internal)} & \textbf{Weaknesses (internal)} \\
+\midrule
+\begin{itemize}
+  \item Compares descriptions across Arabic, French and English, and
+        photographs with photographs.
+  \item Found the right object first in all 72 cross-language test searches,
+        against 23 for an English-only model.
+  \item Contact details are shared only after the reporter approves a claim;
+        administrators' actions are logged.
+  \item Runs on an ordinary processor, in about 1.2\,GB of memory, with no
+        per-request AI fee.
+  \item \projectname{} Hotels adds a revenue line independent of unlocks:
+        about 333\,DZD per courier return in the pilot.
 \end{itemize}
 &
-\textbf{Weaknesses (internal)}\par\smallskip
-\begin{itemize}[leftmargin=1em,nosep,topsep=2pt]
-  \item At launch, the service may have too few lost and found reports in one
-        area to suggest useful matches. Public reports depend on direct user
-        participation; hotel registers remain private to each hotel.
-  \item The prototype has not been evaluated in a public pilot, so its real
-        matching performance, recovery outcomes and whether users will pay for
-        suggestions remain unknown.
-  \item The ranking uses manually chosen weights. Its percentage indicates a
-        suggestion's relative ranking, not a measured probability of success.
-  \item Arabic descriptions are matched less reliably than French ones: the
-        text model finds Arabic reports of different objects too alike.
-  \item Payment checkout and the courier are simulated, and outbound e-mail
-        is not yet active.
-  \item The current location list covers 58 wilayas; newer wilayas remain to be
-        added.
+\begin{itemize}
+  \item At launch, an area may hold too few reports to produce matches.
+  \item No public pilot yet: real matching, recoveries and willingness to pay
+        are unknown.
+  \item The weights are set by hand; the percentage ranks suggestions but is
+        not a measured probability.
+  \item Arabic descriptions of different objects look too alike to the text
+        model.
+  \item Payment and courier are simulated, e-mail is not yet sent, and the
+        eleven newer wilayas are missing.
 \end{itemize} \\
 \midrule
-\textbf{Opportunities (external)}\par\smallskip
-\begin{itemize}[leftmargin=1em,nosep,topsep=2pt]
-  \item Algeria's large, multilingual internet audience and widespread mobile
-        access create favourable conditions for a browser-based service
-        (Table~\ref{tab:market-size}).
-  \item More than 1.8 million students across over 130 institutions are a
-        possible later user segment and outreach opportunity~\cite{mesrs2025}.
-  \item After the initial B2B and B2C model is validated, agreements with
-        universities, transport operators and municipalities could support
-        optional register integrations.
-  \item Existing alternatives leave room for automated pairing based on
-        multilingual descriptions and image similarity
-        (Figure~\ref{fig:positioning}).
-  \item Adding newer wilayas and refining matching for different item
-        categories offer ways to expand as the service gains data.
+\headrow \textbf{Opportunities (external)} & \textbf{Threats (external)} \\
+\midrule
+\begin{itemize}
+  \item A large, multilingual, mobile internet audience, concentrated in
+        cities.
   \item Hotels hold objects whose owners live far away; a delivery paid online
-        in advance turns that problem into a service.
+        turns that problem into a service.
+  \item Nearly two million university students are a possible later
+        segment~\cite{studentsdz2025}.
+  \item No alternative searches automatically for any object
+        (Figure~\ref{fig:positioning}).
+  \item After validation: other business sectors and institutional registers.
 \end{itemize}
 &
-\textbf{Threats (external)}\par\smallskip
-\begin{itemize}[leftmargin=1em,nosep,topsep=2pt]
-  \item Established social-media groups already have audiences and could add
-        structured search or matching features. Users may also favour a service
-        that already has many reports in their area.
-  \item Fraudulent claims, spam, unsafe handovers or poor handling of
-        personal data could damage trust and create compliance risks.
-  \item Users may prefer to search public listings themselves rather than
-        spend credits to reveal the details of a suggested match.
-  \item Hosting and payment-processing costs could put pressure on the
-        service's low-priced credit packs~(Chapter~\ref{ch:finance}).
+\begin{itemize}
+  \item Social-media groups already have the audience and could add search or
+        matching.
+  \item Fraudulent claims, spam, unsafe handovers or mishandled personal data
+        would damage trust.
+  \item Users may search the public listings themselves rather than pay to
+        unlock a suggestion.
+  \item Hosting and payment costs press on low-priced packs
+        (Chapter~\ref{ch:finance}).
   \item A parcel delayed or lost by the courier would be blamed on the
-        platform and on the hotel.
+        platform and the hotel.
 \end{itemize} \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-The practical response is to begin in one community, invite residents and
-visitors to report both lost and found items directly, and onboard hotels for
-their separate private registers. Measure match and recovery outcomes before
-expanding. Feedback from owners can guide improvements to suggestions, while
-moderation and privacy controls help protect users' trust.
+The practical response is to sign partner hotels for their private registers,
+open the public platform across Algeria, invite residents and visitors to
+report both lost and found items, and concentrate promotion on Bouira, Algiers
+and its surroundings, and Adrar.
+Match and recovery outcomes are measured from the start; owners' feedback
+improves the suggestions, while moderation and privacy controls protect trust.
 
 \section{The marketing strategy}
 \label{sec:marketing}
 
 \subsection{Marketing strategy for the company}
 
-The distinguishing feature of this market is that \textbf{demand is
-event-driven}. Nobody seeks a lost-property service until the moment they lose
-something, and at that moment they search rather than remember. Sustained
-brand advertising is therefore poorly matched to the product; being present in
-the search result, and being already populated when the user arrives, is what
-converts.
-
-The strategy follows from that, and from the cold-start weakness named above.
+Demand for this service is \textbf{event-driven}: nobody looks for a
+lost-property service until they lose something, and at that moment they
+search rather than remember a brand. Being present in the search result, and
+already populated when the user arrives, matters more than sustained
+advertising. The strategy follows from this and from the cold-start weakness
+named above.
 
 \begin{enumerate}
+  \item \textbf{Approach hotels directly.} Partner hotels are signed one at a
+        time, with an acquisition budget per hotel (Chapter~\ref{ch:finance});
+        each brings its posters, its QR codes and guests who need the service.
   \item \textbf{Build the public pool through direct participation.} Invite
-        residents and visitors to submit both lost and found reports through
-        local search, social media and referrals. Hotel registers serve each
-        hotel's guests privately and do not seed the public pool.
-  \item \textbf{Concentrate geographically.} Start in Bouira, then widen to
-        other dense urban markets. Match rate depends on density, and a thin
-        national presence produces no matches anywhere.
-  \item \textbf{Own the moment of search.} Optimize for the queries people
-        actually type after a loss, in all three languages.
-  \item \textbf{Be present where losses happen.} Use QR signage in partner
-        hotels, search visibility and local social channels, with direct links
-        to report or request an item.
-  \item \textbf{Lead with recovered objects.} Each successful recovery is the
-        only marketing asset that convinces a sceptic, and it is free to
-        produce.
+        residents and visitors to report both losses and finds, through search,
+        social media and referrals. Hotel registers stay private and do not
+        feed the public pool.
+  \item \textbf{Start in three areas.} The platform is national, but
+        promotion and hotel visits start in Bouira, Algiers and its
+        surroundings, and Adrar, so that reports meet; other areas follow
+        where the pilot shows demand.
+  \item \textbf{Own the moment of search.} Optimize for the queries people type
+        after a loss, in the three languages, and place QR codes where losses
+        happen.
+  \item \textbf{Lead with recovered objects.} Each recovery is the one
+        marketing asset that convinces a sceptic, and it costs nothing.
 \end{enumerate}
 
 \subsection{The marketing mix (7Ps)}
 
-\begin{itemize}
-  \item \textbf{Product.} A trilingual web platform that automatically compares
-        every loss report against every discovery report, on text and images at
-        once, and protects the handover behind a verification handshake.
+Table~\ref{tab:marketing-mix} summarizes the marketing mix.
 
-  \item \textbf{Price.} Reporting, searching and claiming are free, and a finder
-        never needs to pay: publishing a found item, being matched against the
-        owner's report, and approving the owner's claim all cost nothing.
-        Charging for a report would suppress precisely the reports the engine
-        needs, and the found side is the scarcer one. What is paid is the
-        unlocking of a match suggestion, under the same rule for both owners of
-        a pair. An unlock costs 200~DZD, or 167 and 120~DZD each
-        in packs of 3 and 10. The price is set as an impulse
-        purchase made at the moment a result exists, not as a subscription ---
-        see Chapter~\ref{ch:finance}.
-
-  \item \textbf{Place.} The web, reachable from any smartphone browser without
-        installation; and physically, QR codes and information at partner hotels.
-
-  \item \textbf{Promotion.} Search visibility in Arabic, French and English;
-        social-media outreach, QR signage at partner hotels, referrals and
-        recovered-object stories.
-
-  \item \textbf{People.} A small technical team, with moderation and support
-        capacity growing alongside claim volume --- disputes are handled by
-        people, not by the algorithm.
-
-  \item \textbf{Process.} Report, automatic matching, notification, verified
-        claim, approved handover, closure. Each step is recorded, and every
-        verdict an owner gives on a suggestion feeds the learning loop.
-
-  \item \textbf{Physical evidence.} The interface itself; notifications;
-        published recovery statistics; and the visible presence of the service
-        at partner hotels.
-\end{itemize}
+\begin{table}[H]
+\centering
+\caption{The marketing mix of \projectname{}}
+\label{tab:marketing-mix}
+\tablestyle
+\begin{tabularx}{\textwidth}{L{3.0cm} X}
+\toprule
+\headrow \textbf{Element} & \textbf{\projectname{}'s choice} \\
+\midrule
+Product
+  & A trilingual web platform that compares every lost report with every found
+    report, on text and photographs, and protects the handover with a
+    verification step; and \projectname{} Hotels, a private register for each
+    hotel with returns by courier \\
+Price
+  & Free for hotels and for anyone who reports, searches or claims; finders
+    never pay. A guest who has an item delivered pays the courier plus a
+    500~DZD service fee, of which 150~DZD goes to the hotel, by card and in
+    advance (cash on delivery to be tested in the pilot). On the public
+    platform, unlocking a suggestion costs 200~DZD, or 167 and 120~DZD each in
+    packs of 3 and 10: an impulse purchase, made once a result exists \\
+Place
+  & The web, from any smartphone browser, without installation; QR posters in
+    partner hotels \\
+Promotion
+  & Direct visits to hotels; search visibility in three languages; social
+    media, referrals and stories of recovered objects \\
+People
+  & A small technical team; moderation and support grow with the number of
+    claims, and disputes are settled by people, not by the algorithm \\
+Process
+  & Report, automatic matching, notification, verified claim, approved
+    handover, closure; every owner's verdict feeds the learning loop \\
+Physical evidence
+  & The interface, the notifications, published recovery figures and the
+    posters in partner hotels \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 \section{Conclusion}
 
 The market is large, connected and multilingual, but matching creates value
 only where reports are dense. The existing alternatives either leave the search
 to people or require preparation before a loss, which leaves room for a service
-that searches automatically for any object. The strategy therefore starts in
-Bouira with direct B2C reports and the B2B hotel product, keeps the hotel
-registers private, and keeps public reporting free. Institutional integrations
-remain a possible later expansion. Chapter~\ref{ch:organization} describes how
-the service will be produced and organized.
+that searches automatically for any object. The strategy therefore opens the
+platform across Algeria but concentrates promotion on Bouira, Algiers and Adrar,
+launches direct B2C reports with the B2B hotel product, keeps the
+hotel registers private, and keeps public reporting free. Institutional
+integrations remain a possible later expansion. Chapter~\ref{ch:organization}
+describes how the service will be produced and organized.

@@ -2,42 +2,33 @@
 \label{ch:innovation}
 
 This chapter explains what is new in \projectname{}: the nature of its
-innovations, the features and the model of service they make possible, and the
+innovation, the features and the model of service it makes possible, and the
 vision that follows from them.
 
 \section{Nature of the innovations}
 
-The innovation in \projectname{} is not the idea of a lost-and-found register,
-which is old, nor the use of a neural network, which is now ordinary. It is the
-\textbf{inversion of responsibility} that the two combined make possible: the
-work of comparing a loss against a discovery moves from the citizen, who can
-only ever search a fraction of the space, to a system that searches all of it,
-continuously, in both directions, and across three languages.
-
-Three properties support that inversion, and none of them is available in the
-channels people use today.
+The innovation in \projectname{} is neither the lost-and-found register, which
+is old, nor the use of a neural network, which is now ordinary. It is the
+\textbf{inversion of responsibility} that the two make possible together: the
+work of comparing a loss with a find moves from the citizen, who can only ever
+search a fraction of the reports, to a system that searches all of them,
+continuously, in both directions and in three languages. Three properties make
+this possible, and none of them is offered by the channels people use today.
 
 \begin{itemize}
-  \item \textbf{Semantic rather than lexical comparison.} A keyword register can
-        only match reports that happen to share vocabulary. Two people
-        describing the same object almost never do. Encoding descriptions as
-        vectors of meaning makes \dq{black leather wallet with bank cards} and
-        \dq{dark billfold containing papers} close to each other, which is what
-        the problem actually requires.
-
-  \item \textbf{Cross-lingual comparison.} Because the encoder is multilingual,
-        a description written in Arabic and a description of the same object
-        written in French land near each other in the same vector space. This is
-        a structural fit to the Algerian context rather than a feature: a
-        monolingual system would fragment the pool into three
-        non-communicating sub-pools, and would fail precisely on the reports
-        that mix languages, which are common.
-
-  \item \textbf{Visual comparison as an independent channel.} A photograph
-        carries identifying detail that no description captures --- a scratch, a
-        keyring, a case. Encoding photographs and searching them independently
-        of the text means a finder who writes almost nothing but photographs
-        well is still matched correctly.
+  \item \textbf{Comparison by meaning, not by keyword.} Two people describing
+        the same object rarely use the same words. Encoded as vectors of
+        meaning, \dq{black leather wallet with bank cards} and \dq{dark
+        billfold containing papers} come out close to each other.
+  \item \textbf{Comparison across languages.} A multilingual model places an
+        Arabic and a French description of the same object close together. A
+        monolingual system would split the Algerian pool into three pools that
+        never meet, and would fail on the reports that mix languages, which
+        are common.
+  \item \textbf{Photographs as an independent channel.} A photograph carries
+        details that no description captures --- a scratch, a keyring, a case
+        --- so a finder who writes little but photographs well is still
+        matched.
 \end{itemize}
 
 \section{Areas of innovation}
@@ -45,177 +36,83 @@ channels people use today.
 \subsection{New features}
 
 \begin{itemize}
-  \item \textbf{Automatic bidirectional matching.} Every new report is compared
-        against the existing opposite pool immediately, and simultaneously
-        enters the pool against which future reports will be compared.
-
-  \item \textbf{Explained confidence.} Suggestions are presented as a percentage
-        accompanied by the reasons that produced it --- same category, same
-        wilaya, strongly similar photographs, plausible interval between the two
-        dates. The user is given the grounds for a decision instead of an
-        unexplained ranking.
-
-  \item \textbf{Verification-gated recovery.} The reporter can set a
-        verification question when publishing; a claimant answers it; contact
-        details are exchanged only after the reporter approves. A similarity score, however
-        high, never opens that door on its own. This directly addresses the
-        objection that makes people reluctant to post a found item publicly in
-        the first place.
-
+  \item \textbf{Matching in both directions.} Each new report is compared at
+        once with the open reports of the opposite kind, and joins the pool
+        that future reports will be compared with.
+  \item \textbf{Explained confidence.} Each suggestion shows a percentage and
+        the reasons that produced it --- same category, same wilaya, very
+        similar photographs, plausible dates --- in the reader's language.
+  \item \textbf{Recovery gated by verification.} A claimant answers the
+        reporter's verification question, and contact details are exchanged
+        only after the reporter approves. A similarity score, however high,
+        never opens that door on its own.
   \item \textbf{A reward that cannot be outbid.} In social-media groups a
-        reward is announced in the post, in any amount, and nothing stops a
-        second claimant from offering more. On \projectname{} the owner can
-        offer a reward, but its amount is fixed for each category, the finder
-        does not see who offered it until a claim is approved, and the claims
-        are ranked on evidence the platform can check
-        (Section~\ref{sec:claims}).
-
-  \item \textbf{Genuine trilingual operation.} Interface, wilaya names, and even
-        the machine-generated match explanations are localized in English,
-        French and Arabic, with a mirrored right-to-left layout.
-
-  \item \textbf{A learning loop provisioned from the start.} Every confirmation,
-        and every rejection of a suggestion its owner has actually seen, is
-        stored as a labelled example alongside the scores that produced the
-        suggestion, so the platform accumulates the exact dataset needed to
-        improve its own ranking. Dismissing a suggestion without opening it
-        records no label: it expresses no opinion about the match.
+        second claimant can always offer more. On \projectname{} the amount
+        of the reward is fixed for each category, the finder does not see who
+        offered it before approving a claim, and the claims are ranked on
+        evidence the platform can check (Section~\ref{sec:claims}).
+  \item \textbf{A learning loop from the start.} Every confirmation, and every
+        rejection of a suggestion its owner has seen, is stored with the scores
+        that produced it: exactly the data needed to improve the ranking later.
 \end{itemize}
 
 \subsection{A new model of service}
 
-Lost property today is handled on an \textbf{institution-centred} model. The
-object is held by whoever received it; the register belongs to that desk; the
-search space is that desk alone; and the burden of searching falls entirely on
-the citizen, who must guess which institution to approach, travel there, and ask
-during opening hours --- once per institution. The model is not merely
-inefficient. It is structurally incapable of connecting a loss to a discovery
-that occurred two kilometres away, because no desk has any visibility of any
-other desk.
+Lost property is usually held in separate registers: people must guess which
+desk to visit and search it during opening hours, and no desk can compare its
+records with another's. \projectname{} replaces them with one
+\textbf{continuously searched public pool}. Only information about an object
+enters the pool; the object stays with the person who found it.
 
-\projectname{} inverts that into a \textbf{citizen-centred, continuously
-searched pool}. The object stays physically wherever it is; what becomes shared
-is the \emph{information} about it. One report enters one national pool, and the
-comparison against every counterpart report is performed by the system, over and
-over, for as long as the report remains open. Table~\ref{tab:model-shift}
-summarizes the shift.
+Hotels receive a variant of this model, \projectname{} Hotels. Their register
+stays private, because it holds what their guests left in their rooms. A
+guest's request is compared only with that hotel's items, using what a hotel
+knows and a public platform does not: the dates of the stay and the room. The
+object then travels to the guest instead of the guest travelling to the
+object: a courier collects it at reception, the guest pays the delivery online
+in advance, and the hotel pays nothing and earns a share of each delivery.
 
-\begin{table}[htbp]
-\centering
-\caption{Shift in the service model}
-\label{tab:model-shift}
-\small
-\begin{tabularx}{\textwidth}{@{}L{3.1cm} X X@{}}
-\toprule
- & \textbf{Institution-centred (today)} & \textbf{\projectname{} (proposed)} \\
-\midrule
-Who searches      & The citizen, desk by desk & The system, continuously \\
-Search space      & One register per institution & One national pool \\
-Availability      & Opening hours, in person & Any time, from a browser \\
-Comparison basis  & Human memory and keywords & Semantic and visual similarity \\
-Languages         & Whichever the clerk wrote in & Arabic, French and English, compared to each other \\
-Direction         & Owner must think of asking & Both sides are notified \\
-Contact           & Face to face at the counter & Verified claim, then disclosure \\
-Finder's thanks   & A reward in any amount, open to outbidding & A fixed reward per category, paid after the handover \\
-Record            & Paper, private & Searchable, with restitution history \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-If a university or transport operator adopts the model in a later stage, it
-changes four concrete things. These are possible extension benefits, not
-conditions for the initial hotel and public-user launch:
-
-\begin{enumerate}
-  \item \textbf{The register stops being a dead archive.} Items published into
-        the pool are matched automatically against loss reports from anywhere in
-        the country, instead of waiting for the right person to walk in and ask
-        the right question.
-  \item \textbf{Counter load falls.} A citizen can check before travelling, so
-        speculative visits --- the majority of them, since most searches end in
-        nothing --- stop arriving at the desk at all.
-  \item \textbf{Verification is handled by the platform.} The staff member no
-        longer has to judge, in the moment and face to face, whether a claimant
-        is genuine. The verification question and the claim record do that
-        work, and leave an audit trail.
-  \item \textbf{Restitution becomes measurable.} The institution gains a record
-        of what it received and what it returned --- evidence of service
-        quality that a paper ledger never produced.
-\end{enumerate}
-
-None of this requires the institution to change how it physically handles
-objects, buy software, or train staff on anything beyond filling in the same
-form a citizen fills in. That low adoption cost may make a later partnership
-practical, but the first launch does not depend on one.
-
-Hotels receive a variant of the same model, \projectname{} Hotels. Their
-register stays private, because it holds what their guests left in their rooms;
-the guest sends a request with the details of the stay, and the system compares
-it only with that hotel's items, using what a hotel knows and a public platform
-does not --- the dates of the stay and the room. The object then travels to the
-guest instead of the guest travelling to the object: a courier collects it at
-reception, and the guest pays for the delivery online, in advance, while the
-hotel pays nothing and earns a share of each delivery.
+The same model could later serve institutional desks --- universities,
+transport operators, municipalities --- without changing how they handle
+objects. Their items would be matched against losses reported anywhere in the
+country, fewer people would come to the counter only to leave empty-handed, the
+verification question would replace a judgement made face to face, and each
+desk would gain a record of what it returned. These are possible extensions,
+not conditions of the launch.
 
 \subsection{Future vision}
 
-The prototype now supports reporting, automated suggestions, in-app
-notifications, verification-based claims and administration, and \projectname{}
-Hotels for its first business customers; its checkout uses simulated payments.
-The next stage is a B2C public launch alongside B2B onboarding of the first
-hotels in Bouira, followed by extensions informed by pilot results:
+The prototype covers reporting, automatic suggestions, notifications, verified
+claims, administration and \projectname{} Hotels, with simulated payments. The
+next stages are:
 
 \begin{itemize}
-  \item \textbf{Validate the B2B and B2C launch.} Open the public platform to
-        residents and visitors in Bouira and onboard the first partner hotels.
-        Grow public lost and found reports through direct user participation;
-        keep each hotel's register private and separate. After legal
-        registration, reliable hosting and merchant onboarding, measure owner
-        confirmations, completed recoveries, match precision and uptake of the
-        optional credit packs.
-
-  \item \textbf{Start with hotels, then other businesses.} Open
-        \projectname{} Hotels with the first partner hotels and a courier
-        contract. Hotels are the beginning of the business side, not its
-        limit: the same register, guest request and courier return can then
-        serve airports, stations, transport operators, shopping centres and
-        event venues, sector by sector, once the hotel figures prove the
-        model.
-
-  \item \textbf{Improve matching from owner feedback.} The current scoring
-        weights are hand-set. As confirmed and rejected suggestions accumulate,
-        use them to calibrate confidence and test category-specific weighting,
-        evaluating changes on examples held out from training.
-
-  \item \textbf{Compare text directly with photographs.} Extend the current
-        text-to-text and image-to-image retrieval with cross-modal matching,
-        using CLIP's shared text-image space to compare a report's description
-        with photographs attached to another report.
-
-  \item \textbf{Complete language and location coverage.} Translate
-        notification titles and messages for each reader, and update the
-        location list to include the newer wilayas.
-
-  \item \textbf{Consider institutional integrations after validation.} If the
-        hotel and public-user pilot establishes demand, assess whether
-        universities, transport operators or municipalities can share found-item
-        records under suitable data and privacy arrangements.
-
-  \item \textbf{Choose future access channels from user evidence.} Keep the
-        mobile-friendly website as the main access point, and assess a native
-        application if pilot users need camera-first reporting, offline access
-        or push notifications.
+  \item \textbf{Launch the two products.} Onboard the first partner hotels with
+        a courier contract, and open the public platform across Algeria once
+        the activity is registered, the hosting is in place and the merchant
+        account is open.
+  \item \textbf{Extend the business product, sector by sector.} Hotels are the
+        beginning of the business side, not its limit: the same register,
+        request and courier return can serve airports, stations, transport
+        operators, shopping centres and event venues once the hotel figures
+        prove the model.
+  \item \textbf{Improve matching from owners' feedback.} Calibrate the
+        hand-set weights on confirmed and rejected suggestions, and compare a
+        report's description directly with another report's photographs
+        through CLIP's shared text--image space.
+  \item \textbf{Complete language and location coverage.} Translate the
+        notifications for each reader, and add the newer wilayas.
+  \item \textbf{Choose new channels from evidence.} Consider institutional
+        integrations, or a native mobile application, only if the pilot shows
+        the need.
 \end{itemize}
 
 \section{Conclusion}
 
 The innovation of \projectname{} lies less in any single technique than in
-their combination: semantic, cross-lingual and visual comparison let a system,
-rather than the citizen, do the searching, while a verification step keeps the
-handover safe. The first launch applies this to direct public reports and
+their combination: comparison by meaning, across languages and by photograph,
+lets a system rather than the citizen do the searching, while a verification
+step keeps the handover safe. The launch applies this to public reports and to
 private hotel registers; institutional registers are a possible later
-extension.
-Chapter~\ref{ch:market} examines the market in which this service will
-compete.
-
-
+extension. Chapter~\ref{ch:market} examines the market in which this service
+will compete.

@@ -57,6 +57,17 @@ IFU_RATE = 0.005
 MARKETING_BASE_ANNUAL = 30_000
 MARKETING_PER_NEW_HOTEL = 5_000
 
+# Paying each hotel its share: one Chargily withdrawal per hotel per active
+# month, at the Comfort rate of 1.5 % with a 150 DZD minimum. The plan's free
+# monthly withdrawal is kept for Sabtou's own account.
+PAYOUT_RATE = 0.015
+PAYOUT_MIN = 150.0
+# Company phase: support and sales staff for the hotels, one employee per 100
+# partner hotels (at least one), at the junior gross salary used for the
+# developers. An estimate, to be replaced by the pilot's measured workload.
+SUPPORT_GROSS_MONTHLY = 45_000
+HOTELS_PER_SUPPORT = 100
+
 SCENARIOS = {
     "Pessimistic": {
         "opportunity": 0.15,
@@ -82,6 +93,16 @@ HOTEL_MONTHS = (6, 12, 12, 12, 12)
 def rounded(value: float) -> int:
     """Round positive financial estimates conventionally, not half-to-even."""
     return int(Decimal(str(value)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def support_staff(hotels: int) -> int:
+    """Support and sales employees of the company: one per 100 hotels, at least one."""
+    return max(1, math.ceil(hotels / HOTELS_PER_SUPPORT))
+
+
+def payout_fee(returns_per_hotel_month: float) -> float:
+    """Chargily's fee for paying one hotel its share for one month."""
+    return max(PAYOUT_MIN, PAYOUT_RATE * returns_per_hotel_month * HOTEL_SHARE)
 
 
 def volumes(scenario: dict, year_index: int) -> dict:
@@ -123,7 +144,8 @@ def annual_costs(
         servers = company_servers
         servers *= 12
         salaries = DEVELOPERS * DEVELOPER_GROSS_MONTHLY * 12
-        employer = salaries * EMPLOYER_RATE
+        support = support_staff(v["hotels"]) * SUPPORT_GROSS_MONTHLY * 12
+        employer = (salaries + support) * EMPLOYER_RATE
         accountant = ACCOUNTANT_MONTHLY * 12
         levies = 0
         formation = FORMATION if formed_now else 0
@@ -132,6 +154,7 @@ def annual_costs(
     else:
         servers = (REGIONAL_SERVERS_AE if regional else PILOT_SERVERS_AE) * 12
         salaries = 0
+        support = 0
         employer = 0
         accountant = 0
         levies = CASNOS_ANNUAL + max(IFU_MIN_ANNUAL, IFU_RATE * platform_turnover)
@@ -143,6 +166,7 @@ def annual_costs(
     return {
         "servers": servers,
         "salaries": salaries,
+        "support": support,
         "employer": employer,
         "accountant": accountant,
         "levies": levies,
@@ -181,6 +205,10 @@ def annual_projection(
             STARTER_VOLUME / gross_payments if gross_payments else 1.0,
         )
         payment_fees *= 1 - free_share
+    # Paying the hotels their share, one withdrawal per hotel per active month.
+    payment_fees += v["hotels"] * HOTEL_MONTHS[year_index] * payout_fee(
+        scenario["returns_per_hotel_month"]
+    )
 
     # Courier charges are excluded from Sabtou's revenue. This turnover basis
     # assumes the courier's charge is a documented pass-through/disbursement;
@@ -262,6 +290,7 @@ def monthly_break_even_levels() -> dict:
     regional_monthly = (
         REGIONAL_SERVERS_COMPANY
         + DEVELOPERS * DEVELOPER_GROSS_MONTHLY * (1 + EMPLOYER_RATE)
+        + SUPPORT_GROSS_MONTHLY * (1 + EMPLOYER_RATE)  # the first support employee
         + ACCOUNTANT_MONTHLY
         + ADMIN_ANNUAL / 12
         + MARKETING_BASE_ANNUAL / 12
@@ -273,6 +302,41 @@ def monthly_break_even_levels() -> dict:
         "C": regional_monthly,
         "D": national_monthly,
     }
+
+
+def hotel_break_even(level: str, rate: int) -> int | None:
+    """Partner hotels needed to cover a cost level with hotel returns alone.
+
+    Each hotel brings `rate` returns a month and costs one payout fee. At the
+    company level, every hundred hotels beyond the first also need one more
+    support employee. None means the level is never reached at that rate.
+    """
+    cost = monthly_break_even_levels()[level]
+    company = level in ("C", "D")
+    margin = (HOTEL_FEE / (1 + VAT) if company else HOTEL_FEE) - HOTEL_SHARE - RETURN_FEE
+    per_hotel = rate * margin - payout_fee(rate)
+    extra_support = SUPPORT_GROSS_MONTHLY * (1 + EMPLOYER_RATE)
+    for hotels in range(1, 20_001):
+        needed = cost + (extra_support * (support_staff(hotels) - 1) if company else 0)
+        if hotels * per_hotel >= needed:
+            return hotels
+    return None
+
+
+def steady_state_result(hotels: int, rate: int) -> float:
+    """Annual cash result of the company in a settled year (no one-time costs).
+
+    Public side at the pessimistic year-five level; hotel acquisition excluded.
+    """
+    returns = hotels * rate * 12
+    purchases = 1_000 * 12 * 0.15 * 0.05
+    revenue = (returns * HOTEL_FEE + purchases * UNLOCK_PURCHASE) / (1 + VAT)
+    fees = returns * RETURN_FEE + purchases * UNLOCK_FEE + hotels * 12 * payout_fee(rate)
+    staff = (DEVELOPERS * DEVELOPER_GROSS_MONTHLY
+             + support_staff(hotels) * SUPPORT_GROSS_MONTHLY) * (1 + EMPLOYER_RATE)
+    costs = 12 * (REGIONAL_SERVERS_COMPANY + staff + ACCOUNTANT_MONTHLY) \
+        + ADMIN_ANNUAL + MARKETING_BASE_ANNUAL
+    return revenue - returns * HOTEL_SHARE - fees - costs
 
 
 def fmt(value: float) -> str:
@@ -310,7 +374,8 @@ def print_latex_rows() -> None:
     """Print copy-ready annual table rows for Chapter 6."""
     cost_labels = {
         "servers": "Servers, off-site copies and domain",
-        "salaries": "Gross salaries",
+        "salaries": "Gross salaries, developers",
+        "support": "Gross salaries, support and sales",
         "employer": "Employer contributions",
         "accountant": "Accountant",
         "levies": "IFU and CASNOS",
@@ -386,19 +451,18 @@ def print_latex_rows() -> None:
             + r" \\"
         )
 
-    print("% Hotel-only break-even: returns/month and partner hotels at 2 / 5 / 10 returns each")
-    hotel_margins = {
-        "A": HOTEL_FEE - HOTEL_SHARE - RETURN_FEE,
-        "C": HOTEL_FEE / (1 + VAT) - HOTEL_SHARE - RETURN_FEE,
-    }
+    print("% Hotel-only break-even: partner hotels (and returns/month) at 2 / 5 / 10 returns each")
     for level in ("A", "C"):
-        returns = math.ceil(levels[level] / hotel_margins[level])
-        hotels = [math.ceil(returns / rate) for rate in (2, 5, 10)]
-        print(
-            f"{level} & {returns} & "
-            + " & ".join(str(value) for value in hotels)
-            + r" \\"
-        )
+        cells = []
+        for rate in (2, 5, 10):
+            hotels = hotel_break_even(level, rate)
+            cells.append("not reached" if hotels is None else f"{hotels} ({hotels * rate})")
+        print(f"{level} & {latex_number(levels[level])} & " + " & ".join(cells) + r" \\")
+
+    print("% Settled company year: annual cash result by hotels (rows) and returns per hotel (columns)")
+    for hotels in (40, 120, 300):
+        cells = [latex_number(steady_state_result(hotels, rate)) for rate in (2, 5, 10)]
+        print(f"{hotels} & " + " & ".join(cells) + r" \\")
 
 
 def main() -> None:

@@ -46,6 +46,9 @@ class RequestCreate(BaseModel):
     color: str | None = Field(default=None, max_length=80)
     brand: str | None = Field(default=None, max_length=120)
     secret_detail: str = Field(min_length=3, max_length=1000)
+    #: ID card or passport number. The staff compare it with the identity taken
+    #: at check-in; it is erased once the request is decided.
+    id_number: str = Field(min_length=5, max_length=32, pattern=r"^[A-Za-z0-9 -]{5,32}$")
     guest_email: EmailStr
     guest_phone: str = Phone
     guest_locale: Literal["fr", "ar", "en"] = "fr"
@@ -267,6 +270,8 @@ class StaffRequestRead(BaseModel):
     color: str | None
     brand: str | None
     secret_detail: str
+    #: Shown to the staff until the request is decided, then erased.
+    guest_id_number: str | None
     guest_email: str
     guest_phone: str
     guest_locale: str
@@ -282,14 +287,15 @@ class StaffRequestRead(BaseModel):
 
 class ApproveRequest(BaseModel):
     item_id: uuid.UUID
-    #: Staff confirm they compared the booking and the secret detail.
+    #: Staff confirm they compared the stay, the room, the ID number and the
+    #: secret detail with the hotel's own records.
     ownership_checked: bool
 
     @field_validator("ownership_checked")
     @classmethod
     def _checked(cls, value: bool) -> bool:
         if not value:
-            raise ValueError("Check the guest's booking and secret detail first")
+            raise ValueError("Check the guest's stay, ID number and secret detail first")
         return value
 
 

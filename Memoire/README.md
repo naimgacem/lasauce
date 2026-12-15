@@ -21,8 +21,17 @@ model), a general conclusion, and a bibliography.
 - Captions: a short title, then explanatory sentences if needed. A caption
   longer than one line gets a short form for the lists (`\caption[short]{…}`,
   or `\screenshot[width][short]{…}`).
-- Tables and figures are single-spaced; a `[H]` table needs `\singlespacing`
-  after `\centering`, because the float package bypasses setspace there.
+- Tables and figures are single-spaced in every placement, `[H]` included (a
+  hook in `preamble/style.tex` sees to it).
+- Tables share one style (`preamble/style.tex`): after `\caption` and
+  `\label`, call `\tablestyle`; open with `\toprule`, then `\headrow` before
+  the heading row; `\grouprow{n}{Heading}` for a tinted group row (a
+  scenario, a sub-heading); `\totalrow` before a bold total line. Column
+  specifications keep their side padding (no `@{}`); `L{w}` and `R{w}` are
+  ragged-right and right-aligned fixed-width columns. A table that drifts
+  away from its text or above its own heading is pinned with `[H]`.
+- Screenshots go through `\shot[width]{file.png}`, which draws a thin frame;
+  two screenshots side by side sit in two `minipage`s with their own captions.
 - Lists take their spacing from the global `\setlist` in `preamble/style.tex`;
   do not add local `leftmargin`/`itemsep` options.
 
@@ -109,7 +118,7 @@ thesis/
 │   ├── 06-financial-plan.tex          ← costs of Ch. 4's servers and of the company, cited; revenue from the real packs
 │   ├── 07-business-model.tex          ← written, canvas drawn in TikZ
 │   └── conclusion.tex                 ← general conclusion
-├── bibliography/references.bib        ← 51 entries, all cited
+├── bibliography/references.bib        ← 50 entries, all cited
 └── figures/                    ← screenshots (8 used in Ch. 5); see figures/README.md
 ```
 
@@ -141,8 +150,10 @@ The red `TO WRITE` boxes are all gone; `main.tex` keeps `\showtodosfalse`.
 experiment, CLIP similarity distribution, matching outcomes, latencies, memory)
 was measured on the running prototype in late September 2026.
 
-**Cited** — Chapter 3's market figures come from ARPCE, DataReportal, MESRS and
-Macrotrends. Chapters 4 and 6 use real public prices: the servers of two
+**Cited** — Chapter 3's market figures come from ARPCE, DataReportal, the World
+Bank (urban share, about three quarters) and APS (nearly two million students,
+2025--2026); the last two replaced Macrotrends and MESRS on 14 December 2026,
+whose figures were wrong or could not be confirmed. Chapters 4 and 6 use real public prices: the servers of two
 Algerian hosts, Hostarts and ICOSNET (consulted 8 December 2026), Chargily's
 fee plans, the .dz domain, Brevo, the auto-entrepreneur levies (IFU, CASNOS),
 company formation, VAT, junior salaries, the employer's contributions and the
@@ -167,33 +178,33 @@ defence date.
 
 ### Diagrams and charts (all drawn in LaTeX)
 
-Market funnel (Ch. 3) · service process and team organization chart (Ch. 4) ·
-architecture, matching steps, photo-similarity histogram, use-case diagram
-(Ch. 5) · break-even chart (Ch. 6) · Business Model Canvas (Ch. 7).
+Architecture, matching steps and photo-similarity histogram (Ch. 5) ·
+Business Model Canvas (Ch. 7). The positioning map of Ch. 3 is an image
+(`competitive-positioning.jpg`).
 
-To change one, edit its `tikzpicture` in the chapter file. They use `pgfgantt`
-and `pgfplots`, both standard on Overleaf.
+To change one, edit its `tikzpicture` in the chapter file. They use `pgfplots`,
+standard on Overleaf.
 
 ---
 
-## What Chapter 5 already contains
+## What Chapter 5 contains
 
-Rewritten on 8 December 2026 for a start-up reader: plain language, no
-equations or code listings, about 16 pages. It follows the code, not the
-design docs:
+Trimmed on 14 December 2026 (the whole thesis went from 75 to 63 pages; the
+chapter from 21 to 16). Plain language, no equations or code listings. It
+follows the code, not the design docs:
 
-- "Prototype at a glance" table, and one technology table with the reason for
-  each choice
-- Architecture and use-case diagrams; the main records in plain terms
+- "Prototype at a glance" table; the tools in one paragraph
+- Architecture diagram; the records the database keeps, in one paragraph
 - The matching engine in four steps, with the scoring rules of
   `backend/app/ml/scoring.py` (revised 24 October 2026) in one table
-- **The photo calibration finding** — measured distribution of raw CLIP
+- **The photo calibration finding**: measured distribution of raw CLIP
   similarities (median 0.578 for unrelated pairs) and the 0.65 floor
-- Eight screenshots (`auth-login`, `browse`, `dashboard` and `notifications`
-  are no longer used); `home.png` predates the 24 October home-page change
-- Tests (158), the cross-language experiment (72/72 against 23/72), the
-  corpus results of 28 September 2026 (made before the scoring revision, and
-  said so), speed and memory, limits, deployment
+- Screenshots, mostly in side-by-side pairs: home + report form, matches,
+  locked + credit page, claim + finder's claim queue, and for hotels: request
+  form + poster, register item + candidates, payment + parcel tracking
+- Tests (278: 211 + 67 with a database), the cross-language experiment (72/72
+  against 23/72), the corpus results of 28 September 2026 (made before the
+  scoring revision, and said so), speed and memory, limits, deployment
 
 Anything you change in the code that contradicts this chapter — a threshold, a
 weight, a pack price — needs updating here too. The scoring table
@@ -204,4 +215,5 @@ weight, a pack price — needs updating here too. The scoring table
 ## Bibliography note
 
 `plain` style only prints entries that are actually `\cite`d; an entry added
-and never cited silently does not appear. All 48 current entries are cited.
+and never cited silently does not appear. All 50 current entries are cited.
+The bibliography is set single-spaced and one size smaller (`main.tex`).
