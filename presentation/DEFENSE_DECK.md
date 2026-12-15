@@ -32,14 +32,27 @@ report pool. University and government integrations are possible later, after
 the commercial pilot; they are not launch dependencies. The university remains
 identified on the cover as the academic institution.
 
+Later on 13 December, the launch geography was clarified across the thesis and
+deck: the public platform is available across Algeria from launch. Outreach may
+prioritize dense urban areas to build report density, and hotel partners are
+onboarded separately. Algiers is no longer presented as a later second city.
+
+The market section now explains the audience in plain language: 36.2 million
+internet users indicate potential reach, while residents, visitors and partner
+hotels are described directly. Chapter 3 and the deck explain market reach in
+plain language without a funnel.
+
 It replaces the October pitch deck (`sabtou-pitch-deck.*`), whose numbers are
 out of date.
 
 | File | What it is |
 |---|---|
-| `sabtou-defense.pptx` | **The current deck** (13 December, with the revised B2B and B2C launch story): 22 slides in the talk + an appendix of 16, animated, with the full script in the speaker notes. `sabtou-defense-v2.pptx` is an older version, with the old title and order. |
-| `sabtou-defense.pdf` | The current slides without animations, as a fallback |
-| `sabtou-defense-speaker-script.pdf` | For rehearsal: each slide with its script underneath, (click) cues in red, and a guide to the appendix |
+| `sabtou-defense-trimmed.pptx` | **The current deck**: 22 slides in the talk + an appendix of 13, animated, with the full script in the speaker notes. |
+| `sabtou-defense-trimmed.pdf` | The matching current slides without animations, as a fallback |
+| `sabtou-defense-trimmed-speaker-script.pdf` | For rehearsal: each slide with its script underneath, (click) cues in red, and a guide to the appendix |
+
+The earlier `sabtou-defense.pptx` was open during this update, so Windows kept
+it locked. Use the `-trimmed` files above as the current set.
 
 ## Presenting
 
@@ -50,7 +63,7 @@ out of date.
   - **slide 3**: the example, 3 clicks;
   - **slide 14**: the SWOT, 4 clicks, one per quadrant;
   - **slide 19**: the Business Model Canvas, 9 clicks, one per block.
-- The scripts add up to about **13 min 50 s at 130 words a minute**: the reward
+- The scripts add up to about **15 minutes at 130 words a minute**: the reward
   slide added about a minute. That still fits 15 minutes, with less room for
   clicks and handovers, so rehearse with a timer. If it runs long, the reward
   slide's script can be cut to its first paragraph.

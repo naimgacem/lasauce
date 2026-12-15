@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sabtou · presenter</title>
+<style>
+  :root { --bg: #0b1511; --panel: #12211a; --line: #24392f; --ink: #eef6f1; --muted: #8fa99b; --mint: #7fd3a8; --gold: #e2b450; --red: #e0705f; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+  body { display: grid; grid-template-columns: 1fr 440px; grid-template-rows: auto 1fr auto; height: 100vh; }
+  header { grid-column: 1 / 3; display: flex; align-items: center; gap: 20px; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+  .who { padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 18px; background: var(--mint); color: #062014; }
+  .who.H { background: var(--gold); }
+  .where { font-size: 18px; color: var(--muted); }
+  .clock { margin-left: auto; text-align: right; }
+  .clock b { font-size: 38px; font-variant-numeric: tabular-nums; }
+  .clock span { display: block; font-size: 14px; color: var(--muted); }
+  .bar { position: relative; width: 260px; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--mint); }
+  .bar em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: #fff; }
+  .pace { font-size: 15px; padding: 4px 10px; border-radius: 8px; background: var(--line); }
+  .pace.late { background: rgba(224, 112, 95, 0.25); color: #ffb4a8; }
+  .pace.ok { background: rgba(127, 211, 168, 0.18); color: var(--mint); }
+  main { padding: 26px 34px; overflow: auto; }
+  main h2 { margin: 0 0 18px; font-size: 22px; color: var(--muted); font-weight: 600; }
+  .line { font-size: 30px; line-height: 1.45; margin: 0 0 22px; color: #5d7468; transition: color 0.2s; }
+  .line.past { color: #6f8a7c; }
+  .line.now { color: var(--ink); }
+  .line .cue { display: inline-block; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); margin-right: 10px; vertical-align: 3px; }
+  aside { border-left: 1px solid var(--line); padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  aside .label { font-size: 13px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); }
+  .preview { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .preview iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; pointer-events: none; }
+  .nexttitle { font-size: 17px; line-height: 1.35; }
+  .handover { padding: 12px 14px; border-radius: 10px; background: rgba(226, 180, 80, 0.15); color: var(--gold); font-weight: 600; display: none; }
+  .steps { display: flex; gap: 6px; flex-wrap: wrap; }
+  .steps i { width: 22px; height: 8px; border-radius: 4px; background: var(--line); }
+  .steps i.on { background: var(--mint); }
+  footer { grid-column: 1 / 3; display: flex; gap: 12px; padding: 12px 22px; border-top: 1px solid var(--line); align-items: center; }
+  button { background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 12px 22px; font-size: 18px; cursor: pointer; }
+  button.big { background: var(--mint); color: #062014; border: 0; font-weight: 700; }
+  .hint { margin-left: auto; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="who" id="who">A</span>
+  <span class="where" id="where">Waiting for the deck…</span>
+  <div class="steps" id="steps"></div>
+  <div class="clock"><b id="time">00:00</b><span>of 15:00 · <span id="target"></span></span></div>
+  <div><div class="bar"><i id="bar"></i><em id="mark"></em></div></div>
+  <span class="pace" id="pace">on time</span>
+</header>
+<main><h2 id="title"></h2><div id="lines"></div></main>
+<aside>
+  <span class="label">Next slide</span>
+  <div class="preview"><iframe id="next" title="next slide"></iframe></div>
+  <div class="nexttitle" id="nexttitle"></div>
+  <div class="handover" id="handover"></div>
+  <span class="label" style="margin-top:auto">Keys</span>
+  <div style="font-size:14px;color:var(--muted);line-height:1.6">→ / Space: next · ←: back · T: restart the timer<br>The deck window takes the same keys (and B for black, M for reduced motion).</div>
+</aside>
+<footer>
+  <button id="prev">← Back</button><button class="big" id="go">Next →</button><button id="reset">Restart timer</button>
+  <span class="hint">Keep this window on the laptop; show the deck window on the projector (F for fullscreen).</span>
+</footer>
+<script src="icons.js"></script>
+<script src="map.js"></script>
+<script src="slides.js"></script>
+<script src="speech.js"></script>
+<script>
+  const WPM = 130, deck = window.opener;
+  const NAMES = { Abdelmounaim: "A", Houcine: "H" };
+  // Expected time at the start of each slide, from the speech length.
+  const startAt = []; let acc = 0;
+  SLIDES.forEach((s, i) => { startAt[i] = acc; const sp = SPEECH[s.id]; if (!s.appendix && sp) acc += sp.lines.join(" ").split(/\s+/).length / WPM * 60; });
+  const total = acc;
+  document.getElementById("target").textContent = "speech " + fmt(total);
+  let state = null, previewUrl = "";
+  function fmt(t) { t = Math.max(0, Math.round(t)); return String(Math.floor(t / 60)).padStart(2, "0") + ":" + String(t % 60).padStart(2, "0"); }
+  const send = (cmd) => deck && !deck.closed && deck.postMessage({ type: "cmd", cmd }, "*");
+  addEventListener("message", (e) => { if (e.data && e.data.type === "state") render(e.data); });
+  function render(s) {
+    state = s;
+    const sp = SPEECH[SLIDES[s.cur].id] || { lines: [] }, who = NAMES[sp.speaker] || "";
+    document.getElementById("who").textContent = sp.speaker || "Appendix";
+    document.getElementById("who").className = "who " + who;
+    document.getElementById("where").textContent = `Slide ${s.cur + 1} of ${s.main}${s.cur >= s.main ? " · appendix" : ""} · step ${s.step} of ${s.steps}`;
+    document.getElementById("steps").innerHTML = Array.from({ length: s.steps + 1 }, (_, k) => `<i class="${k <= s.step ? "on" : ""}"></i>`).join("");
+    document.getElementById("title").textContent = s.title.replace(/<[^>]+>/g, "");
+    document.getElementById("lines").innerHTML = sp.lines.map((l, k) => `<p class="line ${k < s.step ? "past" : k === s.step ? "now" : ""}">${k ? '<span class="cue">CLICK</span>' : ""}${l}</p>`).join("");
+    const now = document.querySelector(".line.now"); if (now) now.scrollIntoView({ block: "center", behavior: "smooth" });
+    const n = s.cur + 1, url = n < s.total ? `${s.deckUrl}?mode=static#/${n + 1}` : "";
+    if (url && url.split("#")[0] !== previewUrl.split("#")[0]) document.getElementById("next").src = url;
+    else if (url) document.getElementById("next").contentWindow.postMessage({ type: "cmd", cmd: "show", index: n }, "*");
+    previewUrl = url;
+    const nsp = n < s.total ? SPEECH[SLIDES[n].id] : null;
+    document.getElementById("nexttitle").textContent = n < s.total ? (SLIDES[n].title || SLIDES[n].id).replace(/<[^>]+>/g, "") : "End of the deck";
+    const ho = document.getElementById("handover");
+    if (s.step === s.steps && nsp && nsp.speaker && sp.speaker && nsp.speaker !== sp.speaker) { ho.style.display = "block"; ho.textContent = "Hand over to " + nsp.speaker; }
+    else ho.style.display = "none";
+  }
+  function tick() {
+    requestAnimationFrame(tick);
+    if (!state) return;
+    const el = state.timerStart ? (Date.now() - state.timerStart) / 1000 : 0;
+    document.getElementById("time").textContent = fmt(el);
+    document.getElementById("bar").style.width = Math.min(100, el / 900 * 100) + "%";
+    const exp = startAt[Math.min(state.cur, startAt.length - 1)] || 0;
+    document.getElementById("mark").style.left = Math.min(100, exp / 900 * 100) + "%";
+    const d = el - exp, p = document.getElementById("pace");
+    if (!state.timerStart) { p.textContent = "timer starts on the first click"; p.className = "pace"; }
+    else if (d > 30) { p.textContent = `${fmt(d)} behind`; p.className = "pace late"; }
+    else { p.textContent = d < -30 ? `${fmt(-d)} ahead` : "on time"; p.className = "pace ok"; }
+  }
+  tick();
+  document.getElementById("go").onclick = () => send("next");
+  document.getElementById("prev").onclick = () => send("prev");
+  document.getElementById("reset").onclick = () => send("timer");
+  addEventListener("keydown", (e) => {
+    if (["ArrowRight", " ", "PageDown", "ArrowDown", "Enter"].includes(e.key)) { e.preventDefault(); send("next"); }
+    if (["ArrowLeft", "PageUp", "ArrowUp"].includes(e.key)) { e.preventDefault(); send("prev"); }
+    if (e.key === "t" || e.key === "T") send("timer");
+  });
+  send("hello");
+</script>
+</body>
+</html>

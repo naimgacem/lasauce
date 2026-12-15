@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sabtou · defense speech</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 18mm; }
+  body { font-family: "Segoe UI", system-ui, sans-serif; color: #17241d; font-size: 11.5pt; line-height: 1.5; margin: 0; }
+  h1 { font-size: 20pt; margin: 0 0 4pt; color: #1f4c36; }
+  .meta { color: #5d6b63; margin-bottom: 14pt; }
+  .tbl { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 16pt; }
+  .tbl td, .tbl th { border-bottom: 1px solid #e1e4dd; padding: 3pt 6pt; text-align: left; }
+  .tbl td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .slide { break-inside: avoid; border-top: 2px solid #1f4c36; padding-top: 8pt; margin-top: 14pt; }
+  .head { display: flex; gap: 10pt; align-items: baseline; }
+  .no { font-weight: 700; color: #1f4c36; font-size: 13pt; }
+  .t { font-weight: 600; font-size: 12pt; flex: 1; }
+  .who { font-size: 9pt; font-weight: 700; padding: 1pt 7pt; border-radius: 8pt; background: #e9f3ec; color: #1f4c36; }
+  .who.H { background: #f6ecd5; color: #7c541d; }
+  .time { color: #5d6b63; font-size: 9pt; }
+  p { margin: 5pt 0; }
+  .cue { font-size: 8pt; font-weight: 800; letter-spacing: 0.1em; color: #be902d; margin-right: 5pt; }
+  .ap p { color: #5d6b63; font-size: 10pt; }
+</style>
+</head>
+<body>
+<h1>Sabtou · thesis defense · the speech</h1>
+<div class="meta" id="meta"></div>
+<table class="tbl" id="sum"></table>
+<div id="out"></div>
+<script src="icons.js"></script>
+<script src="map.js"></script>
+<script src="slides.js"></script>
+<script src="speech.js"></script>
+<script>
+  const WPM = 130, fmt = (t) => `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}`;
+  let acc = 0, rows = "", html = "", by = {};
+  SLIDES.forEach((s, i) => {
+    const sp = SPEECH[s.id], words = sp.lines.join(" ").split(/\s+/).length, sec = words / WPM * 60;
+    const title = (s.title || (s.id === "cover" ? "Cover: Sabtou, an AI-powered lost-and-found platform" : s.eyebrow) || s.id).replace(/<[^>]+>/g, "");
+    if (!s.appendix) { rows += `<tr><td>${i + 1}</td><td>${title}</td><td>${sp.speaker}</td><td class="n">${fmt(acc)}</td><td class="n">${fmt(sec)}</td></tr>`; by[sp.speaker] = (by[sp.speaker] || 0) + sec; acc += sec; }
+    html += `<div class="slide ${s.appendix ? "ap" : ""}"><div class="head"><span class="no">${i + 1}</span><span class="t">${title}</span>${sp.speaker ? `<span class="who ${sp.speaker === "Houcine" ? "H" : ""}">${sp.speaker}</span><span class="time">${fmt(sec)}</span>` : '<span class="time">appendix: only if asked</span>'}</div>`
+      + sp.lines.map((l, k) => `<p>${k ? '<span class="cue">CLICK</span>' : ""}${l}</p>`).join("") + `</div>`;
+  });
+  document.getElementById("meta").textContent = `Main talk about ${fmt(acc)} at ${WPM} words a minute · ` + Object.entries(by).map(([k, v]) => `${k} ${fmt(v)}`).join(" · ") + " · the story of Amina and Karim is an illustrative example.";
+  document.getElementById("sum").innerHTML = `<tr><th>#</th><th>Slide</th><th>Speaker</th><th>Starts at</th><th>Length</th></tr>` + rows;
+  document.getElementById("out").innerHTML = html;
+  window.__ready = true;
+</script>
+</body>
+</html>

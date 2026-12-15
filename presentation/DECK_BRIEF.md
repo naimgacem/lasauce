@@ -375,20 +375,18 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
 ### S12 — MARKET
 - **Headline:** "36.2 million Algerians are online: mobile-first, urban and
   multilingual."
-- **Left:** a funnel (§10.5):
-  - TAM 36.2 M internet users;
-  - SAM ≈ 24 M urban connected users, marked "indicative";
-  - SOM: Bouira residents and visitors on the public platform; B2B hotels are
-    assessed separately, followed by other dense urban markets.
+- **Left:** plain-language text, with no market funnel or acronyms:
+  - 36.2 M internet users indicate broad potential reach, not a forecast of
+    Sabtou users;
+  - residents and visitors can use the public platform across Algeria;
+  - partner hotels are the first business customers, with private registers;
+  - outreach may prioritize dense urban areas while access remains nationwide.
 - **Right, three traits, each with its number and its consequence:**
   - Mobile-first: 88.71 % of 59.10 M internet subscriptions are mobile → a web
     app that needs no install.
   - Urban: about 66.8 % of people live in cities → density drives the match rate.
   - Multilingual: Arabic, French and English, often in one sentence → one
     multilingual pool.
-  - Launch segment: connected residents and visitors, alongside first partner
-    hotels. Public reports come directly from users; hotel registers stay
-    private and separate.
 - **"Why now" box:**
   - 76.9 % of Algerians are online;
   - AI that understands meaning across three languages now runs on a cheap CPU
@@ -450,9 +448,9 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
 ### S15 — GO-TO-MARKET
 - **Headline:** "Launch with direct public reports and private hotel registers."
 - **Left, five numbered moves:**
-  1. Grow the public pool through direct B2C reports from Bouira residents and
-     visitors; hotel registers remain private to each hotel.
-  2. Concentrate in Bouira, then expand into other dense urban markets.
+  1. Grow the public pool through direct B2C reports from residents and
+     visitors across Algeria; hotel registers remain private to each hotel.
+  2. Launch across Algeria and prioritize outreach in dense urban markets.
   3. Own the moment of search: be visible after a loss in all three languages.
   4. Reach users through search, social media, referrals and QR codes in partner
      hotels.
@@ -463,9 +461,9 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
   - the B2B hotel product uses private registers and guest requests;
   - hotel records do not seed the shared public pool;
   - university and government integrations may be considered after validation.
-- **Bottom row**, text chips labelled "First-stage focus": Bouira residents and
-  visitors · Partner hotels · Local search and social outreach · Hotel QR codes.
-- **Notes:** the cold-start problem. Start locally and invite people to report
+- **Bottom row**, text chips labelled "First-stage focus": nationwide public
+  users · Partner hotels · Search and social outreach · Hotel QR codes.
+- **Notes:** the cold-start problem. Launch nationwide and invite people to report
   both lost and found items directly. Hotel registers are a separate product
   workflow. Do not imply that an institutional agreement or data feed is
   required for launch.
@@ -552,17 +550,17 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
     136 automated tests pass. The deployment kit was rehearsed end to end: over
     HTTPS, a test report matched its counterpart at 94 %. If fill-in 8 = yes,
     add "Online at [URL]".
-  - **Next 12 months.** Deploy publicly in Bouira → onboard the first hotel
+  - **Next 12 months.** Launch publicly across Algeria → onboard the first hotel
     partners and their private registers → open B2C reporting to residents and
     visitors → activate hotel courier returns → register as an
     auto-entrepreneur and open live payments → measure match quality, recoveries
     and conversion → refine scoring from owners' verdicts.
-  - **2 – 5 years.** Expand across the wilayas, dense urban ones first · consider
+  - **2 – 5 years.** Increase awareness and report density in dense urban areas · consider
     institutional registers after validation and agreement · native mobile app with
     reporting from the camera · new categories (documents, vehicle papers, pets)
     · form a company and obtain the Startup Label once salaries are needed.
 - **"What we need" box:**
-  1. First partner hotels and direct participation from local public users.
+  1. First partner hotels and direct participation from public users nationwide.
   2. A registered activity, payment onboarding and a courier agreement.
   3. Only at Phase 2: ≈ 1.17 M DZD (company formation 283,610 + capital 100,000
      + six months of running costs 788,850). That is within the range of ANADE
@@ -582,34 +580,31 @@ words or fewer outside tables). Facts come from §7; chart data from §10.
 
 ---
 
-## 6. Backup slides (after a forest "Backup" divider)
+## 6. Backup slides
 
-Build these **after** the main deck has been rendered and checked. They can be
-simple, but they must stay clean. Priority order: B1, B2, B5, B7, B9, B11, B13,
-B15, then the rest.
+Keep the appendix selective: retain supporting detail that is not already
+explained in the main talk. The current deck has 13 backup slides:
 
-| # | Title | Content (from §7 / §10) |
-|---|---|---|
-| B1 | Risks and how we handle them | Cold start → grow public reports through direct local participation; keep hotel registers private and the launch focused geographically. Fraudulent claims → reporter-set questions, the reporter decides, one pending claim per person per item, audited moderation. Users who won't pay → first unlock free, confidence visible, coffee-level prices, and the pilot measures b. Network effects → be first where density is. Personal data → no contact details exposed; locked suggestions redacted on the server. Trust between strangers → verified claim and reporter approval. Free server reclaimed → redeploy kit; Hetzner for the pilot. |
-| B2 | Calibrating image similarity | The full histogram (§10.2) and the rescaling formula. Median 0.578 → 0; 90th percentile 0.738 → 0.25; confirmed 0.861–0.949 → 0.60–0.85. About a third of unrelated pairs keep a small positive score, which is why the image channel never decides alone. |
-| B3 | Matching parameters | The table in §7.5 (TEC-5). |
-| B4 | Scoring, step by step | The four formulas (§7.5, TEC-6), in plain notation. |
-| B5 | Matching outcomes on the corpus | 43 suggestions (23 awaiting / 7 confirmed / 1 rejected / 12 retracted); confidence bands; coverage 55 % / 32 %; claims 9; notifications 65 (§7.6, EVL-4). |
-| B6 | Performance and footprint | The table in EVL-5, with the memory bar (§10.10). |
-| B7 | Security and privacy | The list in TEC-7. |
-| B8 | Data model | The 13 tables, one line each (TEC-8). |
-| B9 | Cost tables | Phase 1 (EUR / official / parallel) and Phase 2 (FIN-4, FIN-7). |
-| B10 | Payment fee per pack, and VAT | FIN-6, FIN-8. |
-| B11 | Break-even and year one | FIN-11, FIN-12 tables. |
-| B12 | Hosting options evaluated | FIN-2 table. |
-| B13 | SWOT | ORG-5, four quadrants. |
-| B14 | Marketing mix (7P) | ORG-4. |
-| B15 | Limits of the evaluation, and known limitations | EVL-7. |
-| B16 | Implementation schedule | The Gantt in §10.11 ("as in thesis Ch.1"). |
-| B17 | Technology stack and codebase | TEC-1, TEC-2, TEC-9. |
+| Slide | Detail |
+|---|---|
+| Scoring | Confidence formula and thresholds |
+| Calibration | Photograph similarity distribution |
+| Corpus | Demonstration matching results |
+| Performance | Processing time and memory |
+| Security | Privacy and security controls |
+| Infrastructure | Three server levels and prices |
+| Cost detail | Recurring company costs |
+| Year one | First-year cash schedule |
+| Risks | Operational risks and responses |
+| Limits | Evaluation limits and unfinished features |
+| Project phases | Implementation schedule |
+| Service flow | Platform actions and human decisions |
+| Hotel screens | Register, request, poster and delivery |
+
+The main talk already covers market strategy, the technology stack and break-even.
+Those topics do not need another appendix slide.
 
 ---
-
 ## 7. Fact sheet: the only numbers you may use
 
 The IDs are used by `NUMBERS_AUDIT.md`. Sources are listed in §7.10. Unless
@@ -689,9 +684,9 @@ marked otherwise, everything comes from the thesis.
 | MKT-4 | 54.80 M mobile lines; mobile penetration 115.77 % | ARPCE |
 | MKT-5 | Urban population ≈ 66.8 % | Macrotrends |
 | MKT-6 | More than 1.8 M university students, in more than 130 institutions (2024–2025); possible later user segment | MESRS |
-| MKT-7 | TAM = 36.2 M internet users | DataReportal |
-| MKT-8 | SAM ≈ 24 M (36.2 M × 66.8 %). Indicative, not surveyed | derived |
-| MKT-9 | SOM = Bouira public users; the hotel market is assessed separately, then expand to other dense urban markets | thesis |
+| MKT-7 | 36.2 M internet users indicate broad potential reach, not expected customers | DataReportal |
+| MKT-8 | About 66.8 % of the population is urban; outreach may prioritize dense areas | Macrotrends |
+| MKT-9 | The public platform is nationwide; partner hotels are the first business customers | thesis |
 | MKT-10 | Classified-ads example: Ouedkniss. Tracker examples: Apple AirTag, Samsung SmartTag | thesis |
 | MKT-11 | Startup Label (Executive Decree 20-254); ANADE interest-free schemes up to 10 M DZD | startup.dz, ANADE |
 
@@ -1014,7 +1009,7 @@ marked otherwise, everything comes from the thesis.
 - **ORG-3, go-to-market:**
   1. Grow the public pool with direct B2C lost and found reports.
   2. Onboard hotels separately; their registers stay private.
-  3. Concentrate in Bouira, then other dense urban markets.
+  3. Launch nationwide; prioritize outreach in dense urban markets.
   4. Reach people through search, social media, referrals and hotel QR codes.
   5. Lead with recovered objects.
   - Demand is event-driven: nobody looks for the service until something is
@@ -1102,7 +1097,7 @@ marked otherwise, everything comes from the thesis.
   - **Customer segments:**
     - *paying:* people who lost something and received a suggestion;
     - *free and essential:* finders, hotel partners and public report contributors;
-    - *launch:* Bouira residents, visitors and first partner hotels.
+    - *launch:* residents and visitors across Algeria, alongside first partner hotels.
   - **Cost structure:**
     - the pilot at ≈ 4,900 DZD/month (servers 1,956, IFU + CASNOS 2,833,
       domain 125);
@@ -1118,7 +1113,7 @@ marked otherwise, everything comes from the thesis.
 
 ### 7.9 Objectives and timeline
 - **PLN-1, short term (first 12 months):**
-  - production and a B2C public launch in Bouira alongside first B2B hotel
+  - production and a B2C public launch across Algeria alongside first B2B hotel
     partners;
   - grow public reports directly from residents and visitors; keep hotel
     registers private and separate;
@@ -1141,7 +1136,7 @@ marked otherwise, everything comes from the thesis.
   - stay financially sustainable with no charge to report or search;
   - incorporate and obtain the Startup Label when salaries are needed.
 - **PLN-3, future work (Conclusion):**
-  - a Bouira field pilot;
+  - a nationwide field evaluation;
   - learned scoring, per category;
   - cross-modal matching (words ↔ photo);
   - complete localisation: notifications as codes, plus the 11 new wilayas;
@@ -1306,7 +1301,7 @@ approximate, so check every crop visually.
   `presentation/assets/qr.png`. Use dark forest on white, with a quiet zone of
   at least 4 modules.
 - **Thesis diagrams:** for *reference* only, they are in `D:\thesis-build\main.pdf`.
-  - p.19 Gantt, p.25 market funnel, p.28 positioning, p.31 service process;
+  - p.19 Gantt, p.25 market section, p.28 positioning, p.31 service process;
   - p.40 architecture, p.43 ER diagram, p.44 matching pipeline, p.47 CLIP
     histogram;
   - p.50 sequence, p.51 use cases, p.72 break-even, p.74 Business Model Canvas.
@@ -1367,11 +1362,12 @@ DZD per month, 0–36,000):
   above the chart".
 - **Crossing points** with level A: favourable 190 · base 486 · cautious 1,620.
 
-**10.5 Market funnel** (three stacked rounded bars, narrowing):
-- TAM 36.2 M internet users;
-- SAM ≈ 24 M urban connected (36.2 M × 66.8 %), indicative;
-- SOM: Bouira public users; assess the B2B hotel market separately, then
-  expand to other dense urban markets.
+**10.5 Market reach, text-only:**
+- DataReportal estimated 36.2 M internet users in Algeria in January 2025. This
+  indicates broad potential reach, not a forecast of Sabtou users.
+- Residents and visitors can use the public platform across Algeria from launch.
+- Partner hotels are the first business customers and keep private registers.
+- Outreach may prioritize dense urban areas while access remains nationwide.
 
 **10.6 Positioning matrix** (x = who searches, manual → automatic; y = works on
 any object without preparation, no → yes; coordinates 0–1):
@@ -1473,8 +1469,8 @@ presenter.
    report is open. It works across languages and photos, and it never exposes
    anyone's contact details.
 2. **"What about the cold start?"** The public pool grows from direct lost and
-   found reports by residents and visitors, so we start in Bouira and build
-   local participation through search, social media, referrals and hotel QR
+   found reports by residents and visitors across Algeria, while building
+   participation through search, social media, referrals and hotel QR
    codes. Hotel registers are private and serve each hotel's guests separately.
    University and government integrations can be considered after the B2B and
    B2C launch is validated.

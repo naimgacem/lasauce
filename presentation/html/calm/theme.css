@@ -1,0 +1,21 @@
+/* CALM theme: warm paper, forest ink, soft depth. */
+body.v-calm { background: #0c1a14; }
+.v-calm .slide.light {
+  background:
+    radial-gradient(1100px 700px at 100% 0%, rgba(127, 211, 168, 0.13), transparent 60%),
+    radial-gradient(900px 600px at 0% 100%, rgba(190, 144, 45, 0.07), transparent 60%),
+    #f7f6f1;
+}
+.v-calm .slide.dark {
+  background:
+    radial-gradient(1200px 800px at 85% 15%, rgba(127, 211, 168, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 0% 100%, rgba(45, 143, 181, 0.12), transparent 60%),
+    linear-gradient(160deg, #123326, #0b2219);
+}
+.v-calm .slide::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.35;
+  background-image: radial-gradient(rgba(31, 76, 54, 0.12) 1px, transparent 1.3px); background-size: 26px 26px;
+  -webkit-mask-image: linear-gradient(120deg, transparent 40%, #000 100%); mask-image: linear-gradient(120deg, transparent 40%, #000 100%);
+}
+.v-calm .slide.dark::after { background-image: radial-gradient(rgba(127, 211, 168, 0.14) 1px, transparent 1.3px); }
+.v-calm .card { transition: none; }

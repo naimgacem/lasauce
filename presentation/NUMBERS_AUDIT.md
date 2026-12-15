@@ -49,7 +49,6 @@ scenarios wherever they appear.
 | S15 | 36.2 M internet users; 76.9 % | Ch. 3 (DataReportal 2025) |
 | S15 | 88.71 % of 59.10 M subscriptions are mobile | Ch. 3 (ARPCE Q2 2025) |
 | S15 | ≈ 66.8 % urban | Ch. 3 (Macrotrends) |
-| S15 | ≈ 24 M SAM (36.2 M × 66.8 %), indicative | Ch. 3, market funnel |
 | S15 | > 1.8 M students, > 130 institutions | Ch. 3 (MESRS 2024–2025) |
 | S15 | Decree 20-254 | Ch. 1 and bibliography (startup.dz) |
 | S17 | 200 / 500 / 1,200 DZD; 167 and 120 per unlock; save 16 % and 40 % | Ch. 5 paid tier, `backend/app/core/pricing.py`, `billing.png` |
