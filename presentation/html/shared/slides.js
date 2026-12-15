@@ -140,25 +140,43 @@
   });
 
   // ── 6 · Architecture ───────────────────────────────────────────────────────
-  const node = (cls, x, y, w, t, d, ic) => `<div class="ar-node ${cls}" style="left:${x}px;top:${y}px;width:${w}px">${I(ic)}<b>${t}</b><span>${d}</span></div>`;
+  // One coordinate system (1712 × 400 px) for the boxes, the wires and the moving report.
+  const node = (cls, x, y, w, h, t, d, ic) => `<div class="ar-node ${cls}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${I(ic)}<b>${t}</b><span>${d}</span></div>`;
+  const wires = [
+    "M 210 200 H 280", "M 490 200 H 560", "M 770 200 H 840",
+    "M 1130 170 H 1160 Q 1175 170 1175 155 V 95 Q 1175 80 1190 80 H 1210",
+    "M 1440 80 H 1460 Q 1475 80 1475 95 V 165 Q 1475 180 1490 180 H 1510",
+    "M 1510 220 H 1490 Q 1475 220 1475 235 V 305 Q 1475 320 1460 320 H 1440",
+    "M 1210 320 H 1190 Q 1175 320 1175 305 V 245 Q 1175 230 1160 230 H 1130",
+  ];
+  // The report's routes run from box centre to box centre (the visible wires stop at the edges).
+  const routes = [
+    "M 105 200 H 385", "M 385 200 H 665", "M 665 200 H 985",
+    "M 985 200 Q 1060 200 1130 170 H 1160 Q 1175 170 1175 155 V 95 Q 1175 80 1190 80 H 1325",
+    "M 1325 80 H 1460 Q 1475 80 1475 95 V 165 Q 1475 180 1490 180 H 1590 Q 1611 180 1611 200",
+    "M 1611 200 Q 1611 220 1590 220 H 1490 Q 1475 220 1475 235 V 305 Q 1475 320 1460 320 H 1325",
+    "M 1325 320 H 1190 Q 1175 320 1175 305 V 245 Q 1175 230 1160 230 H 1130 Q 1060 200 985 200",
+  ];
+  const flowSteps = ["A report leaves the phone", "Saved; a job is queued", "The AI reads the text and photos", "Meaning stored, then compared", "A match: both people alerted"];
   S.push({
     id: "architecture", part: 2, eyebrow: "04 — Architecture", title: "A web platform, with the AI working in the background", steps: 2,
     html: `
     <div class="ar-diagram">
-      <svg class="ar-wires" viewBox="0 0 1712 380">
-        <path class="ar-w" id="w1" d="M 230 170 H 300" /><path class="ar-w" d="M 530 170 H 590" /><path class="ar-w" d="M 820 170 H 880" />
-        <path class="ar-w" d="M 1150 150 C 1180 150, 1180 70, 1215 70" /><path class="ar-w" d="M 1150 190 C 1180 190, 1180 280, 1215 280" />
-        <path class="ar-w" d="M 1445 70 C 1480 70, 1480 170, 1500 170" /><path class="ar-w" d="M 1500 200 C 1480 200, 1470 280, 1445 280" />
-        <path class="ar-packet-path" d="M 120 170 H 1010 C 1180 170, 1170 70, 1330 70 C 1480 70, 1480 170, 1600 170 C 1620 260, 1480 280, 1330 280 C 1000 330, 400 360, 120 240" />
+      <svg class="ar-wires" viewBox="0 0 1712 400">
+        ${wires.map((d, i) => `<path class="ar-w" data-w="${i}" d="${d}" />`).join("")}
+        ${wires.map((d, i) => `<path class="ar-glow" data-w="${i}" d="${d}" />`).join("")}
+        ${routes.map((d, i) => `<path class="ar-route" data-w="${i}" d="${d}" />`).join("")}
+        <path class="ar-packet-path" d="${wires.join(" ").replace(/ M /g, " L ")}" />
       </svg>
-      ${node("", 0, 110, 230, "Browser", "phone or computer", "smartphone")}
-      ${node("", 300, 110, 230, "HTTPS front", "Caddy", "shield-check")}
-      ${node("", 590, 110, 230, "Web interface", "Next.js · three languages", "languages")}
-      ${node("ar-core", 880, 95, 270, "Application server", "FastAPI · accounts, reports, claims, credits, admin", "server")}
-      ${node("", 1215, 10, 230, "Job queue", "Redis", "layers")}
-      ${node("", 1215, 220, 230, "Database", "PostgreSQL + pgvector", "database")}
-      ${node("ar-ai", 1500, 95, 212, "AI worker", "text model + CLIP image model, on the processor", "brain")}
-      <div class="ar-packet">${I("file-text")}</div>
+      ${node("", 0, 140, 210, 120, "Browser", "phone or computer", "smartphone")}
+      ${node("", 280, 140, 210, 120, "HTTPS front", "Caddy", "shield-check")}
+      ${node("", 560, 140, 210, 120, "Web interface", "Next.js · three languages", "languages")}
+      ${node("ar-core", 840, 115, 290, 170, "Application server", "FastAPI · accounts, reports, claims, credits, admin", "server")}
+      ${node("", 1210, 20, 230, 120, "Job queue", "Redis", "layers")}
+      ${node("", 1210, 260, 230, 120, "Database", "PostgreSQL + pgvector", "database")}
+      ${node("ar-ai", 1510, 125, 202, 150, "AI worker", "text model + CLIP image model, on the processor", "brain")}
+      <div class="ar-flow"><div class="ar-packet"><span class="pk pk-doc">${I("file-text")}</span><span class="pk pk-ai">${I("sparkles")}</span><span class="pk pk-bell">${I("bell-ring")}</span></div></div>
+      <div class="ar-status">${flowSteps.map((t, i) => `<span data-f="${i}"><i>${i + 1}</i>${t}</span>`).join("")}</div>
     </div>
     <div class="ar-engine">
       <div class="label">The matching engine, for every new report</div>

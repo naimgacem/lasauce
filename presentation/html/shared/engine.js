@@ -93,6 +93,16 @@
     loops = [];
     ctx = gs.context(() => {
       tl = gs.timeline({ paused: true, defaults: { ease: "power3.out", duration: 0.7 } });
+      // A perspective must never be tweened (towards "none" it passes through tiny values and distorts):
+      // it is set once on the targets, and removed from the tween.
+      const fixP = (targets, ...varsList) => {
+        for (const v of varsList) if (v && v.transformPerspective != null) { gs.set(targets, { transformPerspective: v.transformPerspective }); }
+        for (const v of varsList) if (v) delete v.transformPerspective;
+      };
+      const _from = tl.from.bind(tl), _to = tl.to.bind(tl), _fromTo = tl.fromTo.bind(tl);
+      tl.from = (t, v, p) => { fixP(t, v); return _from(t, v, p); };
+      tl.to = (t, v, p) => { fixP(t, v); return _to(t, v, p); };
+      tl.fromTo = (t, a, b, p) => { fixP(t, a, b); return _fromTo(t, a, b, p); };
       const cleanups = [];
       const T = {
         tl, el, gsap: gs, slide: s, reduced,
@@ -140,10 +150,17 @@
     step = opts.final ? stepsOf(i) : Math.min(k, stepsOf(i));
     const instant = opts.final || step > 0 || MODE === "static";
     tl.seek(instant ? pos(step) : 0, true);
-    const begin = () => { busy = null; if (!instant) playTo(step); };
+    // begin() starts the slide's own animation; a transition may call it early (while the camera lands).
+    let begun = false;
+    const begin = () => { if (begun) return; begun = true; if (!instant) playTo(step); };
     if (from && from !== to && STAGE.transition && MODE !== "static") {
-      busy = STAGE.transition(from, to, dir, { reduced });
-      if (busy) busy.eventCallback("onComplete", begin); else { from.classList.remove("current"); begin(); }
+      const t = STAGE.transition(from, to, dir, { reduced, begin });
+      if (t) {
+        busy = t;
+        const own = t.eventCallback("onComplete"); // keep the stage's own clean-up
+        t.eventCallback("onComplete", () => { if (own) own(); if (busy === t) busy = null; begin(); });
+      }
+      else { from.classList.remove("current"); begin(); }
     } else {
       if (from && from !== to) from.classList.remove("current");
       begin();
@@ -267,6 +284,8 @@
   const startStep = m && m[2] ? +m[2] : 0;
   if (MODE === "static") document.documentElement.classList.add("static");
   if (STAGE.init) STAGE.init(stage, els, SLIDES, { reduced, mode: MODE });
+  // Decode every picture now, so no slide stalls the first time it shows a screenshot.
+  stage.querySelectorAll("img").forEach((im) => { im.decoding = "async"; if (im.decode) im.decode().catch(() => {}); });
   go(startAt, startStep, { final: MODE === "static" });
   // The presenter's preview frame follows the hash.
   if (MODE === "static") addEventListener("hashchange", () => { const h = location.hash.match(/#\/(\d+)/); if (h && +h[1] - 1 !== cur) go(+h[1] - 1, 0, { final: true }); });

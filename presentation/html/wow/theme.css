@@ -1,71 +1,87 @@
-/* WOW theme: night forest, glass cards, glowing accents, a living background. */
+/* WOW theme: night forest, glass cards, glowing accents, a living background.
+ * Performance rule: nothing that animates carries a CSS filter; glows are static shadows. */
 body.v-wow { background: #030a07; }
-.v-wow .stage { perspective: 2400px; background: radial-gradient(1400px 900px at 70% 20%, #0f3426 0%, #071a12 45%, #030a07 100%); overflow: hidden; }
+.v-wow .stage { perspective: 2200px; background: radial-gradient(1400px 900px at 70% 20%, #0f3426 0%, #071a12 45%, #030a07 100%); overflow: hidden; }
 .v-wow .stage::before {
-  content: ""; position: absolute; inset: -20%; pointer-events: none; z-index: 0;
+  content: ""; position: absolute; inset: -15%; pointer-events: none; z-index: 0; will-change: transform;
   background: radial-gradient(600px 400px at 20% 80%, rgba(45, 143, 181, 0.16), transparent 70%), radial-gradient(700px 500px at 85% 15%, rgba(127, 211, 168, 0.14), transparent 70%), radial-gradient(500px 400px at 60% 60%, rgba(190, 144, 45, 0.08), transparent 70%);
-  animation: aurora 26s ease-in-out infinite alternate;
+  animation: aurora 30s ease-in-out infinite alternate;
 }
-@keyframes aurora { from { transform: translate(-3%, -2%) rotate(0deg); } to { transform: translate(3%, 2%) rotate(8deg); } }
+@keyframes aurora { from { transform: translate3d(-3%, -2%, 0) rotate(0deg); } to { transform: translate3d(3%, 2%, 0) rotate(6deg); } }
 body.reduced .stage::before { animation: none; }
 .v-wow .field { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; z-index: 0; pointer-events: none; }
 
 /* Every slide is dark and transparent, so the field shows through. */
 .v-wow .slide, .v-wow .slide.light, .v-wow .slide.dark {
-  --bg: transparent; --ink: #eef7f1; --muted: #9dbcad; --card: rgba(255, 255, 255, 0.045); --line: rgba(160, 235, 195, 0.16);
+  --bg: #071a12; --ink: #eef7f1; --muted: #9dbcad; --card: rgba(255, 255, 255, 0.045); --line: rgba(160, 235, 195, 0.16);
   --wash: rgba(127, 211, 168, 0.1); --accent: #8fe3b6; --on-accent: #062014; --gold: #e2b450;
   --shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
-  background: transparent; z-index: 1; transform-style: preserve-3d; backface-visibility: hidden;
+  background: transparent; z-index: 1; backface-visibility: hidden;
 }
-.v-wow .title { background: linear-gradient(92deg, #ffffff 10%, #bff3d8 55%, #e9cf8c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.v-wow .title .w, .v-wow .title .c { background: inherit; -webkit-background-clip: text; background-clip: text; }
-.v-wow .eyebrow { color: #8fe3b6; text-shadow: 0 0 18px rgba(143, 227, 182, 0.55); }
+/* Titles: one colour. */
+.v-wow .title, .v-wow .cv-title, .v-wow .cc-thanks, .v-wow .cv-word { color: #f4fbf7; }
+.v-wow .title { position: relative; }
+.v-wow .title-line { position: absolute; left: 0; bottom: -14px; width: 120px; height: 4px; border-radius: 2px; background: #8fe3b6; box-shadow: 0 0 18px rgba(143, 227, 182, 0.7); transform-origin: left; }
+.v-wow .eyebrow { color: #8fe3b6; }
 .v-wow .card {
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
-  border: 1px solid rgba(160, 235, 195, 0.18); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2), 0 30px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(160, 235, 195, 0.18); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
-.v-wow .badge, .v-wow .body .badge { background: linear-gradient(135deg, #a6f0c8, #4fbf8a); color: #062014; box-shadow: 0 0 18px rgba(127, 211, 168, 0.5); }
+.v-wow .badge, .v-wow .body .badge { background: linear-gradient(135deg, #a6f0c8, #4fbf8a); color: #062014; box-shadow: 0 0 18px rgba(127, 211, 168, 0.45); }
 .v-wow .chip-ic, .v-wow .body .chip-ic { background: rgba(143, 227, 182, 0.12); color: #a6f0c8; box-shadow: inset 0 0 0 1px rgba(143, 227, 182, 0.25); }
 .v-wow .band { background: rgba(143, 227, 182, 0.08); border: 1px solid rgba(143, 227, 182, 0.18); }
 .v-wow .band.gold, .v-wow .rv-be { background: rgba(226, 180, 80, 0.1); border-color: rgba(226, 180, 80, 0.3); }
-.v-wow .shot { box-shadow: 0 0 0 1px rgba(160, 235, 195, 0.25), 0 0 60px -10px rgba(127, 211, 168, 0.35), 0 40px 80px -30px rgba(0, 0, 0, 0.9); }
+.v-wow .shot { box-shadow: 0 0 0 1px rgba(160, 235, 195, 0.25), 0 40px 80px -30px rgba(0, 0, 0, 0.9); }
 .v-wow .shot.browser { background: #1a2b23; }
 .v-wow .shot.browser::after { background: #2a3d34; }
 .v-wow .foot b { color: #eef7f1; }
-.v-wow .num { text-shadow: 0 0 24px rgba(143, 227, 182, 0.25); }
 
 /* Strong surfaces keep a light text */
 .v-wow .ar-core, .v-wow .pt-kpis > div, .v-wow .rs-hero, .v-wow .fl-b.auto, .v-wow .cp-dot.sabtou {
   background: linear-gradient(135deg, #1f6a49, #13402d); color: #eafff3; border: 1px solid rgba(166, 240, 200, 0.4); box-shadow: 0 0 40px -6px rgba(127, 211, 168, 0.45);
 }
-.v-wow .rs-bar.us, .v-wow .ca-bar.hi { background: linear-gradient(180deg, #a6f0c8, #2f9a68); box-shadow: 0 0 24px rgba(127, 211, 168, 0.45); }
-.v-wow .cs-track i, .v-wow .rm-line i { background: linear-gradient(90deg, #4fbf8a, #e2b450); box-shadow: 0 0 18px rgba(127, 211, 168, 0.5); }
-.v-wow .dz-land { fill: rgba(143, 227, 182, 0.08); stroke: #8fe3b6; filter: drop-shadow(0 0 10px rgba(143, 227, 182, 0.6)); }
+.v-wow .rs-bar.us, .v-wow .ca-bar.hi { background: linear-gradient(180deg, #a6f0c8, #2f9a68); box-shadow: 0 0 24px rgba(127, 211, 168, 0.4); }
+.v-wow .cs-track i, .v-wow .rm-line i { background: linear-gradient(90deg, #4fbf8a, #e2b450); box-shadow: 0 0 18px rgba(127, 211, 168, 0.45); }
+.v-wow .dz-land { fill: rgba(143, 227, 182, 0.07); stroke: #8fe3b6; }
 .v-wow .dz-label { fill: #fff; stroke: #04110b; }
-.v-wow .dz-dot { fill: #e2b450; stroke: #fff6dc; filter: drop-shadow(0 0 12px rgba(226, 180, 80, 0.9)); }
-.v-wow .logo-svg .lg-box { fill: #f3fff8; filter: drop-shadow(0 0 30px rgba(143, 227, 182, 0.6)); }
-.v-wow .cv-halo { border-color: rgba(143, 227, 182, 0.3); box-shadow: 0 0 120px rgba(127, 211, 168, 0.25), inset 0 0 120px rgba(127, 211, 168, 0.12); }
-.v-wow .cv-word { background: linear-gradient(90deg, #fff, #bff3d8); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.v-wow .cv-word .c { background: inherit; -webkit-background-clip: text; background-clip: text; }
-.v-wow .ar-packet { background: #e2b450; box-shadow: 0 0 0 8px rgba(226, 180, 80, 0.2), 0 0 30px 6px rgba(226, 180, 80, 0.7); }
-.v-wow .ar-w, .v-wow .in-ray { stroke: rgba(143, 227, 182, 0.55); filter: drop-shadow(0 0 4px rgba(143, 227, 182, 0.7)); }
-.v-wow .in-core { fill: #e2b450; filter: drop-shadow(0 0 14px rgba(226, 180, 80, 0.9)); }
-.v-wow .in-word { background: rgba(10, 30, 22, 0.85); border: 1px solid rgba(143, 227, 182, 0.3); }
+.v-wow .dz-dot { fill: #e2b450; stroke: #fff6dc; }
+.v-wow .logo-svg .lg-box { fill: #f3fff8; }
+.v-wow .cv-halo { border-color: rgba(143, 227, 182, 0.3); box-shadow: 0 0 120px rgba(127, 211, 168, 0.22), inset 0 0 120px rgba(127, 211, 168, 0.1); }
+.v-wow .ar-packet { background: #e2b450; box-shadow: 0 0 0 8px rgba(226, 180, 80, 0.18), 0 0 34px 8px rgba(226, 180, 80, 0.55); }
+.v-wow .ar-w { stroke: rgba(143, 227, 182, 0.45); stroke-dasharray: 6 9; }
+.v-wow .ar-glow { stroke: #ffd77a; stroke-width: 6; }
+.v-wow .in-ray { stroke: rgba(143, 227, 182, 0.55); }
+.v-wow .in-core { fill: #e2b450; }
+.v-wow .in-word { background: rgba(10, 30, 22, 0.88); border: 1px solid rgba(143, 227, 182, 0.3); }
 .v-wow .pb-post.p1 { background: #1f4536; }
 .v-wow .cp-quad { background: rgba(255, 255, 255, 0.03); }
 .v-wow .cp-quad.q2 { background: rgba(226, 180, 80, 0.08); }
 .v-wow .cp-dot { background: rgba(10, 30, 22, 0.9); }
 .v-wow .bmc-b { background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02)); border: 1px solid rgba(160, 235, 195, 0.18); }
-.v-wow .sw-q { backface-visibility: hidden; }
 .v-wow .ht-stop .chip-ic { background: #0d2a1e; }
 .v-wow .rv-pack.mid { border-color: #8fe3b6; box-shadow: 0 0 30px -6px rgba(143, 227, 182, 0.5); }
 .v-wow .cs-ph.on { outline-color: #8fe3b6; box-shadow: 0 0 40px -10px rgba(143, 227, 182, 0.6); }
+.v-wow .ar-status span.on { background: rgba(226, 180, 80, 0.16); }
+.v-wow .mk-legend { background: rgba(8, 28, 20, 0.94); right: auto; left: -10px; bottom: 0; width: 340px; }
 
-/* Effects added by wow/motion.js */
-.spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #ffe7a6; box-shadow: 0 0 12px 3px rgba(226, 180, 80, 0.9); pointer-events: none; }
-.shock { position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -80px; border-radius: 50%; border: 3px solid rgba(226, 180, 80, 0.9); pointer-events: none; }
-.comet { position: absolute; left: 0; top: 0; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 4px rgba(226, 180, 80, 0.9); pointer-events: none; }
-/* PDF backup: give each page the night background the stage normally provides */
+/* Effects added by wow/motion.js (transform and opacity only) */
+.spark { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: #ffe7a6; box-shadow: 0 0 12px 3px rgba(226, 180, 80, 0.8); pointer-events: none; z-index: 5; }
+.shock { position: absolute; left: 50%; top: 50%; width: 160px; height: 160px; margin: -80px; border-radius: 50%; border: 3px solid rgba(226, 180, 80, 0.9); pointer-events: none; z-index: 5; }
+.comet { position: absolute; left: 0; top: 0; width: 14px; height: 14px; margin: -7px; border-radius: 50%; background: #fff3c4; box-shadow: 0 0 16px 5px rgba(226, 180, 80, 0.8); pointer-events: none; z-index: 5; }
+.shine-host { overflow: hidden; }
+.shine-host:not(.card) { position: relative; }
+.v-wow .ht-stop, .v-wow .st-pin { position: relative; }
+.shine { position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; pointer-events: none; z-index: 4; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.14) 45%, rgba(255, 255, 255, 0.26) 50%, rgba(255, 255, 255, 0.14) 55%, transparent); opacity: 0; }
+.lens { position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(100deg, transparent 30%, rgba(160, 255, 210, 0.08) 46%, rgba(255, 255, 255, 0.18) 50%, rgba(160, 255, 210, 0.08) 54%, transparent 70%); opacity: 0; }
+.beam { position: absolute; width: 4px; height: 240px; margin-left: -2px; border-radius: 2px; background: linear-gradient(180deg, transparent, rgba(255, 220, 140, 0.9)); transform-origin: bottom; pointer-events: none; }
+.rm-runner::before { content: ""; position: absolute; right: 50%; top: 50%; height: 6px; margin-top: -3px; width: var(--trail, 0px); border-radius: 3px; background: linear-gradient(90deg, transparent, rgba(255, 215, 122, 0.9)); }
+.orbit { position: absolute; left: 50%; top: 44%; width: 600px; height: 600px; margin: -300px 0 0 -300px; border-radius: 50%; pointer-events: none; }
+.orbit i { position: absolute; left: 50%; top: -6px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #e2b450; box-shadow: 0 0 16px 4px rgba(226, 180, 80, 0.7); }
+.orbit.o2 { width: 520px; height: 520px; margin: -260px 0 0 -260px; }
+.orbit.o2 i { background: #8fe3b6; box-shadow: 0 0 16px 4px rgba(143, 227, 182, 0.7); width: 9px; height: 9px; }
+.mk-arc { fill: none; stroke: #ffd77a; stroke-width: 4; stroke-dasharray: 2 12; stroke-linecap: round; }
+.mk-traveller { fill: #fff3c4; }
+
+/* PDF backup */
 html.print .v-wow .slide, html.print body.v-wow .slide { background: radial-gradient(1400px 900px at 70% 20%, #0f3426 0%, #071a12 45%, #030a07 100%) !important; }
 html.print .v-wow .stage { background: none; }
-html.print .v-wow .title, html.print .v-wow .title .w, html.print .v-wow .cv-word, html.print .v-wow .cv-word .c { background: none !important; color: #eaf8f0 !important; -webkit-text-fill-color: #eaf8f0; }

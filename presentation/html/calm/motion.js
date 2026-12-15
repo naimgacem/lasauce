@@ -41,7 +41,7 @@
     rise(T, T.q(".cv-sub"), 1.2);
     rise(T, T.qa(".cv-people > div"), 1.45, { stagger: 0.15 });
     T.loop(() => {
-      gsap.to(el.querySelector(".cv-halo"), { scale: 1.05, opacity: 0.75, duration: 3.2, yoyo: true, repeat: -1, ease: "sine.inOut" });
+      gsap.to(el.querySelector(".cv-halo"), { opacity: 0.7, duration: 3.2, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1.6 });
       gsap.to(el.querySelector(".cv-logo .lg-dot"), { scale: 1.25, transformOrigin: "50% 50%", duration: 1.1, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 2.2 });
     });
   };
@@ -131,22 +131,23 @@
     tl.to(steps, { opacity: 1, duration: 0.5 }, ">0.3");
   };
 
-  // 6 · Architecture: the boxes are drawn, then a report travels through.
+  // 6 · Architecture: the boxes are drawn, then one report travels through the system.
   M.architecture = (el, T) => {
     const tl = T.tl, nodes = T.qa(".ar-node");
     tl.from(nodes, { scale: 0.8, opacity: 0, duration: 0.55, stagger: 0.1, ease: E.back }, "body");
-    K.draw(T, T.qa(".ar-w"), "body+=0.4", { stagger: 0.1, duration: 0.6 });
+    K.draw(T, T.qa(".ar-w"), "body+=0.4", { stagger: 0.08, duration: 0.6 });
     tl.set(T.qa(".ar-e"), { opacity: 0, y: 30 }, 0);
-    tl.set(T.qa(".ar-engine .label, .ar-free"), { opacity: 0 }, 0);
+    tl.set(T.qa(".ar-engine .label, .ar-free, .ar-status, .ar-flow"), { opacity: 0 }, 0);
+    let flow = null;
+    T.loop(() => { flow = K.flow(el); T.cleanup(() => flow.reset()); flow.tl.play(0); });
     T.step();
-    tl.to(T.q(".ar-packet"), { opacity: 1, duration: 0.3 });
-    tl.fromTo(nodes, { boxShadow: "0 0 0 0px rgba(190,144,45,0)" }, { boxShadow: "0 0 0 6px rgba(190,144,45,0.55)", duration: 0.3, stagger: 0.35, yoyo: true, repeat: 1 }, "<");
+    tl.to(T.qa(".ar-status, .ar-flow"), { opacity: 1, duration: 0.4 });
+    tl.call(() => flow && flow.tl.restart(), null, "<");
     T.step();
     tl.to(T.q(".ar-engine .label"), { opacity: 1, duration: 0.4 });
     tl.to(T.qa(".ar-e"), { opacity: 1, y: 0, duration: 0.6, stagger: 0.14 }, "<");
     tl.from(T.qa(".ar-e .badge"), { scale: 0, duration: 0.5, stagger: 0.14, ease: "back.out(3)" }, "<0.1");
     tl.to(T.q(".ar-free"), { opacity: 1, duration: 0.5 }, ">-0.2");
-    T.loop(() => gsap.to(el.querySelector(".ar-packet"), { duration: 5, repeat: -1, ease: "none", motionPath: { path: el.querySelector(".ar-packet-path"), align: el.querySelector(".ar-packet-path"), alignOrigin: [0.5, 0.5] } }));
   };
 
   // 7 · Innovation: three languages, one meaning.
@@ -168,7 +169,7 @@
     T.step();
     tl.to(T.qa(".in-f"), { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 });
     tl.from(T.qa(".in-f .chip-ic"), { scale: 0, rotation: -30, duration: 0.5, stagger: 0.12, ease: "back.out(2.5)" }, "<0.1");
-    T.loop(() => gsap.to(el.querySelector(".in-core-glow"), { scale: 1.35, opacity: 0.4, transformOrigin: "50% 50%", duration: 1.6, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1 }));
+    T.loop(() => gsap.to(el.querySelector(".in-core-glow"), { opacity: 0.35, duration: 1.4, yoyo: true, repeat: -1, ease: "sine.inOut", delay: 1 }));
   };
 
   // 8 · Reward: the auction is stopped; the reward stays locked until approval.
